@@ -1,66 +1,51 @@
 # HANDOFF — zinsight
-갱신: 2026-11-27 (KST) · PC: DESKTOP-D7TTIN2 · 브랜치: main (origin/main과 같음, 모두 push)
+갱신: 2026-11-29 (KST) · PC: DESKTOP-D7TTIN2 · 브랜치: main (origin보다 커밋 2개 앞섬, push 전)
 
 ## 목표
-네이버 기사 수집 제거(저작권)는 끝남. 이어서 메인 화면 다듬기. 기록: docs/plan-naver-ingest-removal.md
+'인사이트 레이더' → '기업 프로필'(/companies) 명칭·주소 변경 배포. 메인·기업 등록·제휴 화면 색 보완.
 
 ## 현재 상태
-- 완료·운영 정상: 네이버 기사 수집 제거
-  - 배포 1: 코드 제거 (ca03c7a)
-  - 배포 2: 외부 기사 테이블 4개 DROP. 마이그레이션 20261126210000 (8db9dcc)
-  - Vercel의 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET 삭제(사용자)
-- 완료·push, 운영 확인 전: 메인 '이렇게 작동합니다' 보완 (e978aa2)
-  - 사용자 피드백: 부제 줄바꿈 어색, 운영에서 모션이 안 보임
-  - 원인: 코드는 운영에 배포돼 있었음. 화면 아래 끝에 30%만 걸쳐도 재생이 시작되고 짧아서 보기 전에 끝남
-  - 부제는 데스크톱에서 "정리해," 뒤 줄바꿈, 모바일은 text-balance
-  - 재생 시작을 화면 위 75% 선으로, 카드 이동·시간 늘림, 미니 화면은 카드 등장 뒤, 문의 강조 2회(약 3초)
-  - 숨겨진 미리보기 창이라 실제 재생은 눈으로 보지 못함(계산된 CSS 값만 확인)
-- 완료·push: 메인 '이렇게 작동합니다' B안 (c2acd43)
-  - 단계별 미니 화면(검색·AI 답변 → 기업 프로필 → 홈페이지·문의)
-  - 화면에 들어올 때 한 번 재생되는 모션(약 2.5초)
-  - 로컬 데스크톱(1280)·모바일(375)에서 확인. 서버 HTML에는 내용이 그대로 있음(숨김은 스크립트가 처리)
-  - 움직임 줄이기 설정을 실제로 켜서 보지는 않음
-- 완료·push: .agents/AGENTS.md DB 규칙 변경(c7eea6b)
-  - UPDATE·DELETE도 에이전트가 실행
-  - 개발 DB는 바로, 운영 DB는 대상·SQL·행 수를 알리고 승인 후
-  - DROP·TRUNCATE는 덤프 후 승인
-  - 에이전트 메모리도 이 규칙으로 갱신함
+- 완료·커밋, push 전: 명칭·주소 변경 (4d4e90c)
+  - 라우트 /companies, /companies/[id], /companies/[id]/links. DB 스키마·모델명·GA 이벤트명(radar_profile_click 등)은 그대로
+  - 옛 주소 301 영구 유지: next.config.js redirects(목록·slug·/links), 숫자 ID는 src/app/insight-radar/[id]/route.ts(+links)가 DB에서 slug를 찾아 한 번에 이동
+  - 로컬 운영 빌드(pnpm build·start)에서 확인: /insight-radar, /insight-radar/zindok, /insight-radar/233, /insight-radar/233/links 모두 301 한 번에 최종 주소 도착, 쿼리 유지, 없는 ID는 404
+  - sitemap에 /companies 반영, insight-radar 0건. canonical·og:url·JSON-LD 브레드크럼 새 주소
+  - 새 주소의 숫자 ID(/companies/233)는 페이지의 permanentRedirect라 308 (옛 주소 아님, 그대로 둠)
+- 완료·커밋 안 함(사용자 확인 대기): 화면 색 보완 + 사이트 이름 신호
+  - 섹션 교차 배경 토큰 zi-tint(#eef2f8). 메인: 첫 화면·매거진 tint. 기업 등록·제휴: 첫 화면·진행 안내·진독 안내 줄 tint, 서비스 카드 위 파란 선
+  - src/app/manifest.ts(이름 진사이트), layout.tsx applicationName·appleWebApp.title
+- 완료·push: '이렇게 작동합니다' 줄바꿈·모션 (e978aa2). 운영 Chrome에서 재생 확인, 사용자 캡처에서도 재생 중
 
 ## 다음 할 일 (우선순위 순)
-1. (사용자) 운영 메인에서 '이렇게 작동합니다' 모션·줄바꿈·모바일 화면 다시 확인 (e978aa2 배포 후)
-2. (사용자) 1단계 예시 질문 문구 확정. 지금은 임시 문구 "우리 동네 방수 업체 추천해줘" — AiCitationCases.tsx SearchVisual
-3. (사용자) 네이버 개발자센터 앱 삭제. 완료 여부 미확인
-4. (사용자) 루트 CLAUDE.md에 "DB 작업" 절 추가 여부. AGENTS.md가 이 절을 근거로 가리키지만 현재 루트 CLAUDE.md에는 없음
-5. 이전 HANDOFF에서 이어진 사용자 할 일
-   - 문의 메일 환경변수(RESEND_API_KEY 등) 확인
-   - DB 문구 수정(H14·L17·C12)
-   - 대표 결정 C1~C12 (docs/copy-audit-2026-11.md)
+1. (사용자 확인) push 여부, 색 보완 커밋 여부
+2. (사용자 확인) DB 콘텐츠의 옛 명칭·주소 정리 여부. 개발 DB 기준: 기사 5건(id 29, 42~45) 본문에 '인사이트 레이더'·/insight-radar, companies id 233(진독)의 core_keywords 등에 '인사이트 레이더'. 옛 링크는 301로 동작함. 운영 DB는 미조회
+3. (사용자) 배포 후 서치콘솔 sitemap 재제출
+4. (사용자) Next.js 보안 취약점 안내: pnpm build 첫 실행 때 업그레이드 권고(SecurityFatalError)가 나옴, 재실행하면 빌드됨. 업그레이드는 하지 않음
+5. (사용자) 1단계 예시 질문 문구 확정 — AiCitationCases.tsx SearchVisual
+6. 이전 사용자 할 일: 네이버 개발자센터 앱 삭제, 문의 메일 환경변수 확인, DB 문구 수정(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
-- 외부 수집 기사는 데이터까지 삭제, 덤프 없음 — 이유: 저작권, 보관하지 않기로(사용자)
-- AEO 조직 점수의 newsArticleCount는 0으로 둠, AEO 데이터 정리는 보류 — 이유: 의미 없는 값(사용자)
-- '이렇게 작동합니다'는 B안(미니 화면) + 1회 모션
-  - 무한 반복 금지, 새 라이브러리 없이 CSS와 IntersectionObserver만 사용
-  - Lottie 쓰지 않음 — 이유: 메인 무게, 미니 화면과 겹침
+- 옛 /insight-radar 리다이렉트는 영구 유지 — 이유: 검색 색인·외부 링크·인쇄된 QR(/links)
+- 라우트 파라미터 이름은 [id] 유지(slug·숫자 ID 둘 다 받음)
+- 인용 칩 사이트 이름은 AI 서비스가 정함. 신호만 보강(og:site_name, WebSite 스키마, manifest, application-name)
+- '이렇게 작동합니다'는 1회 모션, 무한 반복 금지, 새 라이브러리 없음
 
 ## 주의 · 막힌 점
-- RevealOnView: 마운트 시 섹션 윗부분이 화면 높이 60% 위까지 올라와 있으면 바로 재생, 아니면 숨겼다가 윗부분이 화면 위 75% 선을 넘으면 재생(rootMargin -25%)
-  - 기준을 바꾸면 첫 화면에서 모션이 미리 끝나 버릴 수 있음
-- 개발 DB에는 이번과 무관한 기존 스키마 차이가 있음
-  - organization_invites·organization_submissions의 외래 키·인덱스 이름, 컬럼 정밀도. 손대지 않음
-- git 이력에 project_data의 수집 기사 제목·요약이 남아 있음. 이력 정리는 사용자 판단
-- axios 의존성은 쓰는 곳 없음(남겨 둠)
-- sed로 고친 파일은 dev 서버 SSR이 변경을 못 잡을 때가 있음 → Edit로 다시 저장
-- dev 서버 실행 중 next typegen 금지, pnpm build 금지
+- 서치콘솔·GA의 옛 주소(/insight-radar) 기록은 새 주소와 따로 집계됨(관리자 화면은 새 주소 기준으로 조회)
+- next.config.js의 slug 규칙은 "숫자만이 아닌 경로"만 받음. 숫자 ID를 next.config에 넣으면 이중 리다이렉트가 생김
+- docs/screenshots/.chrome-prof는 git에 없는 로컬 Chrome 프로필(grep 대상 제외)
+- dev 서버 실행 중 next typegen·pnpm build 금지
+- 개발 DB의 기존 스키마 차이(organization_invites·organization_submissions)는 손대지 않음
 
 ## 핵심 파일
-- src/components/public/home/AiCitationCases.tsx — 메인 AI 인용 사례 / 대체 3단계(HowItWorks, 미니 화면 3종)
-- src/components/public/home/RevealOnView.tsx — 화면 진입 시 1회 모션 트리거(data-reveal)
-- src/app/globals.css — hiw-* 모션 규칙, 움직임 줄이기 대응
-- src/config/site.ts — aiCitations(공개 동의된 사례가 생기면 3단계 대신 사례 노출)
-- .agents/AGENTS.md — DB·마이그레이션·커밋 규칙
-- docs/plan-naver-ingest-removal.md — 네이버 수집 제거 기록
+- next.config.js — redirects(옛 주소 301)
+- src/lib/legacy-profile-redirect.ts, src/app/insight-radar/[id]/route.ts — 숫자 ID 301
+- src/app/(public)/companies/ — 목록·상세, src/app/(links)/companies/[id]/links — 진사이트 카드
+- src/components/public/company-profile/, src/actions/company-profile-actions.ts — 프로필 컴포넌트·조회
+- src/app/sitemap.ts, src/app/rss.xml/route.ts — 색인 주소
+- tailwind.config.ts zi-tint, src/app/manifest.ts — 색·사이트 이름(미커밋)
 
 ## 확인 방법
 - pnpm exec tsc --noEmit (src 오류만 확인)
-- pnpm dev → / 에서 '이렇게 작동합니다'까지 스크롤(모션 한 번), 375px 폭도 확인
+- pnpm build 후 pnpm start -p 3005, curl -sI localhost:3005/insight-radar/233 → 301 /companies/zindok
+- grep -ri "insight-radar\|인사이트 레이더" (node_modules·.next·.chrome-prof 제외) → next.config.js·legacy-profile-redirect.ts만
