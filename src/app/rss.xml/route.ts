@@ -70,7 +70,7 @@ export async function GET() {
 
   const orgItems = organizations.map((org) => {
     const pubDate = new Date(org.updated_at || org.created_at).toUTCString();
-    const itemUrl = encodeURI(`${baseUrl}/insight-radar/${org.slug || org.id}`);
+    const itemUrl = encodeURI(`${baseUrl}/companies/${org.slug || org.id}`);
     const desc = org.business_summary || `${org.region?.name ? `${org.region.name} ` : ''}${org.company_name} 기업 프로필`;
     return {
       date: new Date(org.updated_at || org.created_at),
@@ -94,9 +94,9 @@ export async function GET() {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
       <channel>
-        <title>진사이트 - 매거진 &amp; 인사이트 레이더</title>
+        <title>진사이트 - 매거진 &amp; 기업 프로필</title>
         <link>${baseUrl}</link>
-        <description>진사이트 매거진 기사와 인사이트 레이더 기업 프로필 피드. 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.</description>
+        <description>진사이트 매거진 기사와 기업 프로필 피드. 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.</description>
         <language>ko</language>
         <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
         ${rssItems}

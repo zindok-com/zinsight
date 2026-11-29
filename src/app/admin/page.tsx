@@ -36,7 +36,7 @@ export default async function Home() {
                 <div className="relative z-10">
                     <h1 className="text-3xl font-bold tracking-tight text-white mb-2">진사이트 관리자</h1>
                     <p className="text-indigo-100 max-w-xl text-sm leading-relaxed">
-                        환영합니다. 인사이트 레이더 현황 및 매거진 성과 지표를 한눈에 파악하고
+                        환영합니다. 기업 프로필 현황 및 매거진 성과 지표를 한눈에 파악하고
                         비즈니스 인사이트를 도출해 보세요.
                     </p>
                 </div>
@@ -136,11 +136,11 @@ export default async function Home() {
                 </div>
             </div>
 
-            {/* Insight Radar Stats */}
+            {/* Company Profile Stats */}
             <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-xl font-bold flex items-center gap-2 text-slate-800 tracking-tight">
-                        <Building2 className="h-5 w-5 text-slate-600" /> Insight Radar Status
+                        <Building2 className="h-5 w-5 text-slate-600" /> Company Profile Status
                     </h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -162,7 +162,7 @@ export default async function Home() {
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold text-slate-800">{stats.organizationCount.toLocaleString()}</div>
-                            <p className="text-xs text-muted-foreground mt-1">인사이트 레이더 기업·기관 프로필 수</p>
+                            <p className="text-xs text-muted-foreground mt-1">기업 프로필 수</p>
                         </CardContent>
                     </Card>
 
@@ -182,7 +182,7 @@ export default async function Home() {
             {/* Guidelines */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t">
                 <div className="space-y-4">
-                    <h3 className="text-lg font-bold text-slate-800">🚀 Insight Radar 가이드</h3>
+                    <h3 className="text-lg font-bold text-slate-800">🚀 Company Profile 가이드</h3>
                     <div className="space-y-3">
                         <div className="flex p-4 rounded-xl border bg-slate-50/50 items-start gap-4 hover:bg-white hover:shadow-sm transition-all duration-200">
                             <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm shrink-0">1</div>

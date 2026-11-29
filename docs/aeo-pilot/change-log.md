@@ -23,7 +23,7 @@ AEO 파일럿 기간(2026-10-28 ~ 12월 중순)에 측정 결과에 영향을 �
 
 - robots.txt: 모든 봇에 `/` 허용, `/admin` `/login` `/register` `/api`만 차단. AI 봇별 규칙 없음(= GPTBot 등 허용)
 - llms.txt: 없음 (`/llms.txt` → 404)
-- sitemap.xml: 매거진 기사, 조직 프로필(`/insight-radar/{slug}`), 필진 포함, 1시간 주기 재생성
-- 나리보 프로필 `/insight-radar/narrivo`: ISR(1시간), 본문 서버 렌더링, JSON-LD(ProfilePage + BreadcrumbList + Organization, makesOffer·knowsAbout·sameAs·subjectOf 포함)
+- sitemap.xml: 매거진 기사, 조직 프로필(`/companies/{slug}`), 필진 포함, 1시간 주기 재생성
+- 나리보 프로필 `/companies/narrivo`: ISR(1시간), 본문 서버 렌더링, JSON-LD(ProfilePage + BreadcrumbList + Organization, makesOffer·knowsAbout·sameAs·subjectOf 포함)
 - 나리보 기사: ISR(1시간), 본문 서버 렌더링, JSON-LD(BreadcrumbList + NewsArticle, about/mentions로 프로필 연결)
 - 나리보 자체 사이트 `narrivo.io`: robots.txt·llms.txt 경로가 HTML 페이지를 반환함(별도 파일 없는 것으로 보임)

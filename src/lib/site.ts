@@ -107,7 +107,7 @@ export function buildSocialMetadata({
 
 /**
  * 진사이트 Organization JSON-LD 노드. 운영사 진독은 parentOrganization으로 연결하고,
- * @id는 인사이트 레이더의 진독 프로필 Organization과 같게 맞춰 두 그래프가 이어지게 합니다.
+ * @id는 기업 프로필의 진독 프로필 Organization과 같게 맞춰 두 그래프가 이어지게 합니다.
  */
 export function buildSiteOrganizationJsonLd() {
     const { brand, company, identity, jsonLd } = siteConfig;
@@ -124,7 +124,7 @@ export function buildSiteOrganizationJsonLd() {
         },
         'parentOrganization': {
             '@type': 'Organization',
-            '@id': `${SITE_BASE_URL}/insight-radar/${company.radarSlug}#organization`,
+            '@id': `${SITE_BASE_URL}/companies/${company.radarSlug}#organization`,
             'name': company.name,
             'alternateName': company.englishName,
             'url': company.homepage,

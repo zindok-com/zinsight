@@ -187,7 +187,7 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
 
                     <div>
                         <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-3">
-                            데이터 (레이더 · 보관함)
+                            데이터 (기업 프로필 · 보관함)
                         </p>
                         {renderNavItems(dataItems)}
                     </div>

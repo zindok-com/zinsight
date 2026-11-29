@@ -451,11 +451,11 @@ export function ArticleAnalyticsClient({ data, postId, currentPeriod }: Props) {
                         <SectionHeader title="📋 핵심 성과 지표" />
                         <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
                             <StatCard label="총 조회수" value={summary.views.toLocaleString()} />
-                            <StatCard label="레이더 전환수" value={summary.radarClicks?.toLocaleString() ?? '—'} sub="이벤트 수집 전 기사는 0" />
+                            <StatCard label="프로필 전환수" value={summary.radarClicks?.toLocaleString() ?? '—'} sub="이벤트 수집 전 기사는 0" />
                             <StatCard
                                 label="전환율"
                                 value={summary.conversionRate != null ? `${summary.conversionRate}%` : '—'}
-                                sub="조회→레이더 클릭"
+                                sub="조회→프로필 클릭"
                             />
                             <StatCard label="아웃바운드 클릭" value={summary.outboundClicks?.toLocaleString() ?? '—'} />
                         </div>
@@ -616,7 +616,7 @@ export function ArticleAnalyticsClient({ data, postId, currentPeriod }: Props) {
                                 </div>
                                 <span className="text-2xl text-muted-foreground">→</span>
                                 <div className="text-center px-6 py-4 bg-teal-50 rounded-xl">
-                                    <p className="text-xs text-muted-foreground">레이더 클릭</p>
+                                    <p className="text-xs text-muted-foreground">프로필 클릭</p>
                                     <p className="text-2xl font-bold text-teal-700">{summary.radarClicks?.toLocaleString() ?? '—'}</p>
                                 </div>
                                 <span className="text-2xl text-muted-foreground">→</span>

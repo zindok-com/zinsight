@@ -40,7 +40,7 @@ export default async function CompaniesPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">조직 관리</h1>
-          <p className="text-muted-foreground">기업, 기관, 센터 정보를 관리하고, 레이더 리포트를 등록합니다.</p>
+          <p className="text-muted-foreground">기업, 기관, 센터 정보를 관리하고, 기업 프로필을 등록합니다.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" asChild>

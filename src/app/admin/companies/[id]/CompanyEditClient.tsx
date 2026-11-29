@@ -405,7 +405,7 @@ export function CompanyEditClient({ company: initialCompany, regions }: Props) {
         });
     };
 
-    const publicUrl = `/insight-radar/${company.slug || company.id}`;
+    const publicUrl = `/companies/${company.slug || company.id}`;
 
     return (
         <div className="space-y-6">
@@ -586,10 +586,10 @@ export function CompanyEditClient({ company: initialCompany, regions }: Props) {
                             <div className="pt-2 flex items-center justify-between p-3 bg-muted/40 rounded-lg border border-dashed">
                                 <div className="space-y-0.5">
                                     <Label className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                        인사이트 레이더 주요 추천 조직 등록
+                                        기업 프로필 목록 추천 기업으로 등록
                                     </Label>
                                     <p className="text-[11px] text-muted-foreground">
-                                        활성화 시 레이더 홈 메인 스포트라이트 영역에 우선 노출됩니다.
+                                        활성화 시 기업 프로필 목록 상단 스포트라이트 영역에 우선 노출됩니다.
                                     </p>
                                 </div>
                                 <input

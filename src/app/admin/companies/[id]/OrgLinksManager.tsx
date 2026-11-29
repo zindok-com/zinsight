@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
-import { BrandIcon } from '@/components/public/insight-radar/links/BrandIcon';
+import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
 import {
     getOrganizationLinks,
     saveOrganizationCardItems,
@@ -33,7 +33,7 @@ function shortUrl(url: string): string {
 }
 
 /**
- * 진사이트 카드(/insight-radar/[slug]/links) 링크 관리.
+ * 진사이트 카드(/companies/[slug]/links) 링크 관리.
  * 링크 주소·문구는 프로필 편집의 '공식 채널'에서만 바꾸고, 여기서는 순서·노출·형태만 정한다.
  * 새로 추가한 공식 채널은 기본 형태로 카드 맨 뒤에 자동으로 붙는다. reloadKey가 바뀌면(프로필 저장 후) 다시 불러온다
  */
@@ -92,7 +92,7 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
     };
 
     const autoClicks = clickSummary.filter((c) => !/^(link|auto|ch):/.test(c.key));
-    const previewHref = slug ? `/insight-radar/${slug}/links` : `/insight-radar/${organizationId}/links`;
+    const previewHref = slug ? `/companies/${slug}/links` : `/companies/${organizationId}/links`;
     const editable = mode === 'channels';
 
     return (

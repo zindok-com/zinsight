@@ -118,7 +118,7 @@ export default function TermsPage() {
                                 제2조 (용어의 정의)
                             </h2>
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-3">
-                                <p>1. <strong>&quot;서비스&quot;</strong>라 함은 회사가 제공하는 &apos;인사이트 레이더(Insight Radar)&apos; 기업/산업 데이터 분석 대시보드, &apos;진사이트 매거진&apos; 뉴스레터 콘텐츠 및 비즈니스 관련 큐레이션 정보 일체를 의미합니다.</p>
+                                <p>1. <strong>&quot;서비스&quot;</strong>라 함은 회사가 제공하는 &apos;기업 프로필(Company Profile)&apos; 기업/산업 데이터 분석 대시보드, &apos;진사이트 매거진&apos; 뉴스레터 콘텐츠 및 비즈니스 관련 큐레이션 정보 일체를 의미합니다.</p>
                                 <p>2. <strong>&quot;회원&quot;</strong>이라 함은 회사의 서비스에 접속하여 본 약관에 동의하고 계정을 등록한 실무자, 기업 또는 개인 이용자를 뜻합니다.</p>
                                 <p>3. <strong>&quot;콘텐츠&quot;</strong>라 함은 서비스상에 게재된 텍스트, 이미지, 수치 분석 데이터, 산업 리포트, 뉴스레터 자료 등 회사가 제작 및 유통하는 모든 유무형의 정보를 의미합니다.</p>
                             </div>

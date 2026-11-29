@@ -140,7 +140,7 @@ export default function OrganizationSelector({ selected, onChange, currentRegion
                     </div>
                 ))}
                 {selected.length === 0 && (
-                    <p className="text-xs text-slate-400 py-1">연결된 인사이트 레이더 조직이 없습니다.</p>
+                    <p className="text-xs text-slate-400 py-1">연결된 기업 프로필이 없습니다.</p>
                 )}
             </div>
 
@@ -150,7 +150,7 @@ export default function OrganizationSelector({ selected, onChange, currentRegion
                     <div className="relative flex-1">
                         <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                         <Input
-                            placeholder="인사이트 레이더 기업/기관 검색..."
+                            placeholder="기업 프로필 검색..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="pl-9 bg-white border-slate-200"
@@ -213,7 +213,7 @@ export default function OrganizationSelector({ selected, onChange, currentRegion
                         <DialogHeader>
                             <DialogTitle className="text-lg font-bold text-slate-800">새 조직 인라인 등록</DialogTitle>
                             <DialogDescription className="text-xs text-slate-500 mt-1">
-                                인사이트 레이더에 존재하지 않는 새로운 기업/기관 정보를 최소 사양으로 즉시 생성합니다.
+                                기업 프로필에 없는 새로운 기업/기관 정보를 최소 사양으로 즉시 생성합니다.
                             </DialogDescription>
                         </DialogHeader>
 

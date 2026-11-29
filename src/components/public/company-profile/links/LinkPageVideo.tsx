@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { getYoutubeId } from '@/lib/radar';
-import { isInternalTraffic, trackLinkPageVideoAuto, trackLinkPageVideoPlay } from '@/components/public/insight-radar/links/LinkPageTracker';
-import { useVideoWatch, type VideoWatchTrigger } from '@/components/public/insight-radar/video-watch';
+import { isInternalTraffic, trackLinkPageVideoAuto, trackLinkPageVideoPlay } from '@/components/public/company-profile/links/LinkPageTracker';
+import { useVideoWatch, type VideoWatchTrigger } from '@/components/public/company-profile/video-watch';
 
 interface LinkPageVideoProps {
     videoUrl: string;

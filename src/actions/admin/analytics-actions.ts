@@ -393,7 +393,7 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
 
     const dateRange = buildDateRange(periodDays);
     const orgIdentifier = org.slug || String(org.id);
-    const pageUrl = `https://www.zinsight.co.kr/insight-radar/${orgIdentifier}`;
+    const pageUrl = `https://www.zinsight.co.kr/companies/${orgIdentifier}`;
 
     // F-02: 조직 등록 링크 수집 (company_url + backlinks JSON)
     const orgLinks: string[] = [];

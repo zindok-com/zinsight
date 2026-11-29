@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.9,
         },
         {
-            url: `${baseUrl}/insight-radar`,
+            url: `${baseUrl}/companies`,
             lastModified: new Date(),
             changeFrequency: 'daily',
             priority: 0.9,
@@ -108,7 +108,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
 
         const orgRoutes: MetadataRoute.Sitemap = organizations.map((org) => ({
-            url: `${baseUrl}/insight-radar/${org.slug || org.id}`,
+            url: `${baseUrl}/companies/${org.slug || org.id}`,
             lastModified: org.updated_at,
             changeFrequency: 'weekly' as const,
             priority: 0.6,

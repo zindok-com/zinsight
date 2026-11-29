@@ -48,7 +48,7 @@ export function PublicFooter() {
                     <div className="grid grid-cols-3 gap-4 sm:gap-8 md:gap-12 w-full md:w-auto">
                         <div className="flex flex-col gap-1 sm:gap-2">
                             <span className="text-[11px] sm:text-zi-label font-bold uppercase text-zi-primary tracking-wider">탐색</span>
-                            <Link href="/insight-radar" className="py-1 text-[13px] sm:text-zi-body-md text-slate-500 hover:underline decoration-1 leading-snug">인사이트 레이더</Link>
+                            <Link href="/companies" className="py-1 text-[13px] sm:text-zi-body-md text-slate-500 hover:underline decoration-1 leading-snug">기업 프로필</Link>
                             <Link href="/magazine" className="py-1 text-[13px] sm:text-zi-body-md text-slate-500 hover:underline decoration-1 leading-snug">매거진 홈</Link>
                             <FooterLink link={ZINSIGHT_NEWS_LINK} />
                         </div>

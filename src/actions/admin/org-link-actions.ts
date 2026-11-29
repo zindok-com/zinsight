@@ -170,7 +170,7 @@ export async function saveOrganizationCardItems(organizationId: number, input: A
             }
         });
 
-        revalidatePath(`/insight-radar/${org.slug || String(org.id)}/links`);
+        revalidatePath(`/companies/${org.slug || String(org.id)}/links`);
         return { success: true as const, count: items.length };
     } catch (error) {
         console.error('Failed to save organization card items:', error);

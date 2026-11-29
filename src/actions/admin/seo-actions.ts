@@ -48,7 +48,7 @@ export async function getSeoMonitoringOverview() {
         note: '네이버 검색 API 연동 완료 (서치어드바이저는 공식 색인 API 미제공으로 웹마스터 수동 제출 관리)',
     };
 
-    // 3. DB 콘텐츠 통계 (매거진 포스트 & 인사이트 레이더 조직)
+    // 3. DB 콘텐츠 통계 (매거진 포스트 & 기업 프로필 조직)
     const [publishedPostsCount, structuredPostsCount, localPostsCount, organizationsCount] =
         await Promise.all([
             prisma.magazinePost.count({
@@ -168,7 +168,7 @@ export async function getGoogleIndexingReport(periodDays: number | 'all' = 30) {
 
     // 4. 레이더 조직별 색인 매칭
     const orgIndexReport = organizations.map((org) => {
-        const targetPath = `/insight-radar/${org.slug || org.id}`;
+        const targetPath = `/companies/${org.slug || org.id}`;
         const gscData =
             indexedUrlMap.get(targetPath) ||
             (org.slug ? indexedUrlMap.get(org.slug) : undefined) ||

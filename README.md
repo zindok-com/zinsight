@@ -1,7 +1,7 @@
 # ZINSIGHT (진사이트)
 
 > **AI-powered B2B Enterprise Profiling & Hybrid Business Media Platform**  
-> 관내 기업·기관 프로파일링 데이터베이스(**인사이트 레이더**)와 심층 비즈니스 저널리즘(**매거진**)을 통합 제공하는 데이터 인텔리전스 미디어 플랫폼입니다.
+> 관내 기업·기관 프로파일링 데이터베이스(**기업 프로필**)와 심층 비즈니스 저널리즘(**매거진**)을 통합 제공하는 데이터 인텔리전스 미디어 플랫폼입니다.
 
 Next.js 15(App Router)와 Prisma ORM, MariaDB를 기반으로 구축되었으며, 지자체 관내 기업·기관 정보의 체계적인 수집·분석과 고도화된 매거진 CMS, 실시간 검색/방문자 애널리틱스를 제공합니다.
 
@@ -9,7 +9,7 @@ Next.js 15(App Router)와 Prisma ORM, MariaDB를 기반으로 구축되었으며
 
 ## 🚀 핵심 도메인 및 주요 기능
 
-### 1. 📡 인사이트 레이더 (Insight Radar & Profiling)
+### 1. 📡 기업 프로필 (Company Profile & Profiling)
 - **지역(Region) 중심 관내 기업·기관 데이터베이스**:
   - 지자체(안양, 광명, 군포, 시흥, 의왕 등) 단위로 관내 기업, 공공기관, 테크 스타트업을 체계적으로 분류 및 아카이빙합니다.
 - **기업·기관 프로필 허브**:
@@ -73,8 +73,8 @@ Next.js 15(App Router)와 Prisma ORM, MariaDB를 기반으로 구축되었으며
 src/
 ├── app/
 │   ├── (public)/                 # 공개 프론트엔드 라우트
-│   │   ├── page.tsx              # 홈 화면 (인사이트 레이더 + 매거진 캐러셀)
-│   │   ├── insight-radar/        # 인사이트 레이더 관내 기업 목록 및 상세
+│   │   ├── page.tsx              # 홈 화면 (기업 프로필 + 매거진 캐러셀)
+│   │   ├── companies/        # 기업 프로필 관내 기업 목록 및 상세
 │   │   ├── magazine/             # 매거진 허브 및 기사 상세 (테크/로컬)
 │   │   └── authors/              # 필진/저자 프로필 지면
 │   ├── admin/                    # 관리자 CMS

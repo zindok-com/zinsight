@@ -122,7 +122,7 @@ export default async function MagazinePage() {
                                         <th className="px-4 py-3 font-medium">순위</th>
                                         <th className="px-4 py-3 font-medium">기사 제목</th>
                                         <th className="px-4 py-3 font-medium text-right">조회수 (GA4)</th>
-                                        <th className="px-4 py-3 font-medium text-right">레이더 전환수</th>
+                                        <th className="px-4 py-3 font-medium text-right">프로필 전환수</th>
                                         <th className="px-4 py-3 font-medium text-right">전환율</th>
                                     </tr>
                                 </thead>

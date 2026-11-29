@@ -5,10 +5,10 @@ import { getOrgLinkPage, type LinkPageInquiry, type LinkPageLink } from '@/lib/o
 import { linkPageKindOf, type LinkPageLinkKind } from '@/lib/org-links';
 import { CHANNEL_TYPES } from '@/lib/org-channels';
 import { formatRadarDate, getOrgInitial } from '@/lib/radar';
-import { BrandIcon } from '@/components/public/insight-radar/links/BrandIcon';
-import { LinkPageTracker } from '@/components/public/insight-radar/links/LinkPageTracker';
-import { LinkPageVideo } from '@/components/public/insight-radar/links/LinkPageVideo';
-import { LinkPageLeadForm } from '@/components/public/insight-radar/links/LinkPageLeadForm';
+import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
+import { LinkPageTracker } from '@/components/public/company-profile/links/LinkPageTracker';
+import { LinkPageVideo } from '@/components/public/company-profile/links/LinkPageVideo';
+import { LinkPageLeadForm } from '@/components/public/company-profile/links/LinkPageLeadForm';
 import { siteConfig } from '@/config/site';
 
 // 링크 페이지는 사이트 공통 헤더·푸터 없이 단독 화면으로 렌더링 (명함 QR·SNS 프로필 링크용)
@@ -69,7 +69,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
     const data = await getOrgLinkPage(decodeURIComponent(id));
     if (!data) notFound();
 
-    const profilePath = `/insight-radar/${encodeURIComponent(data.slug)}`;
+    const profilePath = `/companies/${encodeURIComponent(data.slug)}`;
     const iconLinks = data.links.filter((l) => l.display === 'icon');
     const cardLinks = data.links.filter((l) => l.display === 'card');
     const buttonLinks = data.links.filter((l) => l.display === 'button');
@@ -134,7 +134,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                     }
                                 />
                                 <span className="min-w-0 flex-1">
-                                    <span className="block text-[11px] font-semibold text-zi-blue">진사이트 인사이트 레이더</span>
+                                    <span className="block text-[11px] font-semibold text-zi-blue">진사이트 기업 프로필</span>
                                     <span className="block truncate text-[15px] font-bold text-slate-900">프로필 전체 보기</span>
                                     <span className="block truncate text-xs text-slate-500">개요 · 제품·서비스 · 주요 활동</span>
                                 </span>
@@ -197,7 +197,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                         </ul>
                     )}
 
-                    {/* ⑥ 하단 표기: '진사이트 인사이트 레이더'는 위 프로필 카드 라벨 하나만 두고 여기는 브랜드 표기 (통계 key 'home' 유지) */}
+                    {/* ⑥ 하단 표기: '진사이트 기업 프로필'는 위 프로필 카드 라벨 하나만 두고 여기는 브랜드 표기 (통계 key 'home' 유지) */}
                     <p className="mt-10 text-center text-xs text-slate-400">
                         <a
                             href="/"

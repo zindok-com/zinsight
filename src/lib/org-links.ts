@@ -2,7 +2,7 @@ import { safeHttpUrl } from './utils';
 import { normalizeExtraMaterials } from './org-materials';
 import { CHANNEL_TYPES, detectChannelType } from './org-channels';
 
-// 조직 링크 페이지(/insight-radar/[slug]/links) 공용 정의. 서버·관리자 화면에서 함께 사용.
+// 조직 링크 페이지(/companies/[slug]/links) 공용 정의. 서버·관리자 화면에서 함께 사용.
 // 링크 원본은 공식 채널(src/lib/org-channels.ts). 아래 OrgLinkKind·deriveDefaultOrgLinks·normalizeOrgLinks는
 // 공식 채널로 옮기기 전 조직의 화면 표시와 이전 스크립트(auto:{n} 클릭 매핑)용으로만 남긴다
 

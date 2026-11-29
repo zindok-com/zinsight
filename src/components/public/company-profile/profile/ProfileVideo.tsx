@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { getYoutubeId } from '@/lib/radar';
-import { useVideoWatch, type VideoWatchTrigger } from '@/components/public/insight-radar/video-watch';
+import { useVideoWatch, type VideoWatchTrigger } from '@/components/public/company-profile/video-watch';
 
 interface ProfileVideoProps {
     videoUrl: string;

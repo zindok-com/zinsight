@@ -44,7 +44,7 @@ export const QR_CODE_PATTERN = /^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
  * 링크 페이지는 자체 통계의 유입 경로 집계를 위해 src=코드를 함께 전달
  */
 export function buildQrDestination(code: string, slugOrId: string, mode: string, channel = 'businesscard'): string {
-    const path = `/insight-radar/${encodeURIComponent(slugOrId)}${mode === 'links' ? '/links' : ''}`;
+    const path = `/companies/${encodeURIComponent(slugOrId)}${mode === 'links' ? '/links' : ''}`;
     const url = new URL(path, SITE_BASE_URL);
     const utm = CHANNEL_UTM[isQrChannel(channel) ? channel : 'businesscard'];
     if (mode === 'links') url.searchParams.set('src', code);

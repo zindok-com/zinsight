@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getRadarCompanies } from '@/actions/insight-radar-actions';
+import { getRadarCompanies } from '@/actions/company-profile-actions';
 import { getHeadlineMagazinePosts } from '@/actions/public/magazine-actions';
 import { MagazineCarousel } from '@/components/public/home/MagazineCarousel';
 import { AiCitationCases } from '@/components/public/home/AiCitationCases';
@@ -52,7 +52,7 @@ export default async function PublicHomePage() {
                 },
                 'potentialAction': {
                     '@type': 'SearchAction',
-                    'target': 'https://www.zinsight.co.kr/insight-radar?q={search_term_string}',
+                    'target': 'https://www.zinsight.co.kr/companies?q={search_term_string}',
                     'query-input': 'required name=search_term_string',
                 },
             },
@@ -65,8 +65,8 @@ export default async function PublicHomePage() {
             {
                 '@type': 'SiteNavigationElement',
                 '@id': 'https://www.zinsight.co.kr/#nav-radar',
-                'name': '인사이트 레이더',
-                'url': 'https://www.zinsight.co.kr/insight-radar',
+                'name': '기업 프로필',
+                'url': 'https://www.zinsight.co.kr/companies',
             },
         ],
     };
@@ -93,10 +93,10 @@ export default async function PublicHomePage() {
                         {identity.heroDescription}
                     </p>
 
-                    {/* 통합 검색바 (인사이트 레이더 이동 버튼으로 사용되던 부분 주석 처리) */}
+                    {/* 통합 검색바 (기업 프로필 이동 버튼으로 사용되던 부분 주석 처리) */}
                     {/* 
                     <div className="mx-auto mb-12 max-w-2xl relative">
-                        <Link href="/insight-radar" className="group relative block">
+                        <Link href="/companies" className="group relative block">
                             <div className="flex h-16 w-full items-center rounded-zi-btn border border-zi-outline-variant bg-zi-surface pl-14 pr-6 transition-all shadow-sm group-hover:shadow-md group-hover:border-zi-primary-container">
                                 <svg
                                     className="absolute left-4 h-6 w-6 text-zi-outline"
@@ -118,14 +118,14 @@ export default async function PublicHomePage() {
                     {/* CTA 버튼 */}
                     <div className="flex flex-col justify-center gap-3 sm:flex-row mt-2 px-2 sm:px-0">
                         <Link
-                            href="/insight-radar"
+                            href="/companies"
                             className="inline-flex items-center justify-center rounded-zi-btn bg-zi-primary px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 shadow-sm hover:bg-zi-primary/90 gap-2"
                         >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3" />
                             </svg>
-                            인사이트 레이더 둘러보기
+                            기업 프로필 둘러보기
                         </Link>
                         <Link
                             href="/magazine"

@@ -107,11 +107,11 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                                 <p className="text-2xl font-bold text-slate-900">{(summary.views ?? 0).toLocaleString()}회</p>
                             </div>
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
-                                <p className="text-[11px] text-slate-500 font-medium">레이더 프로필 전환</p>
+                                <p className="text-[11px] text-slate-500 font-medium">기업 프로필 전환</p>
                                 <p className="text-2xl font-bold text-indigo-700">{(summary.radarClicks ?? 0).toLocaleString()}회</p>
                             </div>
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
-                                <p className="text-[11px] text-slate-500 font-medium">전환율 (조회→레이더)</p>
+                                <p className="text-[11px] text-slate-500 font-medium">전환율 (조회→프로필)</p>
                                 <p className="text-2xl font-bold text-emerald-700">
                                     {summary.conversionRate != null ? `${summary.conversionRate}%` : '—'}
                                 </p>

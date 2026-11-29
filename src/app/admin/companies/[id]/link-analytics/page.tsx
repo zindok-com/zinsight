@@ -61,7 +61,7 @@ export default async function LinkAnalyticsPage({ params, searchParams }: PagePr
     const [stats, shareLink] = await Promise.all([getLinkPageStats(Number(id), range), getShareLink(Number(id))]);
     if (!stats) notFound();
 
-    const linkPageUrl = `/insight-radar/${encodeURIComponent(stats.org.slug)}/links`;
+    const linkPageUrl = `/companies/${encodeURIComponent(stats.org.slug)}/links`;
     const periodHref = (p: string) => `/admin/companies/${id}/link-analytics?period=${p}`;
     const periodClass = (active: boolean) =>
         `inline-flex h-10 sm:h-8 items-center rounded-md border px-3 text-xs font-semibold ${

@@ -51,7 +51,7 @@ export function RadarSearchBar({
             sp.set(key, value);
         }
         const qs = sp.toString();
-        return qs ? `/insight-radar?${qs}` : '/insight-radar';
+        return qs ? `/companies?${qs}` : '/companies';
     };
 
     // 칩 링크는 서버 렌더링 시점의 현재 조건 기준으로 생성 (JS 없이도 이동 가능)
@@ -62,7 +62,7 @@ export function RadarSearchBar({
         if (currentQuery) sp.set('q', currentQuery);
         if (currentSort !== 'recent') sp.set('sort', currentSort);
         const qs = sp.toString();
-        return qs ? `/insight-radar?${qs}` : '/insight-radar';
+        return qs ? `/companies?${qs}` : '/companies';
     };
 
     const hasFilter = !!(currentRegionId || currentEntityType || currentQuery);
@@ -78,7 +78,7 @@ export function RadarSearchBar({
 
             <form
                 ref={formRef}
-                action="/insight-radar"
+                action="/companies"
                 method="get"
                 role="search"
                 onSubmit={(e) => {
@@ -128,7 +128,7 @@ export function RadarSearchBar({
                     </button>
                     {hasFilter && (
                         <Link
-                            href="/insight-radar"
+                            href="/companies"
                             className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-zi-primary"
                             aria-label="검색 조건 초기화"
                         >

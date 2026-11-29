@@ -40,11 +40,11 @@ zinsight/
 │   │   ├── public/               # 일반 사용자 공개 페이지용 서버 액션
 │   │   │   └── magazine-actions.ts     # 매거진 공개 목록 및 태그별 조회
 │   │   ├── dashboard-actions.ts  # 관리자 대시보드 요약 지표 집계
-│   │   └── insight-radar-actions.ts # 관내 기업 프로필 및 레이더 검색/필터 액션
+│   │   └── company-profile-actions.ts # 관내 기업 프로필 및 레이더 검색/필터 액션
 │   ├── app/
 │   │   ├── (public)/             # 공개 프론트엔드 라우트 그룹 (URL에 노출되지 않음)
-│   │   │   ├── page.tsx          # 메인 랜딩 (인사이트 레이더 요약 + 매거진 캐러셀)
-│   │   │   ├── insight-radar/    # 인사이트 레이더 허브 (/insight-radar)
+│   │   │   ├── page.tsx          # 메인 랜딩 (기업 프로필 요약 + 매거진 캐러셀)
+│   │   │   ├── companies/    # 기업 프로필 허브 (/companies)
 │   │   │   │   ├── page.tsx      # 관내 기업/기관 검색 및 디렉토리
 │   │   │   │   └── [id]/page.tsx # 기업 상세 프로필 (ID 또는 Slug 기반 301 지원)
 │   │   │   ├── magazine/         # 매거진 허브 (/magazine)
@@ -96,7 +96,7 @@ zinsight/
 │   │   │   └── companies/        # 기업 관리 및 임포트 모달
 │   │   ├── public/               # 일반 사용자용 UI 컴포넌트
 │   │   │   ├── magazine/         # MagazinePostDetail (마크다운 파서, 캡션 렌더링)
-│   │   │   └── insight-radar/    # RadarCompanyCard, RadarSearchBar 등
+│   │   │   └── companies/    # RadarCompanyCard, RadarSearchBar 등
 │   │   ├── layout/               # GNB, Footer, AdminSidebar
 │   │   └── ui/                   # shadcn/ui 기반 아토믹 컴포넌트
 │   ├── lib/
@@ -187,7 +187,7 @@ erDiagram
 - **태그 아카이브 지면 신설**:
   - 기존 `?q=` 쿼리 파라미터 검색 방식 대신 `/magazine/tags/[slug]` 정식 아카이브 라우트 구축 및 SEO 동적 메타데이터 적용.
 
-### 2) 인사이트 레이더 (Region 중심 재편)
+### 2) 기업 프로필 (Region 중심 재편)
 - 레거시 `Industry` 체계를 완전히 폐지하고 **`Region`(지자체)** 기준으로 관내 기업·기관을 100% 통합.
 - 기업 프로필에 영문 슬러그(`slug`)를 도입하고 `id`와 `slug` 접근 시 표준 URL로 301 영구 리다이렉트 처리.
 - 관내 기업 상세 페이지에서 실시간 크롤링된 관련 뉴스 피드 연동.

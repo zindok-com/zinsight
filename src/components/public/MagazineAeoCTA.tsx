@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { getRadarCompanies } from '@/actions/insight-radar-actions';
+import { getRadarCompanies } from '@/actions/company-profile-actions';
 
 export default async function MagazineAeoCTA() {
     const { companies } = await getRadarCompanies({}, 1, 15);
@@ -16,10 +16,10 @@ export default async function MagazineAeoCTA() {
             <div className="relative z-10 w-full max-w-2xl mx-auto">
                 <div className="mb-6">
                     <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/80 text-[11px] font-bold uppercase tracking-widest mb-3 border border-white/10">
-                        진사이트 레이더
+                        진사이트 기업 프로필
                     </span>
                     <h3 className="font-h2 text-[22px] sm:text-[24px] text-white mb-3 leading-tight tracking-tight">
-                        최근 인사이트 레이더에 등록된 기업
+                        최근 등록된 기업 프로필
                     </h3>
                     <p className="text-[14px] sm:text-[15px] text-white/70 leading-relaxed font-light break-keep">
                         차세대 AI 검색 최적화(GEO)와 웹 표준 SEO를 통해 비즈니스 가치를 입증하는 혁신 기업 리스트입니다.
@@ -44,10 +44,10 @@ export default async function MagazineAeoCTA() {
                 </div>
 
                 <Link 
-                    href="/insight-radar"
+                    href="/companies"
                     className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-zi-primary font-bold rounded-zi-btn hover:bg-white/90 transition-all active:scale-[0.98] shadow-lg shadow-black/20"
                 >
-                    인사이트 레이더 보기 <ArrowRight className="w-4 h-4" />
+                    기업 프로필 보기 <ArrowRight className="w-4 h-4" />
                 </Link>
             </div>
             

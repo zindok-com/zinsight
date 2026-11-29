@@ -6,7 +6,7 @@ import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import type { RadarRegionWithStats } from '@/actions/insight-radar-actions';
+import type { RadarRegionWithStats } from '@/actions/company-profile-actions';
 
 interface RadarFilterBarProps {
     regions: RadarRegionWithStats[];
@@ -47,7 +47,7 @@ export function RadarFilterBar({
         // 필터 변경 시 페이지 초기화
         params.delete('page');
         startTransition(() => {
-            router.push(`/insight-radar?${params.toString()}`);
+            router.push(`/companies?${params.toString()}`);
         });
     }
 
@@ -59,7 +59,7 @@ export function RadarFilterBar({
     function clearAll() {
         setInputValue('');
         startTransition(() => {
-            router.push('/insight-radar');
+            router.push('/companies');
         });
     }
 

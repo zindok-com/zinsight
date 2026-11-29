@@ -141,7 +141,7 @@ export function OrgAnalyticsClient({ data, orgId, currentPeriod }: Props) {
                 <div className="rounded-xl border bg-card p-5 space-y-1">
                     <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">프로필 전체 조회수</p>
                     <p className="text-3xl font-bold">{summary.profileViews?.toLocaleString() ?? '—'}</p>
-                    <p className="text-[11px] text-muted-foreground">레이더 프로필 총 열람 횟수</p>
+                    <p className="text-[11px] text-muted-foreground">기업 프로필 총 열람 횟수</p>
                 </div>
                 <div className="rounded-xl border bg-card p-5 space-y-1">
                     <p className="text-xs text-emerald-600 font-medium uppercase tracking-wide">포스트 ➔ 프로필 유입</p>

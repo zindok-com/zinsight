@@ -73,7 +73,7 @@ export function CollapsibleTagGroup({
                             items.map((item, i) => (
                                 <Link
                                     key={i}
-                                    href={`/insight-radar?q=${encodeURIComponent(item)}`}
+                                    href={`/companies?q=${encodeURIComponent(item)}`}
                                     className={`inline-block px-2.5 sm:px-3 py-1 ${badgeStyle.bg} ${badgeStyle.text} hover:opacity-85 hover:shadow-xs transition-all rounded-full text-xs sm:text-sm font-medium border ${badgeStyle.border}`}
                                     title={`"${item}" 관련 기업 및 기술 검색`}
                                 >

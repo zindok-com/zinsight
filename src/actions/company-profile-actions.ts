@@ -375,7 +375,7 @@ export async function getRadarCompanyDetail(companyIdOrSlug: number | string) {
 
 // ─────────────────────────────────────────────
 // 같은 지역의 다른 조직 (현재 조직 제외, 최근 활동순, 최대 3곳)
-// 정렬은 목록(/insight-radar?regionId=) 기본 정렬(최근 활동순)과 동일하게 맞춤
+// 정렬은 목록(/companies?regionId=) 기본 정렬(최근 활동순)과 동일하게 맞춤
 // ─────────────────────────────────────────────
 
 export async function getRadarRegionPeers(

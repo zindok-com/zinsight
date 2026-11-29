@@ -188,7 +188,7 @@ export function RealtimeAndB2BVisitorsCard({
                                     아직 기록된 외부 기관/네트워크 방문 로그가 없습니다.
                                 </p>
                                 <p className="text-[11px] text-slate-500 max-w-md mx-auto leading-relaxed">
-                                    외부 방문자가 매거진 기사 또는 인사이트 레이더 조직 프로필을 열람하면 공인 IP의 ASN/Whois 기관명이 자동으로 이곳에 기록됩니다. (예: 안양시청 행정망, 대림대학교, 기업 사내망 등)
+                                    외부 방문자가 매거진 기사 또는 기업 프로필을 열람하면 공인 IP의 ASN/Whois 기관명이 자동으로 이곳에 기록됩니다. (예: 안양시청 행정망, 대림대학교, 기업 사내망 등)
                                 </p>
                             </div>
                         ) : (

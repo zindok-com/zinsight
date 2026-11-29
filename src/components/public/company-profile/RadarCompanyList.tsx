@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, SearchX } from 'lucide-react';
-import type { RadarCompanyCard } from '@/actions/insight-radar-actions';
+import type { RadarCompanyCard } from '@/actions/company-profile-actions';
 import {
     buildListTagline,
     flattenRadarKeywords,
@@ -65,7 +65,7 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                 <p className="text-sm text-zi-on-surface-variant">해당 조건에 맞는 조직 또는 기업 데이터가 없습니다.</p>
                 {!isInitialState && (
                     <Link
-                        href="/insight-radar"
+                        href="/companies"
                         className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-200 px-5 text-sm font-semibold text-zi-primary transition-colors hover:bg-zi-surface-container"
                     >
                         전체 조직 보기 <ArrowRight className="h-4 w-4" />
@@ -79,7 +79,7 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
         const keywords = flattenRadarKeywords(parseRadarKeywords(company.core_keywords));
         return {
             company,
-            href: `/insight-radar/${company.slug || company.id}`,
+            href: `/companies/${company.slug || company.id}`,
             meta: [company.entity_type, company.region?.name ?? company.hq_location].filter(Boolean).join(' · '),
             tagline: buildListTagline(company.company_name, company.tagline, company.business_summary),
             keywords,

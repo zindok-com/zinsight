@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Download, ExternalLink, MessageSquare } from 'lucide-react';
-import { getRadarCompanyDetail, getRadarRegionPeers } from '@/actions/insight-radar-actions';
+import { getRadarCompanyDetail, getRadarRegionPeers } from '@/actions/company-profile-actions';
 import { OrganizationTracker } from '@/components/public/analytics/ArticleTracker';
-import { CollapsibleTagGroup } from '@/components/public/insight-radar/CollapsibleTagGroup';
-import { ProfileOverview } from '@/components/public/insight-radar/profile/ProfileOverview';
-import { ProfileSectionNav } from '@/components/public/insight-radar/profile/ProfileSectionNav';
-import { ProfileTimelineList } from '@/components/public/insight-radar/profile/ProfileTimelineList';
-import { ProfileVideo } from '@/components/public/insight-radar/profile/ProfileVideo';
-import { BrandIcon } from '@/components/public/insight-radar/links/BrandIcon';
+import { CollapsibleTagGroup } from '@/components/public/company-profile/CollapsibleTagGroup';
+import { ProfileOverview } from '@/components/public/company-profile/profile/ProfileOverview';
+import { ProfileSectionNav } from '@/components/public/company-profile/profile/ProfileSectionNav';
+import { ProfileTimelineList } from '@/components/public/company-profile/profile/ProfileTimelineList';
+import { ProfileVideo } from '@/components/public/company-profile/profile/ProfileVideo';
+import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
 import { siteConfig } from '@/config/site';
 import { channelSameAs, primaryHomepage, profileHeaderChannels, type ChannelType } from '@/lib/org-channels';
 import { sanitizeHref, safeHttpUrl } from '@/lib/utils';
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const company = await getRadarCompanyDetail(id);
     if (!company) return { title: '조직을 찾을 수 없습니다' };
 
-    const url = `${SITE_BASE_URL}/insight-radar/${company.slug || company.id}`;
+    const url = `${SITE_BASE_URL}/companies/${company.slug || company.id}`;
     
     const aliases = parseAliases(company.aliases);
     const coreKw = parseKeywords(company.core_keywords);
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ...(coreKw?.products || []),
         ...(coreKw?.target_market || []),
         '기업 프로필',
-        '인사이트 레이더',
+        '기업 프로필',
         '진사이트'
     ].filter(Boolean) as string[];
 
@@ -153,7 +153,7 @@ function parseAliases(aliases: any): string[] {
     return [];
 }
 
-export default async function InsightRadarDetailPage({ params }: PageProps) {
+export default async function CompanyProfilePage({ params }: PageProps) {
     const { id } = await params;
     const company = await getRadarCompanyDetail(id);
 
@@ -161,7 +161,7 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
 
     // slug가 존재하고, 현재 URL 파라미터(id)가 slug와 다른 경우 (숫자 ID 등으로 접근 시) 301 영구 리다이렉트
     if (company.slug && id !== company.slug) {
-        permanentRedirect(`/insight-radar/${company.slug}`);
+        permanentRedirect(`/companies/${company.slug}`);
     }
 
     // 같은 지역의 다른 조직 (최근 활동순 3곳)
@@ -169,7 +169,7 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
     const aliases = parseAliases(company.aliases);
     const coreKw = parseKeywords(company.core_keywords);
     const pageSlug = company.slug || String(company.id);
-    const url = `${SITE_BASE_URL}/insight-radar/${pageSlug}`;
+    const url = `${SITE_BASE_URL}/companies/${pageSlug}`;
 
     // 공식 채널: 헤더 바로가기(대표 홈페이지 포함 상위 N개, 소개자료 제외)와 A2 sameAs(sameAs 포함 종류의 정리된 주소)
     const channels = company.channels;
@@ -240,8 +240,8 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
                 '@id': buildBreadcrumbId(url),
                 'itemListElement': [
                     { '@type': 'ListItem', 'position': 1, 'name': '홈', 'item': SITE_BASE_URL },
-                    { '@type': 'ListItem', 'position': 2, 'name': '인사이트 레이더', 'item': `${SITE_BASE_URL}/insight-radar` },
-                    { '@type': 'ListItem', 'position': 3, 'name': company.region?.name || '지역', 'item': `${SITE_BASE_URL}/insight-radar?region=${company.region?.id}` },
+                    { '@type': 'ListItem', 'position': 2, 'name': '기업 프로필', 'item': `${SITE_BASE_URL}/companies` },
+                    { '@type': 'ListItem', 'position': 3, 'name': company.region?.name || '지역', 'item': `${SITE_BASE_URL}/companies?region=${company.region?.id}` },
                     { '@type': 'ListItem', 'position': 4, 'name': company.company_name, 'item': url },
                 ],
             },
@@ -393,11 +393,11 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
             <div className="mx-auto max-w-zi-container px-4 sm:px-6 py-5 sm:py-8 lg:py-10">
                 {/* ── 뒤로가기 ── */}
                 <Link
-                    href="/insight-radar"
+                    href="/companies"
                     className="mb-4 sm:mb-6 inline-flex min-h-11 items-center gap-2 text-zi-label font-semibold text-zi-on-surface-variant transition-colors hover:text-zi-primary"
                 >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    인사이트 레이더로 돌아가기
+                    기업 프로필 목록으로
                 </Link>
 
                 {/* ── 헤더: 로고/이니셜 + 조직명 + 유형·지역 / 데스크톱 CTA (문의 primary, 홈페이지 secondary) ── */}
@@ -668,7 +668,7 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
                                             return (
                                                 <li key={org.id}>
                                                     <Link
-                                                        href={`/insight-radar/${org.slug || org.id}`}
+                                                        href={`/companies/${org.slug || org.id}`}
                                                         className="flex min-h-14 items-center gap-3 py-2.5 group"
                                                     >
                                                         <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-sm font-bold text-zi-primary">
@@ -693,7 +693,7 @@ export default async function InsightRadarDetailPage({ params }: PageProps) {
                                         })}
                                     </ul>
                                     <Link
-                                        href={`/insight-radar?regionId=${company.region.id}`}
+                                        href={`/companies?regionId=${company.region.id}`}
                                         className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-zi-blue hover:underline underline-offset-2"
                                     >
                                         {company.region.name} 전체 보기

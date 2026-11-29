@@ -48,11 +48,11 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
                 <div className="flex items-center gap-2 mb-1">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-zi-secondary animate-pulse" />
                     <span className="text-[11px] font-bold uppercase tracking-widest text-white/50">
-                        Insight Radar
+                        Company Profile
                     </span>
                 </div>
                 <h3 className="font-h2 text-[20px] sm:text-[22px] text-white mb-1 leading-tight tracking-tight">
-                    최근 인사이트 레이더에 등록된 기업
+                    최근 등록된 기업 프로필
                 </h3>
                 <p className="text-[13px] text-white/50 mb-6">
                     총 {orgs.length}개 · 최신 등록순
@@ -61,8 +61,8 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
                 <div className="flex flex-wrap gap-2 mb-8">
                     {orgs.map((org) => {
                         const href = org.slug
-                            ? `/insight-radar/${org.slug}`
-                            : `/insight-radar/${org.id}`;
+                            ? `/companies/${org.slug}`
+                            : `/companies/${org.id}`;
                         return (
                             <Link
                                 key={org.id}
@@ -84,10 +84,10 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
                 </div>
 
                 <Link
-                    href="/insight-radar"
+                    href="/companies"
                     className="inline-flex items-center gap-2 text-[14px] font-semibold text-white/70 hover:text-white transition-colors group"
                 >
-                    인사이트 레이더 전체 보기
+                    기업 프로필 전체 보기
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
             </div>

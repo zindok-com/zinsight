@@ -46,15 +46,15 @@
 | 문구 | 지금 하드코딩된 곳 | 모을 위치 제안 |
 |---|---|---|
 | 기본 기자명 "진사이트 편집부" | `src/app/layout.tsx:31`, `MagazinePostDetail.tsx:354·458`, `MagazineCarousel.tsx:283`, `magazine/page.tsx:159·259·299`, `magazine/tags/[slug]/page.tsx:165·237·275`, `RegionHubClient.tsx:100·200`, 기사 상세 2종 `local/[region]/[slug]/page.tsx:159·330`, `tech-marketing/[slug]/page.tsx:138·277` (14곳) | `siteConfig.brand.editorialName` |
-| 브랜드명 '진사이트' (siteName·isPartOf name·OG 제목 꼬리) | `insight-radar/[id]/page.tsx:63·96·228`, `local/[region]/[slug]/page.tsx:110·162`, `tech-marketing/[slug]/page.tsx:90·141` | 이미 있는 `SITE_NAME`(=`brand.name`) 사용 |
+| 브랜드명 '진사이트' (siteName·isPartOf name·OG 제목 꼬리) | `companies/[id]/page.tsx:63·96·228`, `local/[region]/[slug]/page.tsx:110·162`, `tech-marketing/[slug]/page.tsx:90·141` | 이미 있는 `SITE_NAME`(=`brand.name`) 사용 |
 | 분류 이름 표 (`getCategoryLabel`: 테크 · 마케팅 / 기업 스포트라이트 / 관내 소식 / 뉴스레터) | `MagazinePostDetail.tsx:246-254`, `local/[region]/[slug]/page.tsx:11-19`, `tech-marketing/[slug]/page.tsx:11-19` (같은 함수가 3벌) | `src/lib/site.ts` 함수 하나 + 이름은 DB `magazine_categories.name` 우선 |
 | 지역 지면 탭 설명 3종 | `RegionHubClient.tsx:60·66·72` (DB `magazine_categories.description`과 같은 내용이 따로 있음) | DB 설명을 읽거나 `siteConfig.magazine.sectionDescriptions` |
 | 서비스 지역 나열 "안양·광명·의왕" (순서도 제각각) | `about/page.tsx:42`, `magazine/page.tsx:19`(안양·의왕·광명), `site.ts:145-146` | `siteConfig.serviceAreas` 배열 + 이어 붙이는 함수 |
 | 매거진 소개 문장 | `magazine/page.tsx:19·119`, `site.ts:111 magazineIntro`, `tags/[slug]/page.tsx:124-125`(다른 문구) | `identity.magazineIntro` 하나로 |
 | 후원 기사 고지문 2종 | `MagazinePostDetail.tsx:512-514` | `siteConfig.sponsorship.notice` / `eduNotice` |
-| 프로필 하단 '인사이트 레이더 안내' 문구 | `MagazinePostDetail.tsx:550` | `siteConfig.radarProfile.articleCta` |
+| 프로필 하단 '기업 프로필 안내' 문구 | `MagazinePostDetail.tsx:550` | `siteConfig.radarProfile.articleCta` |
 | 빈 목록 문구 | `magazine/page.tsx:270-273·310`, `tags/[slug]/page.tsx:246-249·286`, `RegionHubClient.tsx:211`, `news/page.tsx:79`, `radar-article-feed.tsx:15`, `RadarCompanyList.tsx:64-65` | `siteConfig.emptyStates` |
-| 프로필 제목 꼬리 "기업 분석 프로필" | `insight-radar/[id]/page.tsx:60·223`, `ArticleTracker.tsx:126`(제목에서 이 문구를 떼어 내는 정규식), `rss.xml/route.ts:74·79` | `siteConfig.radarProfile.titleSuffix`. **고칠 때 ArticleTracker 정규식도 함께 바꿔야 통계 이름이 깨지지 않습니다** |
+| 프로필 제목 꼬리 "기업 분석 프로필" | `companies/[id]/page.tsx:60·223`, `ArticleTracker.tsx:126`(제목에서 이 문구를 떼어 내는 정규식), `rss.xml/route.ts:74·79` | `siteConfig.radarProfile.titleSuffix`. **고칠 때 ArticleTracker 정규식도 함께 바꿔야 통계 이름이 깨지지 않습니다** |
 
 주소는 이미 한곳(`site.ts:86` `company.address`, JSON-LD는 `site.ts:266-270` `jsonLd.address`)에서 읽습니다. 코드 안에 다른 주소 표기는 없습니다. DB 표기 차이는 아래 DB 절에 있습니다.
 
@@ -66,15 +66,15 @@
 |---|---|---|---|---|---|
 | H1 | `src/config/site.ts:105`(metaDescription), `:109`(ogDescription) → `src/app/layout.tsx:29·57·70`, JSON-LD `src/lib/site.ts:120`(Organization), `src/app/(public)/page.tsx:56`(WebSite) | 진사이트는 기업 프로필과 기사로 검색엔진과 AI 답변에 우리 회사가 정확히 소개되도록 돕는 SEO·AEO·GEO 통합 기업 미디어 플랫폼입니다. 진독(ZINDOK)이 운영합니다. | 1 | 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 기사와 기업 프로필로 검색과 AI 답변에 회사가 정확히 소개되도록 돕습니다. 진독(ZINDOK)이 운영합니다. (JSON-LD 설명도 같은 값을 쓰므로 **JSON-LD 변경안**으로 승인 필요) | 상 ✅ 반영 |
 | H2 | `src/config/site.ts:112` keywords | '기업 홍보', 'AI 검색 노출' | 3 | '기업 홍보' → '지역 기업', 'AI 검색 노출' → '기업 미디어'. 나머지는 유지 | 상 ✅ 반영 |
-| H3 | `src/app/(public)/insight-radar/[id]/page.tsx:60`(title), `:223`(JSON-LD ProfilePage name), `:81`(keywords '기업 분석'), `src/app/rss.xml/route.ts:74·79` | {회사}: {지역} {키워드} 기업 분석 프로필 / [기업 프로필] {회사} - {지역} 기업 분석 정보 / 관내 기업 {회사} 비즈니스 분석 프로필 | 3 | {회사}: {지역} {키워드} 기업 프로필 / [기업 프로필] {회사} - {지역} 기업 정보. keywords '기업 분석' → '기업 프로필'. title이 바뀌므로 `ArticleTracker.tsx:126` 정규식도 함께 수정 (JSON-LD name은 변경안) | 상 ✅ 반영 |
-| H4 | `insight-radar/[id]/page.tsx:69` (business_summary가 없을 때 meta description) | {지역}소재 {회사}의 … 비즈니스 전문 프로필과 시장 인사이트를 확인하세요. | 3·4 | {지역} 소재 {회사}의 사업 소개, 제품·서비스, 관련 기사를 정리한 기업 프로필입니다. | 상 ✅ 반영 |
-| H5 | `insight-radar/[id]/page.tsx:224` JSON-LD description 기본값 | {회사}의 비즈니스 프로필 및 기술 분석 | 3 | {회사}의 사업 소개와 관련 기사를 정리한 기업 프로필 (JSON-LD 변경안) | 상 ✅ 반영 |
+| H3 | `src/app/(public)/companies/[id]/page.tsx:60`(title), `:223`(JSON-LD ProfilePage name), `:81`(keywords '기업 분석'), `src/app/rss.xml/route.ts:74·79` | {회사}: {지역} {키워드} 기업 분석 프로필 / [기업 프로필] {회사} - {지역} 기업 분석 정보 / 관내 기업 {회사} 비즈니스 분석 프로필 | 3 | {회사}: {지역} {키워드} 기업 프로필 / [기업 프로필] {회사} - {지역} 기업 정보. keywords '기업 분석' → '기업 프로필'. title이 바뀌므로 `ArticleTracker.tsx:126` 정규식도 함께 수정 (JSON-LD name은 변경안) | 상 ✅ 반영 |
+| H4 | `companies/[id]/page.tsx:69` (business_summary가 없을 때 meta description) | {지역}소재 {회사}의 … 비즈니스 전문 프로필과 시장 인사이트를 확인하세요. | 3·4 | {지역} 소재 {회사}의 사업 소개, 제품·서비스, 관련 기사를 정리한 기업 프로필입니다. | 상 ✅ 반영 |
+| H5 | `companies/[id]/page.tsx:224` JSON-LD description 기본값 | {회사}의 비즈니스 프로필 및 기술 분석 | 3 | {회사}의 사업 소개와 관련 기사를 정리한 기업 프로필 (JSON-LD 변경안) | 상 ✅ 반영 |
 | H6 | `src/app/(public)/magazine/local/[region]/page.tsx:54`(title), `:55`(description) | {지역} 비즈니스 허브: 관내 기업·지원사업 소식 / {지역} 관내 혁신 스타트업 성공 사례 및 소상공인 그로스 스토리, 진흥원 자금 혜택을 한데 모은 지자체 전용 지면입니다. | 2·3 | {지역} 지면: 지역 기업·기관 소식 / 진사이트 매거진 {지역} 지면입니다. {지역} 기업과 기관을 취재한 기사와 지원사업 소식을 모았습니다. | 상 ✅ 반영 |
 | H7 | `src/app/(public)/magazine/tech-marketing/[slug]/page.tsx:103` (요약 없을 때 description) | {제목} — 진사이트 매거진 리서치 콘텐츠 | 3 | {제목} — 진사이트 매거진 기사 | 상 ✅ 반영 |
 | H8 | `tech-marketing/[slug]/page.tsx:137`(OG article:section), `:225`(JSON-LD Breadcrumb), `:253`(articleSection) | 'Tech & Marketing' / '테크 · 마케팅' | 4 | 분류 이름(`post.category.name`, 예: '진사이트 소식'), 이동 경로 주소 `/magazine/news` (JSON-LD 변경안, 2026-11-26 매거진 정리 때 보고한 안과 같음) | 상 ✅ 반영 |
 | H9 | `src/app/(public)/magazine/local/[region]/[slug]/page.tsx:257` JSON-LD Breadcrumb | 'Local Hub' (`/magazine/local`, 지금은 301 주소) | 4 | 이 항목을 빼서 홈 › 매거진 › {지역} › 기사 4단계로 (JSON-LD 변경안) | 상 ✅ 반영 |
 | H10 | `local/[region]/[slug]/page.tsx:227`, `tech-marketing/[slug]/page.tsx:195` JSON-LD keywords | '파트너', 'Sponsored Content' | 4 | '협찬', '파트너 콘텐츠(협찬)' (영문 'Sponsored Content'는 유지할지 확인 필요) (JSON-LD 변경안) | 상 ✅ 반영 |
-| H11 | `src/app/rss.xml/route.ts:99` 채널 description | 진사이트 AEO·SEO·GEO 통합 마케팅 인텔리전스 및 관내 기업 분석 피드 | 3 | 진사이트 매거진 기사와 인사이트 레이더 기업 프로필 피드. 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. | 상 ✅ 반영 |
+| H11 | `src/app/rss.xml/route.ts:99` 채널 description | 진사이트 AEO·SEO·GEO 통합 마케팅 인텔리전스 및 관내 기업 분석 피드 | 3 | 진사이트 매거진 기사와 기업 프로필 피드. 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. | 상 ✅ 반영 |
 | H12 | `src/config/site.ts:103` heroDescription (메인 히어로) | 기업 이야기를 기사와 프로필로 정리해 검색과 AI 답변에 남기고, 찾아온 고객이 연락까지 이어지게 합니다. | 5 | 기업 이야기를 기사와 프로필로 정리해, 검색과 AI가 회사를 정확히 소개하도록 돕습니다. | 상 ✅ 반영 |
 | H13 | `src/components/public/home/AiCitationCases.tsx:75`, `:76`, `:89` (메인 '이렇게 작동합니다') | 정리된 기사와 기업 프로필이 답변의 근거 자료가 됩니다. / 프로필과 카드에서 홈페이지 방문과 문의로 이어집니다. / …찾아온 고객이 우리 회사까지 오게 합니다. | 5 | 기사와 기업 프로필을 답변의 근거로 쓰기 좋게 정리합니다. / 프로필과 카드에서 홈페이지와 문의로 바로 갈 수 있게 합니다. / …찾아온 고객이 우리 회사를 쉽게 찾도록 돕습니다. | 상 ✅ 반영 |
 | H14 | DB `authors.bio` (id 1 '이종섭', id 2 '이태경') → 기자 페이지 `author/[slug]/page.tsx:22`(meta description)·`:88`, 기사 하단 `MagazinePostDetail.tsx:461` | "데이터 가치 증명 플랫폼 진독(Zindok)…AI 기반 B2B 인텔리전스 미디어 플랫폼 '진사이트(Zinsight)'…" / "AI 기반 B2B 인텔리전스 미디어 플랫폼 Zinsight를 운영하는 진독의 대표로서…검색 노출 전략…" | 3·4 | 예) "진독(ZINDOK) 기술전략이사. 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼 진사이트의 기술을 맡고 있습니다." / "진독(ZINDOK) 대표. 진사이트를 운영합니다." (관리자 '발행자' 화면에서 사용자가 수정. DB라 위치만 보고) | 상 ⏳ 사용자 |
@@ -84,20 +84,20 @@
 | ID | 위치 | 현재 문구 | 유형 | 제안 문구 | 우선순위 |
 |---|---|---|---|---|---|
 | M1 | `src/config/site.ts:110` footerIntro (모든 페이지 푸터) | AI가 가장 먼저 찾는 기업으로 만듭니다. SEO·AEO·GEO 통합 기업 미디어 플랫폼, 진독(ZINDOK)이 운영합니다. | 1 | 진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진독(ZINDOK)이 운영합니다. (슬로건·보조 문구를 푸터에도 남길지는 확인 필요 C3) | 중 ✅ 반영 |
-| M2 | 루트 `not-found.tsx` 없음 (`src/app/share/not-found.tsx`만 있음) | Next.js 기본 영문 "404 This page could not be found." | 4 | 페이지를 찾을 수 없습니다. 주소를 확인하시거나 매거진·인사이트 레이더에서 찾아 주세요. (+ 매거진 홈·인사이트 레이더 링크) | 중 ✅ 반영 |
+| M2 | 루트 `not-found.tsx` 없음 (`src/app/share/not-found.tsx`만 있음) | Next.js 기본 영문 "404 This page could not be found." | 4 | 페이지를 찾을 수 없습니다. 주소를 확인하시거나 매거진·기업 프로필에서 찾아 주세요. (+ 매거진 홈·기업 프로필 링크) | 중 ✅ 반영 |
 | M3 | `MagazinePostDetail.tsx:246-254`, `local/[region]/[slug]/page.tsx:11-19`, `tech-marketing/[slug]/page.tsx:11-19` (`getCategoryLabel`, 배지·article:tag·keywords에 씀) | 'tech-marketing' → '테크 · 마케팅', 분류 없음 → '뉴스레터' | 4 | DB 분류 이름 그대로(예: '진사이트 소식'), 분류 없음 → '매거진' | 중 ✅ 반영 |
 | M4 | `src/app/(public)/magazine/tags/[slug]/page.tsx:124-125` (태그 목록 머리말) | 데이터의 깊이와 저널리즘의 통찰이 만난 곳, 마케팅의 격을 높이는 프리미엄 미디어 | 2·3 | 지역 기업과 기관의 이야기를 기사로 정리해 전합니다. (`identity.magazineIntro`) | 중 ✅ 반영 |
 | M5 | `local/[region]/page.tsx:93`, `:101`, `:104`, `:109-110` (지역 지면 머리) | Magazine / {지역} 관내 기업 소식 & 지원 정보 / {지역} 비즈니스 허브 / …요약 전달하는 진사이트 기획 파트너 미디어 코너입니다. | 4 | 매거진 / {지역} 기업·기관 소식과 지원 정보 / {지역} 지면 / 진사이트 매거진이 {지역} 기업과 기관을 취재해 전하는 지면입니다. ('파트너'는 협찬 표기와 헷갈림) | 중 ✅ 반영 |
 | M6 | `MagazinePostDetail.tsx:354`(바이라인), `:481`, `:492` vs 기자 페이지 `author/[slug]/page.tsx:21·81·98` | 발행: {이름} / 발행자 / 발행자 프로필 보기 → (기자 페이지에서는 "에디터") | 4 | 글 {이름} / 에디터 / 에디터 프로필 보기 (호칭은 확인 필요 C7) | 중 ✅ 반영 |
-| M7 | `MagazinePostDetail.tsx:550` (기사 속 연관 기업 카드) | 최신 기사, 투자 유치, GEO 마케팅 인덱스를 인사이트 레이더에서 확인해보세요. | 3·5 | 사업 소개와 관련 기사를 인사이트 레이더 프로필에서 볼 수 있습니다. ('투자 유치', 'GEO 마케팅 인덱스'는 프로필에 없는 정보) | 중 ✅ 반영 |
+| M7 | `MagazinePostDetail.tsx:550` (기사 속 연관 기업 카드) | 최신 기사, 투자 유치, GEO 마케팅 인덱스를 기업 프로필에서 확인해보세요. | 3·5 | 사업 소개와 관련 기사를 기업 프로필에서 볼 수 있습니다. ('투자 유치', 'GEO 마케팅 인덱스'는 프로필에 없는 정보) | 중 ✅ 반영 |
 | M8 | `MagazinePostDetail.tsx:514` (후원 기사 끝 고지) | 본 콘텐츠는 진사이트와 제휴 계약을 체결한 파트너사의 의뢰로 제작된 파트너 콘텐츠(협찬)입니다. 콘텐츠의 편집 방향과 서술 방식은 진사이트 편집부가 독립적으로 결정합니다. | 4 | 이 기사는 기업의 의뢰로 제작한 파트너 콘텐츠(협찬)입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다. | 중 ✅ 반영 |
 | M9 | `src/app/(public)/author/[slug]/page.tsx:88` (소개가 없을 때 기본 문구) | 안녕하세요. 진사이트 매거진 에디터입니다. 깊이 있는 비즈니스 분석과 마켓 인사이트를 전해드립니다. | 3 | 진사이트 매거진 에디터입니다. 지역 기업과 기관을 취재해 소개합니다. | 중 ✅ 반영 |
 | M10 | `src/config/site.ts:210` partnership.metaDescription (/services) | …무료 마케팅 기본 진단부터 맞춤 제안까지 상담해 드립니다. | 2 | 진사이트 기업 프로필·진사이트 카드 등록과 기업 취재·제휴 문의 안내입니다. 진단과 제안은 운영사 진독(ZINDOK)이 맡습니다. (C1과 함께 결정) | 중 ⏳ 결정 대기 |
-| M11 | `src/app/(links)/insight-radar/[id]/links/page.tsx:27` (진사이트 카드 meta, 소개 없을 때) | {회사}의 홈페이지·SNS·소식을 한 곳에서 확인하세요. | 4 | {회사}의 홈페이지·SNS·소식을 한곳에 모은 진사이트 카드입니다. | 중 ✅ 반영 |
+| M11 | `src/app/(links)/companies/[id]/links/page.tsx:27` (진사이트 카드 meta, 소개 없을 때) | {회사}의 홈페이지·SNS·소식을 한 곳에서 확인하세요. | 4 | {회사}의 홈페이지·SNS·소식을 한곳에 모은 진사이트 카드입니다. | 중 ✅ 반영 |
 | M12 | `src/app/(public)/privacy/page.tsx:187` | 진사이트 이용 문의 접수 내용 | 4 | 기업 등록·제휴 문의 접수 내용 (제1조·제2조 누락은 C9) | 중 ✅ 반영 |
 | M13 | `privacy/page.tsx:245` | 수집된 분석 정보는 마케팅 개선을 위해서만 활용됩니다. | 2 | 수집된 분석 정보는 서비스 개선을 위해서만 씁니다. | 중 ✅ 반영 |
-| M14 | `src/app/(public)/terms/page.tsx:110`, `:121`, `:147` | 온라인 B2B 비즈니스 인텔리전스 플랫폼 및 매거진 서비스 / '인사이트 레이더(Insight Radar)' 기업/산업 데이터 분석 대시보드, '진사이트 매거진' 뉴스레터 콘텐츠 / B2B 기업 시장 정보 수집 가공 및 매거진 구독 서비스 | 3 | 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼 '진사이트'(매거진·인사이트 레이더·진사이트 카드) / '인사이트 레이더' 기업 프로필, '진사이트 매거진' 기사 / 기사와 기업 프로필 제공 서비스 (약관이라 C10과 함께 법무 확인) | 중 ⏳ 결정 대기 |
-| M15 | `src/app/register/org/[token]/complete/page.tsx:14` (초대받은 기관이 보는 완료 화면) | 지인사이트 레이더 서비스에서 | 4 | 인사이트 레이더에서 (오타) | 중 ✅ 반영 |
+| M14 | `src/app/(public)/terms/page.tsx:110`, `:121`, `:147` | 온라인 B2B 비즈니스 인텔리전스 플랫폼 및 매거진 서비스 / '기업 프로필(Company Profile)' 기업/산업 데이터 분석 대시보드, '진사이트 매거진' 뉴스레터 콘텐츠 / B2B 기업 시장 정보 수집 가공 및 매거진 구독 서비스 | 3 | 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼 '진사이트'(매거진·기업 프로필·진사이트 카드) / '기업 프로필' 기업 프로필, '진사이트 매거진' 기사 / 기사와 기업 프로필 제공 서비스 (약관이라 C10과 함께 법무 확인) | 중 ⏳ 결정 대기 |
+| M15 | `src/app/register/org/[token]/complete/page.tsx:14` (초대받은 기관이 보는 완료 화면) | 지기업 프로필 서비스에서 | 4 | 기업 프로필에서 (오타) | 중 ✅ 반영 |
 
 ## 하 — 기타
 
@@ -109,14 +109,14 @@
 | L4 | `RegionHubClient.tsx:211` | 이 탭에 등록된 소식이 없습니다. 조만간 새로운 소식을 전해드리겠습니다! | 4 | 이 분류에는 아직 기사가 없습니다. | 하 ✅ 반영 |
 | L5 | `src/components/public/layout/public-footer.tsx:52` vs 헤더 '매거진 홈' | 매거진 아카이브 | 4 | 매거진 (또는 헤더와 같게 '매거진 홈') | 하 ✅ 반영 |
 | L6 | `magazine/tags/[slug]/page.tsx:34` (태그 meta) | …관련 기사 {n}건을 모아 보세요. | 4 | …관련 기사 {n}건을 모았습니다. | 하 ✅ 반영 |
-| L7 | `src/app/(public)/insight-radar/page.tsx:46-47` (검색 결과 meta, noindex) | "{q}" 관련 기업 및 기술 동향 / …관내 기업, 비즈니스 포지셔닝, 핵심 기술 및 최신 뉴스 타임라인을 확인하세요. | 3·4 | "{q}" 관련 기업 / 진사이트 인사이트 레이더에서 "{q}"와 관련된 지역 기업·기관 프로필을 모았습니다. | 하 ✅ 반영 |
-| L8 | `src/components/public/insight-radar/RadarSearchBar.tsx:74` | 관심 있는 조직과 기술 트렌드를 탐색하세요 | 3 | 지역 기업·기관 프로필을 찾아보세요 | 하 ✅ 반영 |
-| L9 | `insight-radar/[id]/page.tsx:555`, `:560`, `:537`, `CollapsibleBusinessSummary.tsx:69` | 핵심 기술 (Tech) / 타겟 시장 (Market) / 등록된 비즈니스 요약이 없습니다. / 비즈니스 요약 더보기 | 4 | 핵심 기술 / 주요 고객·시장 / 등록된 회사 소개가 없습니다. / 회사 소개 더보기 | 하 ✅ 반영 |
+| L7 | `src/app/(public)/companies/page.tsx:46-47` (검색 결과 meta, noindex) | "{q}" 관련 기업 및 기술 동향 / …관내 기업, 비즈니스 포지셔닝, 핵심 기술 및 최신 뉴스 타임라인을 확인하세요. | 3·4 | "{q}" 관련 기업 / 진사이트 기업 프로필에서 "{q}"와 관련된 지역 기업·기관 프로필을 모았습니다. | 하 ✅ 반영 |
+| L8 | `src/components/public/company-profile/RadarSearchBar.tsx:74` | 관심 있는 조직과 기술 트렌드를 탐색하세요 | 3 | 지역 기업·기관 프로필을 찾아보세요 | 하 ✅ 반영 |
+| L9 | `companies/[id]/page.tsx:555`, `:560`, `:537`, `CollapsibleBusinessSummary.tsx:69` | 핵심 기술 (Tech) / 타겟 시장 (Market) / 등록된 비즈니스 요약이 없습니다. / 비즈니스 요약 더보기 | 4 | 핵심 기술 / 주요 고객·시장 / 등록된 회사 소개가 없습니다. / 회사 소개 더보기 | 하 ✅ 반영 |
 | L10 | `src/app/share/stats/[token]/report/page.tsx:57` vs 통계 화면 `page.tsx:48` | 링크 페이지 방문 요약 / 진사이트 카드(링크 페이지) 방문 통계 | 4 | 진사이트 카드 방문 요약 (이름 통일) | 하 ✅ 반영 |
 | L11 | `src/components/public/services/InquiryForm.tsx:114` | …로 메일 주세요. | 4 | …로 메일을 보내 주세요. | 하 ✅ 반영 |
 | L12 | `src/lib/inquiry-store.ts:105` (알림 메일 본문) | 출처: zinsight | 4 | 출처: 진사이트(/services) — 내부 코드값 대신 이름 | 하 ✅ 반영 |
 | L13 | `src/config/site.ts:145`(radarList.title), `:146`, `about/page.tsx:42`, `magazine/page.tsx:19` | 안양·광명·의왕 / 안양·의왕·광명 (순서 불일치) | 4 | 한 순서로 통일 (설정 `serviceAreas`) | 하 ✅ 반영 |
-| L14 | `src/components/public/aeo/AeoLeadMagnetBanner.tsx:91-312` (지금 숨김, `insight-radar/page.tsx:123`에서 주석 처리) | 리빙 프로필·매거진 발행 시 예상 상승률 / AI 인용률을 {n}% 수준까지 끌어올릴 수 있습니다 / AI 인용률 상승 전략 / 4대 생성형 AI 엔진 / 리빙 프로필 | 5 | 다시 켤 계획이 없으면 파일 삭제. 켠다면 효과 수치·'리빙 프로필'(내부 용어)을 빼고 전면 재작성 (C11) | 하 ⏳ 결정 대기 |
+| L14 | `src/components/public/aeo/AeoLeadMagnetBanner.tsx:91-312` (지금 숨김, `companies/page.tsx:123`에서 주석 처리) | 리빙 프로필·매거진 발행 시 예상 상승률 / AI 인용률을 {n}% 수준까지 끌어올릴 수 있습니다 / AI 인용률 상승 전략 / 4대 생성형 AI 엔진 / 리빙 프로필 | 5 | 다시 켤 계획이 없으면 파일 삭제. 켠다면 효과 수치·'리빙 프로필'(내부 용어)을 빼고 전면 재작성 (C11) | 하 ⏳ 결정 대기 |
 | L15 | `src/components/public/MagazineAeoCTA.tsx:19-25` (어디서도 쓰지 않는 파일) | 진사이트 레이더 / 차세대 AI 검색 최적화(GEO)와 웹 표준 SEO를 통해 비즈니스 가치를 입증하는 혁신 기업 리스트입니다. | 3 | 파일 삭제 권장 | 하 ⏳ 결정 대기 |
 | L16 | `src/app/(public)/page.tsx:171-281` (주석 처리된 예시 블록) | 반도체 HBM 시장…, Replicate AI, Signal Strength, 글로벌 투자 심리 지수, Bullish Neutral | 3 | 화면에는 안 나옴. 옛 '마켓 인텔리전스' 시안이라 삭제 권장 | 하 ✅ 반영 |
 | L17 | DB `magazine_categories` name·description (아래 DB 절) | 디지털 마케팅 / AEO/GEO 최적화 디지털 마케팅 리포트 및 지면 / 비즈니스 테크 & 디지털 마케팅 뉴스레터 피드 | 3 | 아래 DB 절 참고 | 하 ⏳ DB(사용자) |
@@ -157,7 +157,7 @@
 
 ## 문제없음으로 본 것 (참고)
 
-- 헤더 메뉴: 매거진·매거진 홈·{지역} 지면·인사이트 레이더 (`public-navbar.tsx`)
+- 헤더 메뉴: 매거진·매거진 홈·{지역} 지면·기업 프로필 (`public-navbar.tsx`)
 - 푸터 사업자 정보: 설정 `company`에서 읽고, 주소는 명함 기준과 같습니다.
 - /about, /services 본문 문구: 2026-11-26에 새로 쓴 문구입니다. 판매처럼 읽히는 항목만 C1로 올렸습니다.
 - 문의 폼 라벨·오류 메시지: `src/lib/inquiry.ts:67-84`, `InquiryForm.tsx`. 모두 '~해 주세요'·'~합니다'체입니다.

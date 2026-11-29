@@ -44,8 +44,8 @@ const SECTIONS = [
     },
     {
         icon: Radar,
-        name: '인사이트 레이더',
-        href: '/insight-radar',
+        name: '기업 프로필',
+        href: '/companies',
         body: '지역 기업·기관의 사업 소개, 제품·서비스, 관련 기사를 한 장의 프로필로 정리합니다.',
         cta: '기업 프로필 보기',
     },
@@ -106,7 +106,7 @@ export default async function AboutPage() {
                 <p className="mx-auto max-w-3xl text-[17px] sm:text-[20px] font-semibold leading-relaxed text-slate-800 break-keep">{about.identity}</p>
             </section>
 
-            {/* 매거진·인사이트 레이더 */}
+            {/* 매거진·기업 프로필 */}
             <section aria-labelledby="about-what" className="border-t border-zi-divider bg-white py-12 sm:py-16">
                 <div className="mx-auto max-w-zi-container px-4 sm:px-6">
                     <h2 id="about-what" className={sectionTitle}>

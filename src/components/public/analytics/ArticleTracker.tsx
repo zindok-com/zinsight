@@ -68,9 +68,9 @@ export function ArticleTracker({ postId, slug, category, region }: ArticleTracke
             const href = target.getAttribute('href') || '';
             const fullUrl = target.href;
 
-            // (A) 레이더 프로필 링크 클릭 감지 (/insight-radar/[id 또는 slug])
-            if (href.startsWith('/insight-radar/') || fullUrl.includes('/insight-radar/')) {
-                const parts = fullUrl.split('/insight-radar/');
+            // (A) 레이더 프로필 링크 클릭 감지 (/companies/[id 또는 slug])
+            if (href.startsWith('/companies/') || fullUrl.includes('/companies/')) {
+                const parts = fullUrl.split('/companies/');
                 const orgIdentifier = parts[1]?.split('?')[0]?.split('#')[0] || '';
                 if (orgIdentifier && typeof window !== 'undefined' && window.gtag) {
                     window.gtag('event', 'radar_profile_click', {

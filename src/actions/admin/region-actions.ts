@@ -33,7 +33,7 @@ function revalidateAllRegionConsumers() {
         revalidatePath('/', 'layout');
         revalidatePath('/magazine');
         revalidatePath('/magazine/local');
-        revalidatePath('/insight-radar');
+        revalidatePath('/companies');
         revalidatePath('/admin');
         revalidatePath('/admin/magazine');
         revalidatePath('/admin/magazine/new');

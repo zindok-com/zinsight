@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CheckCircle2, XCircle, Eye, Globe, MapPin, Calendar, User, Building2 } from 'lucide-react';
-import { FormattedBusinessSummary } from '@/components/public/insight-radar/FormattedBusinessSummary';
+import { FormattedBusinessSummary } from '@/components/public/company-profile/FormattedBusinessSummary';
 import { safeHttpUrl } from '@/lib/utils';
 
 type Region = { id: number; name: string };

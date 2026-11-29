@@ -21,7 +21,7 @@ export const ZINSIGHT_NEWS_LINK: NavLink = { label: '진사이트 소식', href:
 
 /** 헤더 매거진 다음의 일반 메뉴. 진사이트 소개(/about)·기업 등록·제휴(/services)는 상단 메뉴에 두지 않고 푸터에만 */
 export function getHeaderLinks(): NavLink[] {
-    return [{ label: '인사이트 레이더', href: '/insight-radar', external: false }];
+    return [{ label: '기업 프로필', href: '/companies', external: false }];
 }
 
 /** 푸터 '기업 등록·제휴 문의' (/services) */

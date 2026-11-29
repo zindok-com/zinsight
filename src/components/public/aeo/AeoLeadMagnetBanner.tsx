@@ -219,7 +219,7 @@ export function AeoLeadMagnetBanner() {
                                 <p className="text-xs text-slate-200 leading-relaxed">
                                     {result.isRegistered ? (
                                         <>
-                                            현재 인사이트 레이더에 등록되어 있으나, 정기 심층 매거진 기사 발행 및 FAQ 구조화 데이터 업데이트를 통해 AI 인용률을 <strong>{result.potentialIndexAfterOptimization}%</strong> 수준까지 끌어올릴 수 있습니다.
+                                            현재 기업 프로필에 등록되어 있으나, 정기 심층 매거진 기사 발행 및 FAQ 구조화 데이터 업데이트를 통해 AI 인용률을 <strong>{result.potentialIndexAfterOptimization}%</strong> 수준까지 끌어올릴 수 있습니다.
                                         </>
                                     ) : (
                                         <>
@@ -306,10 +306,10 @@ export function AeoLeadMagnetBanner() {
                                 {result.isRegistered && (result.orgSlug || result.orgId) && (
                                     <div className="flex items-center justify-end">
                                         <Link
-                                            href={`/insight-radar/${result.orgSlug || result.orgId}`}
+                                            href={`/companies/${result.orgSlug || result.orgId}`}
                                             className="text-xs font-semibold text-cyan-300 hover:underline inline-flex items-center gap-1"
                                         >
-                                            현재 등록된 [{result.audit.targetName}] 인사이트 레이더 프로필 바로가기
+                                            현재 등록된 [{result.audit.targetName}] 기업 프로필 바로가기
                                             <ArrowRight className="w-3.5 h-3.5" />
                                         </Link>
                                     </div>

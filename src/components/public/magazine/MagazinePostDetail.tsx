@@ -430,7 +430,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                 {post.organizations.map((po: any) => (
                                     <Link
                                         key={`org-${po.organization.id}`}
-                                        href={`/insight-radar/${po.organization.slug || po.organization.id}`}
+                                        href={`/companies/${po.organization.slug || po.organization.id}`}
                                         className="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-full text-[13px] font-medium border border-indigo-200/60 transition-colors"
                                     >
                                         # {po.organization.company_name}
@@ -535,14 +535,14 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                             )}
                                             {/* 설명 문구 */}
                                             <p className="text-[11px] text-slate-400 leading-snug">
-                                                사업 소개와 관련 기사를 인사이트 레이더 프로필에서 볼 수 있습니다.
+                                                사업 소개와 관련 기사를 기업 프로필에서 볼 수 있습니다.
                                             </p>
                                             {/* CTA 버튼 */}
                                             <Link
-                                                href={`/insight-radar/${po.organization.slug || po.organization.id}`}
+                                                href={`/companies/${po.organization.slug || po.organization.id}`}
                                                 className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md hover:shadow-indigo-200 active:scale-[0.98]"
                                             >
-                                                <span>인사이트 레이더에서 프로필 보기</span>
+                                                <span>기업 프로필 보기</span>
                                                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                                             </Link>
                                         </div>
@@ -558,7 +558,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
             {post.organizations && post.organizations.length > 0 && (
                 <div className="xl:hidden fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 max-w-[calc(100vw-2rem)]">
                     <Link
-                        href={`/insight-radar/${post.organizations[0].organization.slug || post.organizations[0].organization.id}`}
+                        href={`/companies/${post.organizations[0].organization.slug || post.organizations[0].organization.id}`}
                         className="flex min-h-11 items-center gap-2 px-4 py-3 bg-indigo-600 text-white font-bold text-xs rounded-full shadow-2xl hover:bg-indigo-700 active:scale-95 transition-all border border-indigo-500"
                     >
                         <Building2 className="w-4 h-4 shrink-0" />

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
-import { BrandIcon } from '@/components/public/insight-radar/links/BrandIcon';
+import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
 import {
     CHANNELS_MAX,
     CHANNEL_LABEL_MAX,

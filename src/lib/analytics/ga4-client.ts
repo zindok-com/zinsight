@@ -152,7 +152,7 @@ function pathMatchesSlug(path: string, slug: string): boolean {
 
 export interface DateRange { startDate: string; endDate: string }
 
-// 링크 페이지(/insight-radar/[slug]/links)는 자체 서버 집계로 따로 보므로 GA4 프로필·기사 리포트에서 제외
+// 링크 페이지(/companies/[slug]/links)는 자체 서버 집계로 따로 보므로 GA4 프로필·기사 리포트에서 제외
 const EXCLUDE_LINK_PAGE = {
     notExpression: {
         filter: { fieldName: 'pagePath', stringFilter: { matchType: 'ENDS_WITH', value: '/links' } },

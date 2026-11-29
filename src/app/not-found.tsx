@@ -16,7 +16,7 @@ export default function NotFound() {
             </Link>
             <h1 className="text-lg font-bold text-slate-900">페이지를 찾을 수 없습니다</h1>
             <p className="text-sm leading-relaxed text-slate-600 break-keep">
-                주소를 확인하시거나 매거진·인사이트 레이더에서 찾아 주세요.
+                주소를 확인하시거나 매거진·기업 프로필에서 찾아 주세요.
             </p>
             <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
                 <Link
@@ -26,10 +26,10 @@ export default function NotFound() {
                     {siteConfig.brand.name} 매거진
                 </Link>
                 <Link
-                    href="/insight-radar"
+                    href="/companies"
                     className="inline-flex min-h-11 items-center justify-center rounded-zi-btn border border-zi-primary bg-white px-6 text-[14px] font-bold text-zi-primary hover:bg-zi-primary hover:text-white"
                 >
-                    인사이트 레이더
+                    기업 프로필
                 </Link>
             </div>
         </main>

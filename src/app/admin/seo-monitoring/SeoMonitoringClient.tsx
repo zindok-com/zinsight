@@ -92,7 +92,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
             title: o.name,
             slug: o.slug,
             path: o.path,
-            meta: `인사이트 레이더 · ${o.regionName || '전국'}`,
+            meta: `기업 프로필 · ${o.regionName || '전국'}`,
             isIndexed: o.isIndexed,
             impressions: o.impressions,
             clicks: o.clicks,
@@ -289,7 +289,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                 <div className="flex justify-between items-center py-1.5">
                                     <span className="text-muted-foreground">연계 플랫폼</span>
                                     <span className="text-xs px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700">
-                                        인사이트 레이더 연동
+                                        기업 프로필 연동
                                     </span>
                                 </div>
                             </div>

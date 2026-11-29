@@ -6,7 +6,7 @@ import { cardImageSrc } from '@/lib/image-variants';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { getPublicMagazinePosts } from '@/actions/public/magazine-actions';
-import { getRadarRegions } from '@/actions/insight-radar-actions';
+import { getRadarRegions } from '@/actions/company-profile-actions';
 import RadarSocialProof from '@/components/public/RadarSocialProof';
 import { buildSocialMetadata } from '@/lib/site';
 

@@ -1,4 +1,4 @@
-// 인사이트 레이더 목록·프로필 공용 헬퍼 (서버·클라이언트 양쪽에서 사용)
+// 기업 프로필 목록·프로필 공용 헬퍼 (서버·클라이언트 양쪽에서 사용)
 
 export const RADAR_SORTS = ['recent', 'articles', 'name'] as const;
 export type RadarSort = (typeof RADAR_SORTS)[number];

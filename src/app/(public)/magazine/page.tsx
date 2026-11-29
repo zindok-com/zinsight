@@ -5,7 +5,7 @@ import { cardImageSrc } from '@/lib/image-variants';
 import { ArrowRight, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { getPublicMagazinePosts } from '@/actions/public/magazine-actions';
-import { getRadarRegions } from '@/actions/insight-radar-actions';
+import { getRadarRegions } from '@/actions/company-profile-actions';
 import RadarSocialProof from '@/components/public/RadarSocialProof';
 import { buildSocialMetadata, getMagazinePostPath } from '@/lib/site';
 import { formatMagazineDate } from '@/lib/magazine-date';

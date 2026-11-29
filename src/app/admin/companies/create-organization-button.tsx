@@ -122,7 +122,7 @@ export function CreateOrganizationButton({ regions = [] }: { regions?: any[] }) 
                         <div className="space-y-1.5">
                             <div className="flex items-center gap-1.5">
                                 <Label htmlFor="slug" className="text-xs font-bold text-slate-700">URL 슬러그</Label>
-                                <span title="인사이트 레이더 고유 주소에 사용됩니다. (입력하지 않으면 자동 생성)" className="cursor-help inline-flex items-center">
+                                <span title="기업 프로필 고유 주소에 사용됩니다. (입력하지 않으면 자동 생성)" className="cursor-help inline-flex items-center">
                                     <Info className="w-3.5 h-3.5 text-slate-400" />
                                 </span>
                             </div>

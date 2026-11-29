@@ -88,6 +88,14 @@ const nextConfig = {
         return [
             { source: '/magazine/tech-marketing', destination: '/magazine', statusCode: 301 },
             { source: '/magazine/local', destination: '/magazine', statusCode: 301 },
+
+            // ── 영구 유지: 옛 '인사이트 레이더' 주소 → 기업 프로필(/companies). 지우지 말 것 ──
+            // 검색 색인·외부 링크·인쇄된 QR(진사이트 카드 /links)이 옛 주소를 계속 가리키므로 계속 둔다.
+            // 쿼리(?q=, ?regionId=)는 그대로 넘어간다. 숫자 ID 주소는 여기서 넘기지 않고
+            // src/app/insight-radar/[id]/route.ts가 DB에서 slug를 찾아 최종 주소로 한 번에 보낸다(이중 리다이렉트 방지).
+            { source: '/insight-radar', destination: '/companies', statusCode: 301 },
+            { source: '/insight-radar/:slug([^/]*[^0-9/][^/]*)/links', destination: '/companies/:slug/links', statusCode: 301 },
+            { source: '/insight-radar/:slug([^/]*[^0-9/][^/]*)', destination: '/companies/:slug', statusCode: 301 },
         ];
     },
 };

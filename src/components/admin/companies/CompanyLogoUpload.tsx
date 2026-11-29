@@ -174,7 +174,7 @@ export function CompanyLogoUpload({
                             </span>
                         </div>
                         <p className="text-[11px] text-slate-500 leading-relaxed">
-                            인사이트 레이더 카드 및 상세 페이지 헤더에 즉시 렌더링되는 웹 표준 이미지입니다.
+                            기업 프로필 카드 및 상세 페이지 헤더에 즉시 렌더링되는 웹 표준 이미지입니다.
                         </p>
                     </div>
 

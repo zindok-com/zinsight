@@ -5,7 +5,7 @@ import { CheckCircle2, NotebookPen, X } from 'lucide-react';
 import { submitLinkPageLead } from '@/actions/link-page-lead-actions';
 import { siteConfig } from '@/config/site';
 import { LEAD_MEMO_MAX, LEAD_NAME_MAX, LEAD_PHONE_MAX, LEAD_EMAIL_MAX, normalizeLeadInput, validateLeadInput, type LeadField } from '@/lib/link-page-lead';
-import { getLinkPageSource, isInternalTraffic } from '@/components/public/insight-radar/links/LinkPageTracker';
+import { getLinkPageSource, isInternalTraffic } from '@/components/public/company-profile/links/LinkPageTracker';
 
 interface LinkPageLeadFormProps {
     slug: string;

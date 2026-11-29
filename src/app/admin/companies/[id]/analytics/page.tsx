@@ -24,7 +24,7 @@ export default async function OrgAnalyticsPage({ params, searchParams }: PagePro
     ]);
     if (!data) notFound();
 
-    const publicUrl = `/insight-radar/${data.org.slug || data.org.id}`;
+    const publicUrl = `/companies/${data.org.slug || data.org.id}`;
 
     return (
         <div className="space-y-6">

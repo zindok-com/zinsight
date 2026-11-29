@@ -418,7 +418,7 @@ export async function getOrRunAeoAuditForOrganization(
         keywords,
         hasSummary: Boolean(org.business_summary && org.business_summary.trim().length > 0),
         summaryLength: org.business_summary?.trim().length ?? 0,
-        hasStructuredJsonLd: true, // 인사이트 레이더 상세 페이지 JSON-LD 기본 탑재
+        hasStructuredJsonLd: true, // 기업 프로필 상세 페이지 JSON-LD 기본 탑재
         faqCount: org._count.magazinePosts > 0 ? 2 : 0,
         backlinkCount: backlinks.length + (org.company_url ? 1 : 0),
         magazineArticleCount: org._count.magazinePosts,

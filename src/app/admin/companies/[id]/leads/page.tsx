@@ -19,7 +19,7 @@ export default async function OrgLeadsPage({ params }: PageProps) {
     if (!data) notFound();
 
     const unread = data.leads.filter((l) => !l.readAt).length;
-    const linkPageUrl = `/insight-radar/${encodeURIComponent(data.org.slug)}/links`;
+    const linkPageUrl = `/companies/${encodeURIComponent(data.org.slug)}/links`;
 
     return (
         <div className="space-y-6">

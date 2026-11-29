@@ -93,7 +93,7 @@ export const siteConfig = {
         /** 기사 정정 요청 받는 주소 (/about 편집 원칙) */
         correctionEmail: 'ceo@zindok.com',
         homepage: 'https://www.zindok.com',
-        /** 인사이트 레이더에 등록된 진독 프로필 slug (JSON-LD 운영사 @id 연결용) */
+        /** 기업 프로필에 등록된 진독 프로필 slug (JSON-LD 운영사 @id 연결용) */
         radarSlug: 'zindok',
     },
 
@@ -114,7 +114,7 @@ export const siteConfig = {
             '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 기사와 기업 프로필로 검색과 AI 답변에 회사가 정확히 소개되도록 돕습니다. 진독(ZINDOK)이 운영합니다.',
         footerIntro: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진독(ZINDOK)이 운영합니다.',
         magazineIntro: '지역 기업과 기관의 이야기를 기사로 정리해 전합니다.',
-        keywords: ['진사이트', 'zinsight', '진독', 'zindok', '인사이트 레이더', '지역 기업', '기업 프로필', '기업 미디어', 'AEO', 'SEO', 'GEO'],
+        keywords: ['진사이트', 'zinsight', '진독', 'zindok', '기업 프로필', '지역 기업', '기업 미디어', 'AEO', 'SEO', 'GEO'],
     },
 
     /** 진사이트 자체 기업 등록·제휴 문의 (푸터·프로필·카드 하단). 고객사 '문의하기'와 별개 */
@@ -139,7 +139,7 @@ export const siteConfig = {
         displayName: '진사이트 카드',
     },
 
-    /** 인사이트 레이더 프로필 */
+    /** 기업 프로필 */
     radarProfile: {
         /** 프로필 제목 꼬리 ('{회사}: {지역} {키워드} 기업 프로필'). 바꾸면 ArticleTracker가 제목에서 떼어 내는 문구도 함께 바뀜 */
         titleSuffix: '기업 프로필',
@@ -147,7 +147,7 @@ export const siteConfig = {
         headerChannelCount: 3,
     },
 
-    /** 인사이트 레이더 목록 (검색어 없는 기본 화면) */
+    /** 기업 프로필 목록 (검색어 없는 기본 화면) */
     radarList: {
         title: `${SERVICE_AREAS} 기업·기관 프로필`,
         description: `${SERVICE_AREAS} 기업과 기관의 사업 소개, 제품·서비스, 최근 기사를 프로필로 정리했습니다.`,
@@ -165,7 +165,7 @@ export const siteConfig = {
      */
     about: {
         identity: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.',
-        metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 인사이트 레이더, 운영사 진독(ZINDOK)을 소개합니다.',
+        metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필, 운영사 진독(ZINDOK)을 소개합니다.',
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
         showEditorial: false,
         /** 편집 원칙 (초안). {correctionEmail}은 company.correctionEmail로 바뀜 */
@@ -218,7 +218,7 @@ export const siteConfig = {
         offerings: [
             { id: 'basic-diagnosis', name: '마케팅 기본 진단', badge: '무료', summary: '홈페이지·검색·채널 현황을 점검합니다.' },
             { id: 'ai-diagnosis', name: 'AI 노출 진단', summary: 'AI 답변·검색에서 회사가 어떻게 소개되는지 점검합니다.' },
-            { id: 'profile', name: '기업 프로필', summary: '인사이트 레이더에 등록하고, 검색·AI가 읽는 회사 정보를 정리합니다.' },
+            { id: 'profile', name: '기업 프로필', summary: '기업 프로필을 등록하고, 검색·AI가 읽는 회사 정보를 정리합니다.' },
             { id: 'card', name: '진사이트 카드', summary: '연락처·채널·소개 영상을 모은 모바일 카드, 명함 QR, 방문 통계를 제공합니다.' },
             { id: 'article', name: '기업 스포트라이트 취재', summary: '진사이트 매거진이 기업을 취재해 기사로 소개합니다.' },
             { id: 'video', name: '회사 소개 영상', summary: '60~80초 세로형 모션그래픽. 촬영 없이 회사 자료로 만듭니다.' },
@@ -247,7 +247,7 @@ export const siteConfig = {
             { id: 'basic-diagnosis', name: '마케팅 기본 진단', summary: '홈페이지·검색·채널 현황을 보고 개선할 점을 정리해 드립니다.', price: null, priceNote: '무료', cta: '무료 진단 신청' },
             { id: 'ai-diagnosis', name: 'AI 노출 진단', summary: 'AI 답변·검색에서 회사가 어떻게 보이는지 점검합니다.', price: 30000, bundleNote: '이후 상품 구매 시 금액 차감' },
             { id: 'card', name: '진사이트 카드(링크 페이지) 세팅', summary: '연락처·채널·소개 영상을 한 페이지에 모은 모바일 카드', price: 20000 },
-            { id: 'profile', name: '기업 프로필', summary: '인사이트 레이더 기업 프로필과 검색·AI가 읽는 구조화 데이터', price: 30000, bundleNote: '카드와 함께 4만 원' },
+            { id: 'profile', name: '기업 프로필', summary: '기업 프로필과 검색·AI가 읽는 구조화 데이터', price: 30000, bundleNote: '카드와 함께 4만 원' },
             { id: 'card-maintenance', name: '카드 유지', summary: '카드 운영·방문 통계 제공', price: 9900, pricePrefix: '월', priceNote: '연 99,000원' },
             { id: 'article', name: '기사', summary: '진사이트 매거진 기업 기사 1건, 프로필 연결', price: 50000, bundleNote: '다른 상품과 함께 3만 5천 원' },
             { id: 'org-set', name: '조직 등록 세트', summary: '프로필 + 카드 + 기사 1건 + AI 노출 진단', price: 100000 },

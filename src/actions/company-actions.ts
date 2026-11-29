@@ -89,9 +89,9 @@ export async function updateCompany(
 
     revalidatePath('/admin/companies');
     revalidatePath(`/admin/companies/${id}`);
-    revalidatePath('/insight-radar');
-    revalidatePath(`/insight-radar/${updatedCompany.slug || id}`);
-    revalidatePath(`/insight-radar/${updatedCompany.slug || id}/links`);
+    revalidatePath('/companies');
+    revalidatePath(`/companies/${updatedCompany.slug || id}`);
+    revalidatePath(`/companies/${updatedCompany.slug || id}/links`);
     return { success: true, company: updatedCompany };
   } catch (error: any) {
     console.error('Failed to update company:', error);
@@ -126,7 +126,7 @@ export async function toggleCompanyFeatured(id: number, is_featured: boolean) {
       data: { is_featured },
     });
     revalidatePath('/admin/companies');
-    revalidatePath('/insight-radar'); // public insight-radar page
+    revalidatePath('/companies'); // 공개 기업 프로필 목록
     return { success: true, company: updatedCompany };
   } catch (error: any) {
     console.error('Failed to toggle featured status:', error);
@@ -195,7 +195,7 @@ export async function createOrganizationInline(data: {
       return created;
     });
     revalidatePath('/admin/companies');
-    revalidatePath('/insight-radar');
+    revalidatePath('/companies');
     return { success: true, organization: newOrg };
   } catch (error: any) {
     console.error('Failed to create inline organization:', error);
@@ -389,7 +389,7 @@ export async function approveOrganizationSubmission(submissionId: number) {
   revalidatePath('/admin', 'layout');
   revalidatePath('/admin/companies');
   revalidatePath('/admin/companies/submissions');
-  revalidatePath('/insight-radar');
+  revalidatePath('/companies');
   return { success: true };
 }
 

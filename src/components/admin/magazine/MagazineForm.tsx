@@ -998,7 +998,7 @@ export function MagazineForm({
 
                                 <div className="space-y-3">
                                     <Label className="text-sm font-bold flex items-center gap-2">
-                                        연결된 조직 (인사이트 레이더) <span className="text-xs text-slate-400 font-normal">(선택)</span>
+                                        연결된 기업 프로필 <span className="text-xs text-slate-400 font-normal">(선택)</span>
                                     </Label>
                                     <OrganizationSelector
                                         selected={selectedOrganizations}

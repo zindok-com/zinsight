@@ -10,9 +10,9 @@ import {
     getRadarTotalStats,
     getRadarCompanies,
     getRadarEntityTypes,
-} from '@/actions/insight-radar-actions';
-import { RadarSearchBar } from '@/components/public/insight-radar/RadarSearchBar';
-import { RadarCompanyList } from '@/components/public/insight-radar/RadarCompanyList';
+} from '@/actions/company-profile-actions';
+import { RadarSearchBar } from '@/components/public/company-profile/RadarSearchBar';
+import { RadarCompanyList } from '@/components/public/company-profile/RadarCompanyList';
 // import { AeoLeadMagnetBanner } from '@/components/public/aeo/AeoLeadMagnetBanner';
 import { buildSocialMetadata } from '@/lib/site';
 import { siteConfig } from '@/config/site';
@@ -40,11 +40,11 @@ export async function generateMetadata({
     const params = await searchParams;
     const query = params.q?.trim();
     const baseUrl = 'https://www.zinsight.co.kr';
-    const baseCanonical = `${baseUrl}/insight-radar`;
+    const baseCanonical = `${baseUrl}/companies`;
 
     if (query) {
-        const title = `"${query}" 관련 기업: 인사이트 레이더`;
-        const description = `진사이트 인사이트 레이더에서 "${query}"와 관련된 지역 기업·기관 프로필을 모았습니다.`;
+        const title = `"${query}" 관련 기업 프로필`;
+        const description = `진사이트 기업 프로필에서 "${query}"와 관련된 지역 기업·기관 프로필을 모았습니다.`;
         return {
             title,
             description,
@@ -53,7 +53,7 @@ export async function generateMetadata({
             },
             // 기업 키워드 대부분이 한 기업에만 쓰여 검색 결과가 기업 프로필과 사실상 중복 → 색인은 막고 링크는 따라가게 함
             robots: { index: false, follow: true },
-            ...buildSocialMetadata({ title, description, path: `/insight-radar?q=${encodeURIComponent(query)}` }),
+            ...buildSocialMetadata({ title, description, path: `/companies?q=${encodeURIComponent(query)}` }),
         };
     }
 
@@ -65,7 +65,7 @@ export async function generateMetadata({
         alternates: {
             canonical: baseCanonical,
         },
-        ...buildSocialMetadata({ title, description, path: '/insight-radar' }),
+        ...buildSocialMetadata({ title, description, path: '/companies' }),
         robots: {
             index: true,
             follow: true,
@@ -80,7 +80,7 @@ export async function generateMetadata({
     };
 }
 
-export default async function InsightRadarPage({
+export default async function CompaniesPage({
     searchParams,
 }: {
     searchParams: Promise<PageParams>;
@@ -202,5 +202,5 @@ function buildPageHref(params: PageParams, page: number): string {
     if (params.q) sp.set('q', params.q);
     if (params.sort && params.sort !== 'recent') sp.set('sort', params.sort);
     sp.set('page', String(page));
-    return `/insight-radar?${sp.toString()}`;
+    return `/companies?${sp.toString()}`;
 }

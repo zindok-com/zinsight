@@ -388,7 +388,7 @@ model OrganizationChannel {
   @@map("organization_channels")
 }
 
-// 진사이트 카드(/insight-radar/[slug]/links)의 채널별 표시 설정(형태·노출·순서). 설정이 없는 채널은 기본 형태로 맨 뒤에 노출
+// 진사이트 카드(/companies/[slug]/links)의 채널별 표시 설정(형태·노출·순서). 설정이 없는 채널은 기본 형태로 맨 뒤에 노출
 model OrganizationCardItem {
   id              Int      @id @default(autoincrement())
   organization_id Int

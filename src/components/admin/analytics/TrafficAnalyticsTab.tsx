@@ -29,7 +29,7 @@ const CHANNEL_META: Record<CustomChannel, { label: string; color: string }> = {
 
 const PAGE_TYPE_LABEL: Record<string, string> = {
     magazine: '매거진',
-    radar: '인사이트 레이더',
+    radar: '기업 프로필',
     home: '홈',
     other: '기타',
 };
