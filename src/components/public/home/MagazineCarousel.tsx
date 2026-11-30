@@ -215,14 +215,14 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
                 {slides.map(({ post, set }, index) => {
-                    // 무한 순환용 복제본(앞·뒤 세트)은 inert로 보조기술·키보드·찾기에서 모두 제외 (화면 동작은 그대로)
+                    // 무한 순환용 복제본(앞·뒤 세트)은 보조기술(aria-hidden)·키보드(tabIndex -1)에서 제외.
+                    // 복제 카드도 화면에 보이므로 inert는 쓰지 않음 (inert는 클릭·터치까지 막음)
                     const isClone = set !== 'main';
                     return (
                     <div 
                         key={`${set}-${post.id}`} 
                         className="w-[82vw] flex-shrink-0 snap-start sm:w-[calc(50%-16px)] lg:w-[calc(33.333%-32px)] lg:flex-shrink-0"
                         aria-hidden={isClone || undefined}
-                        inert={isClone || undefined}
                     >
                         <Link href={post.href} className="group/card block h-full" tabIndex={isClone ? -1 : undefined}>
                             <article className="flex h-full flex-col rounded-zi-card border border-zi-line bg-white p-3 sm:p-4 transition-shadow group-hover/card:shadow-md">
