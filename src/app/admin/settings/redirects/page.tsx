@@ -8,7 +8,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { getRedirects, createRedirect, deleteRedirect } from '@/actions/admin/redirect-actions';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ui/confirm-dialog';
+import fixedRedirects from '@/config/fixed-redirects.json';
 import { Trash2, Plus, RefreshCw, ArrowRight, ExternalLink } from 'lucide-react';
+
+const FIXED_RULES: Array<{ source: string; destination: string; statusCode: number; note: string; label?: string; file?: string }> = [
+    ...fixedRedirects.static.map((rule) => ({ ...rule, file: 'next.config.js' })),
+    ...fixedRedirects.conditional,
+];
 
 export default function RedirectsPage() {
     const confirm = useConfirm();
@@ -94,12 +100,13 @@ export default function RedirectsPage() {
                                         disabled={submitting}
                                     />
                                     <p className="text-[11px] text-muted-foreground">도메인을 제외한 "/"로 시작하는 경로를 입력하세요.</p>
+                                    <p className="text-[11px] text-amber-700">기사 주소(/magazine/…)만 동작하며, 그 주소에 공개 기사가 없을 때 적용됩니다. 다른 경로는 저장돼도 이동하지 않습니다.</p>
                                 </div>
 
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium">이동할 주소 (Target Path / URL)</label>
                                     <Input
-                                        placeholder="/magazine/tech-marketing/new-post-url"
+                                        placeholder="/magazine/local/anyang/new-post-url"
                                         value={targetPath}
                                         onChange={(e) => setTargetPath(e.target.value)}
                                         disabled={submitting}
@@ -201,6 +208,41 @@ export default function RedirectsPage() {
                     </Card>
                 </div>
             </div>
+
+            {/* 코드에 고정된 규칙 (읽기 전용) */}
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-lg">시스템 고정 규칙 (읽기 전용)</CardTitle>
+                    <CardDescription>코드에 들어 있는 주요 리다이렉트 {FIXED_RULES.length}개입니다. 이 화면에서는 수정하거나 삭제할 수 없습니다.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="border rounded-md overflow-x-auto">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>이전 주소</TableHead>
+                                    <TableHead>이동할 주소</TableHead>
+                                    <TableHead>구분</TableHead>
+                                    <TableHead>설명 · 위치</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {FIXED_RULES.map((rule) => (
+                                    <TableRow key={rule.source}>
+                                        <TableCell className="font-mono text-xs break-all">{rule.label ?? rule.source}</TableCell>
+                                        <TableCell className="font-mono text-xs break-all">{rule.destination.replace(':slug', '{영문 주소}')}</TableCell>
+                                        <TableCell className="text-xs whitespace-nowrap">{rule.statusCode} (영구)</TableCell>
+                                        <TableCell className="text-xs">
+                                            <p>{rule.note}</p>
+                                            <p className="mt-0.5 font-mono text-[10px] text-muted-foreground break-all">{rule.file}</p>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
     );
 }

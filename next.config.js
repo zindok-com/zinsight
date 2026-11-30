@@ -1,4 +1,6 @@
 const isDev = process.env.NODE_ENV === 'development';
+// 고정 리다이렉트 목록: 관리자 '리다이렉트 관리' 화면도 같은 파일을 읽어 보여 줌
+const fixedRedirects = require('./src/config/fixed-redirects.json');
 
 // 콘텐츠 보안 정책: 외부 스크립트·프레임·데이터 전송처를 쓰는 곳만 허용.
 // Next.js 인라인 스크립트(하이드레이션·GA 초기화)는 nonce 없이 쓰므로 'unsafe-inline' 유지 (nonce 방식은 모든 페이지를 동적 렌더링으로 바꿈).
@@ -83,20 +85,15 @@ const nextConfig = {
             },
         ];
     },
-    // 매거진 섹션 목록 정리: 테크·마케팅 저널·로컬 비즈니스 허브 목록은 매거진 홈으로 통합 (기사 주소는 그대로)
+    // 고정 리다이렉트: 규칙은 src/config/fixed-redirects.json의 static에서 추가·수정.
+    //
+    // ── 영구 유지: 옛 '인사이트 레이더' 주소 → 기업 프로필(/companies). 지우지 말 것 ──
+    // 검색 색인·외부 링크·인쇄된 QR(진사이트 카드 /links)이 옛 주소를 계속 가리키므로 계속 둔다.
+    // 쿼리(?q=, ?regionId=)는 그대로 넘어간다. 숫자 ID 주소는 여기서 넘기지 않고
+    // src/app/insight-radar/[id]/route.ts가 DB에서 slug를 찾아 최종 주소로 한 번에 보낸다(이중 리다이렉트 방지).
     async redirects() {
-        return [
-            { source: '/magazine/tech-marketing', destination: '/magazine', statusCode: 301 },
-            { source: '/magazine/local', destination: '/magazine', statusCode: 301 },
-
-            // ── 영구 유지: 옛 '인사이트 레이더' 주소 → 기업 프로필(/companies). 지우지 말 것 ──
-            // 검색 색인·외부 링크·인쇄된 QR(진사이트 카드 /links)이 옛 주소를 계속 가리키므로 계속 둔다.
-            // 쿼리(?q=, ?regionId=)는 그대로 넘어간다. 숫자 ID 주소는 여기서 넘기지 않고
-            // src/app/insight-radar/[id]/route.ts가 DB에서 slug를 찾아 최종 주소로 한 번에 보낸다(이중 리다이렉트 방지).
-            { source: '/insight-radar', destination: '/companies', statusCode: 301 },
-            { source: '/insight-radar/:slug([^/]*[^0-9/][^/]*)/links', destination: '/companies/:slug/links', statusCode: 301 },
-            { source: '/insight-radar/:slug([^/]*[^0-9/][^/]*)', destination: '/companies/:slug', statusCode: 301 },
-        ];
+        // Next는 정해진 키 외의 값을 거부하므로 화면 표시용 설명(label·note)은 빼고 넘김
+        return fixedRedirects.static.map(({ source, destination, statusCode }) => ({ source, destination, statusCode }));
     },
 };
 

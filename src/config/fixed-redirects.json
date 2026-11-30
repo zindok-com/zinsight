@@ -1,0 +1,18 @@
+{
+  "static": [
+    { "source": "/magazine/tech-marketing", "destination": "/magazine", "statusCode": 301, "note": "옛 테크·마케팅 저널 목록 → 매거진 홈 (기사 주소는 그대로)" },
+    { "source": "/magazine/local", "destination": "/magazine", "statusCode": 301, "note": "옛 로컬 비즈니스 허브 목록 → 매거진 홈 (기사 주소는 그대로)" },
+    { "source": "/insight-radar", "destination": "/companies", "statusCode": 301, "note": "영구 유지: 옛 인사이트 레이더 목록 → 기업 프로필" },
+    { "source": "/insight-radar/:slug([^/]*[^0-9/][^/]*)/links", "destination": "/companies/:slug/links", "statusCode": 301, "label": "/insight-radar/{영문 주소}/links", "note": "영구 유지: 옛 진사이트 카드 주소 (인쇄된 QR 포함)" },
+    { "source": "/insight-radar/:slug([^/]*[^0-9/][^/]*)", "destination": "/companies/:slug", "statusCode": 301, "label": "/insight-radar/{영문 주소}", "note": "영구 유지: 옛 프로필 주소" }
+  ],
+  "conditional": [
+    { "source": "/insight-radar/{숫자}", "destination": "/companies/{영문 주소}", "statusCode": 301, "note": "영구 유지: 옛 숫자 주소. 없는 번호는 404", "file": "src/lib/legacy-profile-redirect.ts" },
+    { "source": "/insight-radar/{숫자}/links", "destination": "/companies/{영문 주소}/links", "statusCode": 301, "note": "영구 유지: 옛 숫자 카드 주소. 없는 번호는 404", "file": "src/lib/legacy-profile-redirect.ts" },
+    { "source": "zinsight.co.kr/*", "destination": "www.zinsight.co.kr/*", "statusCode": 301, "note": "www 없는 주소 통일 (운영)", "file": "src/proxy.ts" },
+    { "source": "/companies/{숫자}", "destination": "/companies/{영문 주소}", "statusCode": 308, "note": "영문 주소가 있는 기업의 프로필", "file": "src/app/(public)/companies/[id]/page.tsx" },
+    { "source": "/magazine/{기사 주소}", "destination": "기사의 현재 주소", "statusCode": 308, "note": "공개 기사일 때", "file": "src/app/(public)/magazine/[slug]/page.tsx" },
+    { "source": "지역·분류가 다른 기사 주소", "destination": "기사의 현재 주소", "statusCode": 308, "note": "공개 기사의 지역이나 지역·비지역 분류가 주소와 다를 때", "file": "src/app/(public)/magazine/…/[slug]/page.tsx" },
+    { "source": "/magazine/authors/{주소}", "destination": "/author/{주소}", "statusCode": 308, "note": "옛 작성자 주소", "file": "src/app/(public)/magazine/authors/[slug]/page.tsx" }
+  ]
+}
