@@ -174,7 +174,7 @@ const ALLOWED_POST_KEYS = new Set([
     'structuredData', 'faqData', 'targetKeywords',
     'authorName', 'authorId', 'status', 'viewCount',
     'isInHomeSection', 'isPortalFeatured', 'portalSidePriority',
-    'isTechFeatured', 'isLocalFeatured', 'isPaid', 'price',
+    'isLocalFeatured', 'isPaid', 'price',
     'isCrossPosted', 'externalLinks', 'publishedAt', 'deletedAt'
 ]);
 
@@ -523,29 +523,6 @@ export async function updateMultipleMagazinePostsStatus(ids: number[], status: s
         return { success: true };
     } catch (error: any) {
         console.error('Failed to update multiple posts status:', error);
-        return { success: false, error: error.message };
-    }
-}
-
-export async function updateTechFeaturedStatus(id: number, active: boolean) {
-    await requireAdmin();
-    try {
-        await prisma.$transaction(async (tx) => {
-            if (active) {
-                await tx.magazinePost.updateMany({
-                    where: { isTechFeatured: true, id: { not: id } },
-                    data: { isTechFeatured: false }
-                });
-            }
-            await tx.magazinePost.update({
-                where: { id },
-                data: { isTechFeatured: active }
-            });
-        });
-        await revalidateMagazinePostPaths(id);
-        return { success: true };
-    } catch (error: any) {
-        console.error('Failed to update tech featured status:', error);
         return { success: false, error: error.message };
     }
 }

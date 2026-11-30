@@ -9,7 +9,6 @@ import {
     updateHomeSectionStatus, 
     updatePortalFeaturedStatus, 
     updatePortalSidePriority, 
-    updateTechFeaturedStatus, 
     updateLocalFeaturedStatus 
 } from '@/actions/admin/magazine-actions';
 import { toast } from 'sonner';
@@ -19,7 +18,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
     const [posts, setPosts] = useState(initialPosts);
     const [isPending, startTransition] = useTransition();
     const [loadingId, setLoadingId] = useState<number | null>(null);
-    const [activeTab, setActiveTab] = useState<'home' | 'portal' | 'tech' | 'local'>('home');
+    const [activeTab, setActiveTab] = useState<'home' | 'portal' | 'local'>('home');
 
     // 1. 홈 화면 매거진 섹션 토글
     const handleHomeSectionToggle = (postId: number, active: boolean) => {
@@ -75,26 +74,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
         });
     };
 
-    // 4. 테크/마케팅 대표 기사 토글
-    const handleTechFeaturedToggle = (postId: number, active: boolean) => {
-        setLoadingId(postId);
-        startTransition(async () => {
-            const res = await updateTechFeaturedStatus(postId, active);
-            if (res.success) {
-                toast.success(active ? '테크/마케팅 대표 피처드로 지정되었습니다.' : '테크/마케팅 대표 피처드가 해제되었습니다.');
-                setPosts(prev => prev.map(p => {
-                    if (p.id === postId) return { ...p, isTechFeatured: active };
-                    if (active && p.isTechFeatured) return { ...p, isTechFeatured: false };
-                    return p;
-                }));
-            } else {
-                toast.error('변경 실패: ' + res.error);
-            }
-            setLoadingId(null);
-        });
-    };
-
-    // 5. 로컬 지면 대표 기사 토글
+    // 4. 로컬 지면 대표 기사 토글
     const handleLocalFeaturedToggle = (postId: number, active: boolean) => {
         setLoadingId(postId);
         startTransition(async () => {
@@ -119,9 +99,6 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
     // 지자체(Local) 기사 필터링
     const localPosts = posts.filter(p => p.category?.isLocal && p.regionId !== null);
 
-    // 테크/마케팅 기사 필터링
-    const techPosts = posts.filter(p => !p.category?.isLocal);
-
     // 카테고리 표시 라벨 매퍼
     const getCategoryDisplay = (cat: any) => {
         return cat?.name || '기타';
@@ -140,12 +117,6 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
         if (a.portalSidePriority > 0 && b.portalSidePriority === 0) return -1;
         if (a.portalSidePriority === 0 && b.portalSidePriority > 0) return 1;
         if (a.portalSidePriority > 0 && b.portalSidePriority > 0) return a.portalSidePriority - b.portalSidePriority;
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-
-    const sortedTechPosts = [...techPosts].sort((a, b) => {
-        if (a.isTechFeatured && !b.isTechFeatured) return -1;
-        if (!a.isTechFeatured && b.isTechFeatured) return 1;
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
 
@@ -182,16 +153,6 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                     }`}
                 >
                     매거진 포털 홈 헤드라인
-                </button>
-                <button
-                    onClick={() => setActiveTab('tech')}
-                    className={`py-3 px-6 font-bold text-sm border-b-2 transition-colors ${
-                        activeTab === 'tech' 
-                            ? 'border-indigo-600 text-indigo-600' 
-                            : 'border-transparent text-slate-500 hover:text-slate-700'
-                    }`}
-                >
-                    테크 · 마케팅 피처드
                 </button>
                 <button
                     onClick={() => setActiveTab('local')}
@@ -405,96 +366,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                 </div>
             )}
 
-            {/* 3. 테크·마케팅 피처드 탭 */}
-            {activeTab === 'tech' && (
-                <div className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                        {[1].map((p) => {
-                            const post = techPosts.find(item => item.isTechFeatured);
-                            return (
-                                <Card key={p} className={`border-2 ${post ? 'border-purple-200 bg-purple-50/30' : 'border-dashed border-slate-200 bg-slate-50/50'}`}>
-                                    <div className="p-4 flex flex-col h-full">
-                                        <div className="flex items-center justify-between mb-2">
-                                            <Badge variant="outline" className="bg-white">테크 피처드 (Hero)</Badge>
-                                            <Star className={`w-4 h-4 ${post ? 'fill-purple-400 text-purple-500' : 'text-slate-300'}`} />
-                                        </div>
-                                        {post ? (
-                                            <div className="flex-1">
-                                                <p className="text-sm font-bold line-clamp-2 mb-2">{post.title}</p>
-                                                <p className="text-[10px] text-purple-600 font-semibold">
-                                                    {getCategoryDisplay(post.category)}
-                                                </p>
-                                            </div>
-                                        ) : (
-                                            <div className="flex-1 flex items-center justify-center py-6 text-slate-400 text-xs italic">
-                                                지정된 테크 메인 기사 없음
-                                            </div>
-                                        )}
-                                    </div>
-                                </Card>
-                            );
-                        })}
-                    </div>
-
-                    <div className="border rounded-md bg-white">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>카테고리</TableHead>
-                                    <TableHead className="w-[450px]">제목</TableHead>
-                                    <TableHead>테크 피처드 지정</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {sortedTechPosts.length > 0 ? (
-                                    sortedTechPosts.map((post) => (
-                                        <TableRow key={post.id} className={post.isTechFeatured ? 'bg-purple-50/10' : ''}>
-                                            <TableCell>
-                                                <Badge 
-                                                    variant="outline" 
-                                                    className={
-                                                        !post.category?.isLocal ? 'bg-purple-50 text-purple-700 border-purple-200' :
-                                                        'bg-blue-50 text-blue-700 border-blue-200'
-                                                    }
-                                                >
-                                                    {getCategoryDisplay(post.category)}
-                                                </Badge>
-                                            </TableCell>
-                                            <TableCell className="font-medium truncate max-w-[450px]">
-                                                {post.title}
-                                            </TableCell>
-                                            <TableCell>
-                                                <Button
-                                                    size="sm"
-                                                    variant={post.isTechFeatured ? 'destructive' : 'default'}
-                                                    disabled={isPending && loadingId === post.id}
-                                                    onClick={() => handleTechFeaturedToggle(post.id, !post.isTechFeatured)}
-                                                >
-                                                    {isPending && loadingId === post.id ? (
-                                                        <Loader2 className="w-4 h-4 animate-spin" />
-                                                    ) : post.isTechFeatured ? (
-                                                        '피처드 해제'
-                                                    ) : (
-                                                        '테크 피처드 지정'
-                                                    )}
-                                                </Button>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))
-                                ) : (
-                                    <TableRow>
-                                        <TableCell colSpan={3} className="text-center py-8 text-slate-400 italic text-sm">
-                                            테크/마케팅 카테고리에 속한 기사가 없습니다.
-                                        </TableCell>
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                    </div>
-                </div>
-            )}
-
-            {/* 4. 지자체 로컬 피처드 탭 */}
+            {/* 3. 지자체 로컬 피처드 탭 */}
             {activeTab === 'local' && (
                 <div className="space-y-6">
                     {/* 지역별 헤드라인 요약 카드 */}

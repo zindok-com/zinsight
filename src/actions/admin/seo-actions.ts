@@ -108,7 +108,7 @@ export async function getGoogleIndexingReport(periodDays: number | 'all' = 30) {
                 slug: true,
                 publishedAt: true,
                 createdAt: true,
-                category: { select: { slug: true, isLocal: true } },
+                category: { select: { slug: true, name: true, isLocal: true } },
                 region: { select: { slug: true, name: true } },
             },
             orderBy: { publishedAt: 'desc' },
@@ -145,8 +145,8 @@ export async function getGoogleIndexingReport(periodDays: number | 'all' = 30) {
     const articleIndexReport = posts.map((post) => {
         const isLocal = post.category?.isLocal;
         const localPath = `/magazine/local/${post.region?.slug || 'unknown'}/${post.slug}`;
-        const techPath = `/magazine/tech-marketing/${post.slug}`;
-        const targetPath = isLocal ? localPath : techPath;
+        const nonLocalPath = `/magazine/tech-marketing/${post.slug}`;
+        const targetPath = isLocal ? localPath : nonLocalPath;
 
         const gscData = indexedUrlMap.get(targetPath) || indexedUrlMap.get(post.slug);
 
@@ -155,7 +155,7 @@ export async function getGoogleIndexingReport(periodDays: number | 'all' = 30) {
             title: post.title,
             slug: post.slug,
             path: targetPath,
-            category: isLocal ? '로컬 매거진' : '테크/비즈니스',
+            category: post.category?.name ?? '매거진',
             regionName: post.region?.name ?? null,
             publishedAt: post.publishedAt || post.createdAt,
             isIndexed: Boolean(gscData && gscData.impressions > 0),

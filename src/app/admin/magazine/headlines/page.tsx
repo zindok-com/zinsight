@@ -21,7 +21,7 @@ export default async function HeadlinesPage() {
                 <CardHeader>
                     <CardTitle>지면 노출 관리</CardTitle>
                     <CardDescription>
-                        각 탭을 이동하며 홈 화면, 포털 홈, 테크, 로컬 지면의 레이아웃 목적에 맞게 기사 노출 상태를 직접 지정할 수 있습니다.
+                        각 탭을 이동하며 홈 화면, 포털 홈, 로컬 지면의 레이아웃 목적에 맞게 기사 노출 상태를 직접 지정할 수 있습니다.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
