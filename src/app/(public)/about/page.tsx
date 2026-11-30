@@ -103,7 +103,7 @@ export default async function AboutPage() {
             {/* 정체성 */}
             <section className="mx-auto max-w-zi-container px-4 sm:px-6 pt-10 pb-10 sm:pt-20 sm:pb-16 text-center">
                 <h1 className="mb-4 font-h1 text-[26px] sm:text-[34px] lg:text-h1 leading-tight text-zi-primary break-keep">{title}</h1>
-                <p className="mx-auto max-w-3xl text-[17px] sm:text-[20px] font-semibold leading-relaxed text-slate-800 break-keep">{about.identity}</p>
+                <p className="mx-auto max-w-3xl text-[17px] sm:text-[20px] font-semibold leading-relaxed text-zi-text break-keep">{about.identity}</p>
             </section>
 
             {/* 매거진·기업 프로필 */}
@@ -115,7 +115,7 @@ export default async function AboutPage() {
                     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
                         {SECTIONS.map(({ icon: Icon, ...item }) => (
                             <li key={item.name} className="flex flex-col rounded-zi-card border border-zi-divider bg-zi-surface p-5 sm:p-6">
-                                <h3 className="mb-2 flex items-center gap-2 text-[17px] font-bold text-slate-900">
+                                <h3 className="mb-2 flex items-center gap-2 text-[17px] font-bold text-zi-text">
                                     <Icon className="h-5 w-5 text-zi-primary" aria-hidden="true" />
                                     {item.name}
                                 </h3>
@@ -139,7 +139,7 @@ export default async function AboutPage() {
                         <ol className="grid grid-cols-1 gap-3 md:grid-cols-2">
                             {about.editorialPrinciples.map((item, i) => (
                                 <li key={item.title} className="rounded-zi-card border border-zi-divider bg-white p-4 sm:p-5">
-                                    <p className="mb-1 text-[15px] font-bold text-slate-900">
+                                    <p className="mb-1 text-[15px] font-bold text-zi-text">
                                         {i + 1}. {item.title}
                                     </p>
                                     <p className="text-[14px] leading-relaxed text-zi-on-surface-variant break-keep">
@@ -168,8 +168,8 @@ export default async function AboutPage() {
                     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[14px] sm:max-w-2xl">
                         {companyInfo.map(({ label, value, href, external }) => (
                             <div key={label} className="contents">
-                                <dt className="text-slate-400">{label}</dt>
-                                <dd className="text-slate-800 break-keep">
+                                <dt className="text-zi-text-meta">{label}</dt>
+                                <dd className="text-zi-text break-keep">
                                     {href ? (
                                         <a
                                             href={href}
@@ -201,9 +201,9 @@ export default async function AboutPage() {
                                 const href = item.postSlug ? postPaths[item.postSlug] : undefined;
                                 return (
                                     <li key={item.title} className="relative pb-6 last:pb-0">
-                                        <span aria-hidden="true" className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-zi-primary" />
+                                        <span aria-hidden="true" className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-zi-brand" />
                                         <p className="text-[13px] font-semibold text-zi-blue">{item.date}</p>
-                                        <p className="mt-0.5 text-[15px] font-semibold text-slate-900 break-keep">{item.title}</p>
+                                        <p className="mt-0.5 text-[15px] font-semibold text-zi-text break-keep">{item.title}</p>
                                         {href && (
                                             <Link href={href} className="mt-1 inline-flex min-h-11 items-center gap-1 text-[13px] font-semibold text-zi-primary hover:underline underline-offset-2">
                                                 관련 기사 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export default async function AboutPage() {
             )}
 
             {/* 기업 등록·제휴 문의: 눈에 띄지 않는 글자 링크 */}
-            <p className="border-t border-zi-divider py-8 text-center text-[13px] text-slate-500">
+            <p className="border-t border-zi-divider py-8 text-center text-[13px] text-zi-text-meta">
                 <Link href={contact.href} data-zi-cta="about_footer" className="inline-flex min-h-11 items-center gap-1 px-2 underline-offset-2 hover:text-zi-primary hover:underline">
                     {contact.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>

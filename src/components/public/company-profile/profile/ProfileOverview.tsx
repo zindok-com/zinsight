@@ -25,7 +25,7 @@ export function ProfileOverview({ text }: ProfileOverviewProps) {
             <div className={`relative ${isLong && !expanded ? COLLAPSED_CLASS : ''}`}>
                 <FormattedBusinessSummary
                     text={text}
-                    className="text-[16px] leading-relaxed text-slate-700"
+                    className="text-[16px] leading-relaxed text-zi-text-sub"
                     bulletColor="text-zi-secondary"
                     paragraphSpacing="space-y-2.5"
                 />
@@ -38,7 +38,7 @@ export function ProfileOverview({ text }: ProfileOverviewProps) {
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
                     aria-expanded={expanded}
-                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-zi-blue hover:text-blue-700"
+                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-zi-blue hover:text-zi-brand-hover"
                 >
                     {expanded ? '접기' : '더보기'}
                     {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}

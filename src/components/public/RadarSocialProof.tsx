@@ -27,7 +27,7 @@ async function getRecentOrgs(limit: number): Promise<RecentOrg[]> {
 function EntityBadge({ entityType }: { entityType: string | null }) {
     if (entityType !== "대학/교육기관") return null;
     return (
-        <span className="inline-flex items-center gap-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-300 bg-indigo-900/50 border border-indigo-500/30 rounded-full px-1.5 py-0.5 ml-0.5 flex-shrink-0">
+        <span className="inline-flex items-center gap-0.5 text-[11px] font-bold uppercase tracking-wide text-zi-on-navy-label bg-zi-on-navy-label/[0.12] border border-zi-on-navy-label/35 rounded-full px-1.5 py-0.5 ml-0.5 flex-shrink-0">
             <GraduationCap className="w-2.5 h-2.5" />
             학교
         </span>
@@ -40,21 +40,21 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
     if (orgs.length < 3) return null;
 
     return (
-        <div className="relative overflow-hidden bg-gradient-to-br from-zi-primary to-[#002a5a] p-6 sm:p-8 rounded-zi-card border border-white/10 shadow-2xl">
+        <div className="relative overflow-hidden bg-zi-navy p-6 sm:p-8 rounded-zi-card border border-white/10 shadow-2xl">
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-zi-secondary/10 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-1">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-zi-secondary animate-pulse" />
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-white/50">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-zi-on-navy-label">
                         Company Profile
                     </span>
                 </div>
                 <h3 className="font-h2 text-[20px] sm:text-[22px] text-white mb-1 leading-tight tracking-tight">
                     최근 등록된 기업 프로필
                 </h3>
-                <p className="text-[13px] text-white/50 mb-6">
+                <p className="text-[13px] text-zi-on-navy mb-6">
                     총 {orgs.length}개 · 최신 등록순
                 </p>
 
@@ -73,7 +73,7 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
                                     {org.company_name}
                                 </span>
                                 {org.region && (
-                                    <span className="text-[11px] text-white/45 leading-none">
+                                    <span className="text-[11px] text-zi-on-navy leading-none">
                                         {org.region.name}
                                     </span>
                                 )}
@@ -85,7 +85,7 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
 
                 <Link
                     href="/companies"
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-white/70 hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-zi-on-navy hover:text-white transition-colors group"
                 >
                     기업 프로필 전체 보기
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

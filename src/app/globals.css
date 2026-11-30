@@ -35,7 +35,6 @@
     --input: 227 10% 79%;
     --ring: 215 100% 11%;
 
-    --zi-blue: 211 100% 50%; /* #007bff */
 
     --radius: 0.5rem;
   }
@@ -69,7 +68,6 @@
     --input: 220 9% 30%;
     --ring: 249 100% 99%;
 
-    --zi-blue: 211 100% 60%; /* Slightly lighter for dark mode */
   }
 }
 
@@ -107,7 +105,7 @@
   top: 24px;
   bottom: 0;
   width: 1px;
-  background-color: #E1E4E8;
+  background-color: theme('colors.zi-line');
 }
 
 /* 스크롤바 숨기기 */
@@ -121,7 +119,7 @@
 
 /* 키보드 포커스 표시: 별도 포커스 스타일이 없는 요소에만 적용되도록 :where로 명시도 0 유지 */
 :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid theme('colors.zi-brand.DEFAULT');
   outline-offset: 2px;
 }
 
@@ -161,8 +159,8 @@
 @keyframes hiw-pop { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
 @keyframes hiw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes hiw-ring {
-  0% { box-shadow: 0 0 0 0 hsl(var(--zi-blue) / 0.45); }
-  100% { box-shadow: 0 0 0 10px hsl(var(--zi-blue) / 0); }
+  0% { box-shadow: 0 0 0 0 theme('colors.zi-brand.DEFAULT / 45%'); }
+  100% { box-shadow: 0 0 0 10px theme('colors.zi-brand.DEFAULT / 0%'); }
 }
 
 @media (prefers-reduced-motion: reduce) {

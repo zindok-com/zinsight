@@ -73,7 +73,7 @@ export function RadarSearchBar({
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zi-primary break-keep">
                     지역 기업·기관 프로필을 찾아보세요
                 </h1>
-                <p className="mt-1 text-sm text-slate-600">관내 기업·기관을 지역별로 탐색하세요</p>
+                <p className="mt-1 text-sm text-zi-text-sub">관내 기업·기관을 지역별로 탐색하세요</p>
             </div>
 
             <form
@@ -85,7 +85,7 @@ export function RadarSearchBar({
                     e.preventDefault();
                     router.push(buildHref());
                 }}
-                className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm lg:flex-row lg:items-center"
+                className="flex flex-col gap-2 rounded-xl border border-zi-line bg-white p-2 shadow-sm lg:flex-row lg:items-center"
             >
                 {currentEntityType && <input type="hidden" name="entityType" value={currentEntityType} />}
                 <label htmlFor="radar-region" className="sr-only">지역</label>
@@ -94,7 +94,7 @@ export function RadarSearchBar({
                     name="regionId"
                     defaultValue={currentRegionId?.toString() ?? ''}
                     onChange={() => router.push(buildHref())}
-                    className="h-11 shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/30 lg:w-40"
+                    className="h-11 shrink-0 rounded-lg border border-zi-line bg-zi-tint px-3 text-sm font-semibold text-zi-text focus:outline-none focus:ring-2 focus:ring-zi-brand/30 lg:w-40"
                 >
                     <option value="">전체 지역</option>
                     {regions.map((reg) => (
@@ -105,7 +105,7 @@ export function RadarSearchBar({
                 </select>
 
                 <div className="relative min-w-0 flex-1">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zi-text-meta" aria-hidden="true" />
                     <label htmlFor="radar-q" className="sr-only">조직 검색</label>
                     <input
                         id="radar-q"
@@ -115,21 +115,21 @@ export function RadarSearchBar({
                         defaultValue={currentQuery ?? ''}
                         maxLength={100}
                         placeholder="조직명, 핵심 키워드, 관련 기술 검색"
-                        className="h-11 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                        className="h-11 w-full rounded-lg border border-zi-line pl-9 pr-3 text-sm text-zi-text placeholder:text-zi-text-meta focus:outline-none focus:ring-2 focus:ring-zi-brand/30"
                     />
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
                     <button
                         type="submit"
-                        className="h-11 flex-1 rounded-lg bg-zi-blue px-5 text-sm font-bold text-white hover:bg-blue-700 lg:flex-none"
+                        className="h-11 flex-1 rounded-lg bg-zi-blue px-5 text-sm font-bold text-white hover:bg-zi-brand-hover lg:flex-none"
                     >
                         검색
                     </button>
                     {hasFilter && (
                         <Link
                             href="/companies"
-                            className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-zi-primary"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg border border-zi-line text-zi-text-sub hover:bg-zi-tint hover:text-zi-primary"
                             aria-label="검색 조건 초기화"
                         >
                             <X className="h-4 w-4" />
@@ -144,7 +144,7 @@ export function RadarSearchBar({
                             name="sort"
                             defaultValue={currentSort}
                             onChange={() => router.push(buildHref())}
-                            className="h-11 shrink-0 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                            className="h-11 shrink-0 rounded-lg border border-zi-line bg-white px-3 text-sm font-semibold text-zi-text-sub focus:outline-none focus:ring-2 focus:ring-zi-brand/30"
                         >
                             {RADAR_SORTS.map((s) => (
                                 <option key={s} value={s}>
@@ -168,8 +168,8 @@ export function RadarSearchBar({
                                         aria-current={active ? 'page' : undefined}
                                         className={`inline-flex min-h-11 items-center rounded-full border px-3 text-[13px] font-semibold transition-colors ${
                                             active
-                                                ? 'border-zi-primary bg-zi-primary text-white'
-                                                : 'border-slate-300 bg-white text-slate-700 hover:border-zi-primary hover:text-zi-primary'
+                                                ? 'border-zi-brand bg-zi-brand text-white'
+                                                : 'border-zi-line bg-white text-zi-text-sub hover:border-zi-primary hover:text-zi-primary'
                                         }`}
                                     >
                                         {type ?? '전체'}
@@ -181,7 +181,7 @@ export function RadarSearchBar({
                 ) : (
                     <span />
                 )}
-                <p className="text-sm text-slate-600" aria-live="polite">
+                <p className="text-sm text-zi-text-sub" aria-live="polite">
                     <strong className="font-bold text-zi-primary tabular-nums">{total.toLocaleString()}</strong>개
                 </p>
             </div>

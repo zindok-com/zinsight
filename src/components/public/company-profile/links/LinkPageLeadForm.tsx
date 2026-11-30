@@ -15,7 +15,7 @@ interface LinkPageLeadFormProps {
 }
 
 const inputClass =
-    'mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-zi-blue focus:outline-none focus:ring-2 focus:ring-zi-blue/30 aria-[invalid=true]:border-red-500';
+    'mt-1 block w-full rounded-xl border border-zi-line bg-white px-3 py-2.5 text-base text-zi-text placeholder:text-zi-text-meta focus:border-zi-blue focus:outline-none focus:ring-2 focus:ring-zi-blue/30 aria-[invalid=true]:border-red-500';
 
 /**
  * 링크 페이지 '연락처 남기기': 하단 시트(dialog)로 이름·연락처·메모를 받아 접수.
@@ -101,8 +101,8 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                 data-link-kind="cta"
                 className={
                     primary
-                        ? 'flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue'
-                        : 'mx-auto flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-zi-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue rounded-lg'
+                        ? 'flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-zi-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue'
+                        : 'mx-auto flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold text-zi-text-sub underline-offset-4 transition-colors hover:text-zi-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue rounded-lg'
                 }
             >
                 <NotebookPen className={primary ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
@@ -116,9 +116,9 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                     // 바깥(배경) 클릭 시 닫기
                     if (e.target === dialogRef.current) close();
                 }}
-                className="m-0 mx-auto mt-auto max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
+                className="m-0 mx-auto mt-auto max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl bg-white p-0 text-zi-text shadow-xl backdrop:bg-zi-navy/50"
             >
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-4">
+                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zi-line bg-white px-5 py-4">
                     <h2 id={fieldId('title')} className="text-lg font-bold">
                         연락처 남기기
                     </h2>
@@ -126,7 +126,7 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                         type="button"
                         onClick={close}
                         aria-label="닫기"
-                        className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
+                        className="flex h-10 w-10 items-center justify-center rounded-full text-zi-text-meta hover:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
                     >
                         <X className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -136,11 +136,11 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                     <div className="px-5 pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-center" role="status">
                         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" aria-hidden="true" />
                         <p className="mt-3 text-base font-bold break-keep">연락처가 접수되었습니다.</p>
-                        <p className="mt-1 text-sm text-slate-600 break-keep">{orgName}에서 확인 후 연락드립니다.</p>
+                        <p className="mt-1 text-sm text-zi-text-sub break-keep">{orgName}에서 확인 후 연락드립니다.</p>
                         <button
                             type="button"
                             onClick={close}
-                            className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-slate-900 text-[15px] font-bold text-white hover:bg-slate-800"
+                            className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-zi-navy text-[15px] font-bold text-white hover:bg-zi-navy/90"
                         >
                             닫기
                         </button>
@@ -152,8 +152,8 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                         noValidate
                         className="space-y-4 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
                     >
-                        <p className="text-sm text-slate-600 break-keep">
-                            <strong className="text-slate-900">{orgName}</strong>에 연락받을 정보와 남길 말씀을 적어 주세요.
+                        <p className="text-sm text-zi-text-sub break-keep">
+                            <strong className="text-zi-text">{orgName}</strong>에 연락받을 정보와 남길 말씀을 적어 주세요.
                         </p>
 
                         {/* 봇 차단용 숨김 필드 (사람에게는 보이지 않음) */}
@@ -185,7 +185,7 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                         <fieldset aria-describedby={errors.contact ? fieldId('contact-error') : undefined}>
                             <legend className="text-sm font-semibold">
                                 연락처 <span className="text-red-600" aria-hidden="true">*</span>
-                                <span className="ml-1 text-xs font-normal text-slate-500">전화번호·이메일 중 하나 이상</span>
+                                <span className="ml-1 text-xs font-normal text-zi-text-meta">전화번호·이메일 중 하나 이상</span>
                             </legend>
                             <label htmlFor={fieldId('phone')} className="sr-only">
                                 전화번호
@@ -225,9 +225,9 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                         <div>
                             <div className="flex items-baseline justify-between">
                                 <label htmlFor={fieldId('memo')} className="text-sm font-semibold">
-                                    메모 <span className="text-xs font-normal text-slate-500">(선택)</span>
+                                    메모 <span className="text-xs font-normal text-zi-text-meta">(선택)</span>
                                 </label>
-                                <span className="text-xs tabular-nums text-slate-400" aria-live="polite">
+                                <span className="text-xs tabular-nums text-zi-text-meta" aria-live="polite">
                                     {memoLength}/{LEAD_MEMO_MAX}
                                 </span>
                             </div>
@@ -245,8 +245,8 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                             {errorText('memo')}
                         </div>
 
-                        <div className="rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                            <label className="flex items-start gap-2 text-sm font-semibold text-slate-900">
+                        <div className="rounded-xl bg-zi-tint p-3 text-xs leading-relaxed text-zi-text-sub">
+                            <label className="flex items-start gap-2 text-sm font-semibold text-zi-text">
                                 <input
                                     type="checkbox"
                                     name="consent"
@@ -277,7 +277,7 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                         <button
                             type="submit"
                             disabled={pending}
-                            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue"
+                            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-zi-brand-hover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue"
                         >
                             {pending ? '보내는 중…' : '보내기'}
                         </button>

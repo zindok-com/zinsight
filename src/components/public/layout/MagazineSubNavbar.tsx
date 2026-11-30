@@ -46,8 +46,8 @@ export function MagazineSubNavbar({ regions = [] }: MagazineSubNavbarProps) {
                         className={cn(
                             'flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-150 active:scale-95 shrink-0 border text-[11px] sm:text-xs',
                             isHomeActive
-                                ? 'bg-zi-primary border-zi-primary text-white font-bold shadow-xs'
-                                : 'bg-slate-50 border-slate-200/80 text-slate-600 hover:text-zi-primary hover:bg-slate-100'
+                                ? 'bg-zi-brand border-zi-brand text-white font-bold shadow-xs'
+                                : 'bg-zi-tint border-zi-line/80 text-zi-text-sub hover:text-zi-brand hover:bg-zi-chip'
                         )}
                     >
                         <LayoutGrid className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -56,7 +56,7 @@ export function MagazineSubNavbar({ regions = [] }: MagazineSubNavbarProps) {
 
                     {/* 2. 지역 지면 탭 칩 (경계선으로 분리) */}
                     {regions.length > 0 && (
-                        <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-2 ml-0.5 sm:ml-1 border-l border-slate-200 shrink-0">
+                        <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-2 ml-0.5 sm:ml-1 border-l border-zi-line shrink-0">
                             {regions.map((reg) => {
                                 const isThisRegion = currentRegionSlug === reg.slug;
                                 return (
@@ -67,10 +67,10 @@ export function MagazineSubNavbar({ regions = [] }: MagazineSubNavbarProps) {
                                             'flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all duration-150 active:scale-95 shrink-0 border text-[11px] sm:text-xs',
                                             isThisRegion
                                                 ? 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-xs'
-                                                : 'bg-white border-slate-200 text-slate-600 hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50/40'
+                                                : 'bg-white border-zi-line text-zi-text-sub hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50/40'
                                         )}
                                     >
-                                        <MapPin className={cn("w-2.5 h-2.5 sm:w-3 sm:h-3", isThisRegion ? "text-rose-600" : "text-slate-400")} />
+                                        <MapPin className={cn("w-2.5 h-2.5 sm:w-3 sm:h-3", isThisRegion ? "text-rose-600" : "text-zi-text-meta")} />
                                         <span>{reg.name} 지면</span>
                                     </Link>
                                 );

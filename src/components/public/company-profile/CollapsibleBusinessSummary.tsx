@@ -63,7 +63,7 @@ export function CollapsibleBusinessSummary({
                     <button
                         type="button"
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className="relative z-10 inline-flex items-center gap-1 text-[13px] font-bold text-zi-blue hover:text-blue-700 py-1 transition-colors"
+                        className="relative z-10 inline-flex items-center gap-1 text-[13px] font-bold text-zi-blue hover:text-zi-brand-hover py-1 transition-colors"
                         aria-expanded={isExpanded}
                     >
                         <span>{isExpanded ? '간략히 접기' : '회사 소개 더보기'}</span>

@@ -106,7 +106,7 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                         </div>
                     </div>
                     <div className="lg:col-span-6 aspect-[16/10] w-full order-1 lg:order-2">
-                        <Link href={`/magazine/local/${regionSlug}/${localHeadline.slug}`} className="w-full h-full bg-slate-50 border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
+                        <Link href={`/magazine/local/${regionSlug}/${localHeadline.slug}`} className="w-full h-full bg-zi-tint border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
                             {localHeadline.thumbnailUrl ? (
                                 <Image 
                                     src={localHeadline.thumbnailUrl} 
@@ -137,13 +137,13 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                             onClick={() => setActiveTab(tab.id)}
                             className={`p-5 rounded-zi-card border text-left transition-all duration-300 ${
                                 isActive 
-                                    ? 'border-indigo-600 bg-indigo-50/30 shadow-sm' 
-                                    : 'border-zi-divider bg-white hover:border-slate-300 hover:shadow-xs'
+                                    ? 'border-zi-brand bg-zi-chip/30 shadow-sm' 
+                                    : 'border-zi-divider bg-white hover:border-zi-line hover:shadow-xs'
                             }`}
                         >
                             <div className="flex items-center gap-2 mb-2">
-                                <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
-                                <span className={`font-bold text-sm sm:text-base ${isActive ? 'text-indigo-900' : 'text-slate-800'}`}>
+                                <Icon className={`w-4 h-4 ${isActive ? 'text-zi-brand' : 'text-zi-text-meta'}`} />
+                                <span className={`font-bold text-sm sm:text-base ${isActive ? 'text-zi-text' : 'text-zi-text'}`}>
                                     {tab.label}
                                 </span>
                             </div>
@@ -180,7 +180,7 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                                         <div className="h-full w-full transition-all duration-500 group-hover:scale-105 bg-zi-surface-container" />
                                     )}
                                     {article.isPaid && (
-                                        <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50/90 backdrop-blur-sm border border-amber-200 px-2 py-0.5 rounded-full">
+                                        <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor/90 backdrop-blur-sm border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full">
                                             {sponsoredBadgeLabel(article.category?.slug)}
                                         </div>
                                     )}

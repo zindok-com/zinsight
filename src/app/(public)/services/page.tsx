@@ -90,14 +90,14 @@ export default function ServicesPage() {
                         href="#inquiry"
                         data-zi-cta="services_hero"
                         data-zi-product="basic-diagnosis"
-                        className="inline-flex min-h-12 items-center justify-center rounded-zi-btn bg-zi-primary px-7 text-[15px] font-bold text-white transition-all hover:bg-zi-primary/90 active:scale-95"
+                        className="inline-flex min-h-12 items-center justify-center rounded-zi-btn bg-zi-brand px-7 text-[15px] font-bold text-white transition-all hover:bg-zi-brand-hover active:scale-95"
                     >
                         무료 진단 신청
                     </a>
                     <a
                         href="#inquiry"
                         data-zi-cta="services_hero"
-                        className="inline-flex min-h-12 items-center justify-center rounded-zi-btn border border-zi-primary bg-white px-7 text-[15px] font-bold text-zi-primary transition-all hover:bg-zi-primary hover:text-white active:scale-95"
+                        className="inline-flex min-h-12 items-center justify-center rounded-zi-btn border border-zi-brand bg-white px-7 text-[15px] font-bold text-zi-brand transition-all hover:bg-zi-chip active:scale-95"
                     >
                         문의하기
                     </a>
@@ -112,7 +112,7 @@ export default function ServicesPage() {
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
                     {offerings.map((item) => (
                         <li key={item.id} className="flex flex-col rounded-zi-card border border-zi-divider bg-white p-4 sm:p-5">
-                            <h3 className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-slate-900 break-keep">
+                            <h3 className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-zi-text break-keep">
                                 {item.name}
                                 {item.badge && (
                                     <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">{item.badge}</span>
@@ -130,7 +130,7 @@ export default function ServicesPage() {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-4 text-[13px] text-slate-500 break-keep">{partnership.disclaimer}</p>
+                <p className="mt-4 text-[13px] text-zi-text-meta break-keep">{partnership.disclaimer}</p>
             </section>
 
             {/* 진행 안내 */}
@@ -140,8 +140,8 @@ export default function ServicesPage() {
                 </h2>
                 <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                     {partnership.steps.map((step, i) => (
-                        <li key={step} className="flex items-center gap-2.5 rounded-zi-card border border-zi-divider bg-white px-4 py-3.5 text-[14px] font-semibold text-slate-800 break-keep">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zi-primary text-[12px] font-bold text-white">{i + 1}</span>
+                        <li key={step} className="flex items-center gap-2.5 rounded-zi-card border border-zi-divider bg-white px-4 py-3.5 text-[14px] font-semibold text-zi-text break-keep">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zi-brand text-[12px] font-bold text-white">{i + 1}</span>
                             {step}
                         </li>
                     ))}
@@ -163,7 +163,7 @@ export default function ServicesPage() {
             {crossLink.href && (
                 <section className="border-t border-zi-divider bg-white">
                     <div className="mx-auto flex max-w-zi-container flex-col items-start justify-between gap-3 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
-                        <p className="text-[16px] font-bold text-slate-900 break-keep">{crossLink.label}</p>
+                        <p className="text-[16px] font-bold text-zi-text break-keep">{crossLink.label}</p>
                         <a
                             href={crossLink.href}
                             target="_blank"

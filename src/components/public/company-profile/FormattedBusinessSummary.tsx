@@ -76,11 +76,11 @@ export function FormattedBusinessSummary({
     text,
     fallback = '등록된 비즈니스 요약이 없습니다.',
     className = '',
-    bulletColor = 'text-blue-600',
+    bulletColor = 'text-zi-brand',
     paragraphSpacing = 'space-y-2.5',
 }: FormattedBusinessSummaryProps) {
     if (!text || !text.trim()) {
-        return <p className={`leading-relaxed text-slate-400 italic ${className}`}>{fallback}</p>;
+        return <p className={`leading-relaxed text-zi-text-meta italic ${className}`}>{fallback}</p>;
     }
 
     const lines = text.split('\n');

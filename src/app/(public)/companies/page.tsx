@@ -140,12 +140,12 @@ export default async function CompaniesPage({
                 {/* 페이지네이션 */}
                 {totalPages > 1 && (
                     <div className="mt-12 flex items-center justify-center">
-                        <div className="inline-flex items-center p-1.5 bg-white border border-slate-200 rounded-full shadow-sm">
+                        <div className="inline-flex items-center p-1.5 bg-white border border-zi-line rounded-full shadow-sm">
                             {/* 이전 버튼 */}
                             {currentPage > 1 ? (
                                 <Link
                                     href={buildPageHref(params, currentPage - 1)}
-                                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-zi-text-sub hover:bg-zi-tint hover:text-zi-brand transition-colors"
                                 >
                                     <ChevronLeft className="w-4 h-4" />
                                     <span>이전</span>
@@ -159,11 +159,11 @@ export default async function CompaniesPage({
 
                             {/* 페이지 인디케이터 */}
                             <div className="flex items-center justify-center px-4">
-                                <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[13px] font-extrabold shadow-inner border border-blue-100">
+                                <span className="px-3 py-1 rounded-full bg-zi-chip text-zi-brand-hover text-[13px] font-extrabold shadow-inner border border-zi-chip">
                                     {currentPage}
                                 </span>
                                 <span className="mx-2 text-slate-300">/</span>
-                                <span className="text-[13px] font-bold text-slate-400">
+                                <span className="text-[13px] font-bold text-zi-text-meta">
                                     {Math.max(totalPages, 1)}
                                 </span>
                             </div>
@@ -172,7 +172,7 @@ export default async function CompaniesPage({
                             {currentPage < totalPages ? (
                                 <Link
                                     href={buildPageHref(params, currentPage + 1)}
-                                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-all active:scale-95"
+                                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-zi-brand hover:bg-zi-brand-hover shadow-md shadow-zi-brand/20 transition-all active:scale-95"
                                 >
                                     <span>다음 페이지</span>
                                     <ChevronRight className="w-4 h-4" />

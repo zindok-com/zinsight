@@ -48,12 +48,12 @@ export function CollapsibleTagGroup({
         <div className="border border-zi-divider bg-white p-4 sm:p-6 rounded-xl shadow-sm flex flex-col justify-between transition-all">
             <div>
                 <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest">{title}</h4>
+                    <h4 className="text-xs font-bold text-zi-text-meta uppercase tracking-widest">{title}</h4>
                     {needsCollapse && (
                         <button
                             type="button"
                             onClick={() => setIsExpanded(!isExpanded)}
-                            className="text-xs font-bold text-zi-blue hover:text-blue-700 flex items-center gap-0.5 transition-colors shrink-0"
+                            className="text-xs font-bold text-zi-blue hover:text-zi-brand-hover flex items-center gap-0.5 transition-colors shrink-0"
                             aria-expanded={isExpanded}
                         >
                             <span>{isExpanded ? '접기' : '더보기'}</span>
@@ -81,7 +81,7 @@ export function CollapsibleTagGroup({
                                 </Link>
                             ))
                         ) : (
-                            <span className="text-xs sm:text-sm text-slate-400 italic">{emptyText}</span>
+                            <span className="text-xs sm:text-sm text-zi-text-meta italic">{emptyText}</span>
                         )}
                     </div>
 

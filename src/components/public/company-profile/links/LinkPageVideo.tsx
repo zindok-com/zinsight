@@ -150,7 +150,7 @@ export function LinkPageVideo({ videoUrl, posterUrl, orgName, slug }: LinkPageVi
         >
             <div className="min-h-0 overflow-hidden">
                 <div
-                    className={`relative overflow-hidden rounded-2xl bg-slate-900 shadow-sm ring-1 ring-slate-200/70 ${
+                    className={`relative overflow-hidden rounded-2xl bg-slate-900 shadow-sm ring-1 ring-zi-line ${
                         isPortrait ? 'mx-auto w-full max-w-[280px]' : 'w-full'
                     }`}
                     style={{ aspectRatio: String(ratio ?? 16 / 9) }}

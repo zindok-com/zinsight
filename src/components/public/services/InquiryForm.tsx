@@ -24,7 +24,7 @@ interface Props {
 }
 
 const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-zi-blue focus:outline-none focus:ring-2 focus:ring-zi-blue/20';
+    'w-full rounded-lg border border-zi-line bg-white px-3.5 py-3 text-[15px] text-zi-text placeholder:text-zi-text-meta focus:border-zi-blue focus:outline-none focus:ring-2 focus:ring-zi-blue/20';
 
 /**
  * 진사이트 기업 등록·제휴 문의 폼 (/services#inquiry). 고객사 링크 페이지 '연락처 남기기'와 별개.
@@ -107,8 +107,8 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
         return (
             <div role="status" className="rounded-zi-card border border-emerald-200 bg-emerald-50 px-6 py-10 text-center">
                 <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-emerald-600" aria-hidden="true" />
-                <p className="mb-2 text-[18px] font-bold text-slate-900">문의가 접수됐습니다</p>
-                <p className="text-[14px] leading-relaxed text-slate-600 break-keep">
+                <p className="mb-2 text-[18px] font-bold text-zi-text">문의가 접수됐습니다</p>
+                <p className="text-[14px] leading-relaxed text-zi-text-sub break-keep">
                     영업일 기준 1~2일 안에 연락드립니다. 무료 진단 결과와 함께 맞춤 제안을 드립니다.
                     <br />
                     급하신 경우 <a href={`mailto:${contactEmail}`} className="font-semibold text-zi-blue underline-offset-2 hover:underline">{contactEmail}</a>로 메일을 보내 주세요.
@@ -128,40 +128,40 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
         <form onSubmit={onSubmit} noValidate className="relative rounded-zi-card border border-zi-divider bg-white p-5 sm:p-8">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                    <label htmlFor="inq-company" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+                    <label htmlFor="inq-company" className="mb-1.5 block text-[14px] font-semibold text-zi-text">
                         회사명 <span className="text-red-600" aria-hidden="true">*</span>
                     </label>
                     <input id="inq-company" name="companyName" autoComplete="organization" maxLength={INQUIRY_COMPANY_MAX} value={values.companyName} onChange={set('companyName')} aria-invalid={!!errors.companyName} aria-describedby={errors.companyName ? 'inq-companyName-error' : undefined} className={inputClass} />
                     {fieldError('companyName')}
                 </div>
                 <div>
-                    <label htmlFor="inq-name" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+                    <label htmlFor="inq-name" className="mb-1.5 block text-[14px] font-semibold text-zi-text">
                         담당자명 <span className="text-red-600" aria-hidden="true">*</span>
                     </label>
                     <input id="inq-name" name="contactName" autoComplete="name" maxLength={INQUIRY_NAME_MAX} value={values.contactName} onChange={set('contactName')} aria-invalid={!!errors.contactName} aria-describedby={errors.contactName ? 'inq-contactName-error' : undefined} className={inputClass} />
                     {fieldError('contactName')}
                 </div>
                 <div>
-                    <label htmlFor="inq-phone" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+                    <label htmlFor="inq-phone" className="mb-1.5 block text-[14px] font-semibold text-zi-text">
                         전화번호
                     </label>
                     <input id="inq-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={INQUIRY_PHONE_MAX} placeholder="010-0000-0000" value={values.phone} onChange={set('phone')} aria-invalid={!!(errors.phone || errors.contact)} aria-describedby="inq-contact-hint" className={inputClass} />
                     {fieldError('phone')}
                 </div>
                 <div>
-                    <label htmlFor="inq-email" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+                    <label htmlFor="inq-email" className="mb-1.5 block text-[14px] font-semibold text-zi-text">
                         이메일
                     </label>
                     <input id="inq-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={INQUIRY_EMAIL_MAX} placeholder="name@company.com" value={values.email} onChange={set('email')} aria-invalid={!!(errors.email || errors.contact)} aria-describedby="inq-contact-hint" className={inputClass} />
                     {fieldError('email')}
                 </div>
             </div>
-            <p id="inq-contact-hint" className={cn('mt-2 text-[13px]', errors.contact ? 'text-red-600' : 'text-slate-500')}>
+            <p id="inq-contact-hint" className={cn('mt-2 text-[13px]', errors.contact ? 'text-red-600' : 'text-zi-text-meta')}>
                 {errors.contact ?? '전화번호와 이메일 중 하나는 꼭 적어 주세요.'}
             </p>
 
             <fieldset className="mt-6">
-                <legend className="mb-2.5 text-[14px] font-semibold text-slate-800">관심 항목 (여러 개 선택 가능)</legend>
+                <legend className="mb-2.5 text-[14px] font-semibold text-zi-text">관심 항목 (여러 개 선택 가능)</legend>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {products.map((p) => {
                         const checked = selected.includes(p.id);
@@ -170,7 +170,7 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
                                 key={p.id}
                                 className={cn(
                                     'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[14px] transition-colors break-keep',
-                                    checked ? 'border-zi-blue bg-zi-blue/5 text-slate-900' : 'border-slate-200 text-slate-700 hover:border-slate-300'
+                                    checked ? 'border-zi-blue bg-zi-blue/5 text-zi-text' : 'border-zi-line text-zi-text-sub hover:border-zi-line'
                                 )}
                             >
                                 <input type="checkbox" name="products" value={p.id} checked={checked} onChange={() => toggle(p.id)} className="h-4 w-4 shrink-0 accent-zi-blue" />
@@ -182,8 +182,8 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
             </fieldset>
 
             <div className="mt-6">
-                <label htmlFor="inq-message" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
-                    메시지 <span className="font-normal text-slate-400">(선택)</span>
+                <label htmlFor="inq-message" className="mb-1.5 block text-[14px] font-semibold text-zi-text">
+                    메시지 <span className="font-normal text-zi-text-meta">(선택)</span>
                 </label>
                 <textarea id="inq-message" name="message" rows={4} maxLength={INQUIRY_MESSAGE_MAX} placeholder="궁금한 점, 원하는 일정, 연락 가능한 시간 등" value={values.message} onChange={set('message')} aria-invalid={!!errors.message} className={cn(inputClass, 'resize-y')} />
                 {fieldError('message')}
@@ -205,15 +205,15 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
                 />
             </div>
 
-            <div className="mt-6 rounded-lg bg-slate-50 p-4 text-[13px] leading-relaxed text-slate-600">
-                <p className="mb-1.5 font-semibold text-slate-700">개인정보 수집·이용 안내</p>
+            <div className="mt-6 rounded-lg bg-zi-tint p-4 text-[13px] leading-relaxed text-zi-text-sub">
+                <p className="mb-1.5 font-semibold text-zi-text-sub">개인정보 수집·이용 안내</p>
                 <ul className="list-disc space-y-0.5 pl-4">
                     <li>수집 항목: 회사명, 담당자명, 전화번호·이메일, 관심 항목, 메시지</li>
                     <li>이용 목적: 기업 등록·제휴 문의 응대, 진단 결과·제안 안내</li>
                     <li>보유 기간: {retentionNote}</li>
                 </ul>
                 <p className="mt-1.5">동의하지 않으실 수 있으며, 이 경우 문의를 접수할 수 없습니다.</p>
-                <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[14px] text-slate-800">
+                <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[14px] text-zi-text">
                     <input
                         type="checkbox"
                         checked={consent}
@@ -243,7 +243,7 @@ export function InquiryForm({ products, retentionNote, contactEmail }: Props) {
             <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-zi-btn bg-zi-primary px-8 text-[15px] font-bold text-white transition-all hover:bg-zi-primary/90 active:scale-[0.99] disabled:opacity-60 sm:w-auto"
+                className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-zi-btn bg-zi-brand px-8 text-[15px] font-bold text-white transition-all hover:bg-zi-brand-hover active:scale-[0.99] disabled:opacity-60 sm:w-auto"
             >
                 {status === 'sending' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 문의 보내기

@@ -77,10 +77,10 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                             <button
                                 aria-haspopup="true"
                                 className={cn(
-                                    'flex items-center gap-1 text-ui-label font-ui-label tracking-[0.05em] pb-1 transition-all duration-150 group-hover:text-zi-primary',
+                                    'flex items-center gap-1 text-ui-label font-ui-label tracking-[0.05em] pb-1 transition-all duration-150 group-hover:text-zi-brand',
                                     pathname.startsWith('/magazine')
-                                        ? 'border-b-2 border-zi-primary text-zi-primary font-semibold'
-                                        : 'text-slate-500 hover:text-zi-primary'
+                                        ? 'border-b-2 border-zi-brand text-zi-navy font-semibold'
+                                        : 'text-zi-nav hover:text-zi-brand'
                                 )}
                             >
                                 매거진
@@ -91,28 +91,28 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                             <div className="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block group-focus-within:block w-[240px] bg-white border border-zi-divider rounded-zi-card shadow-xl p-4 mt-1 z-50 animate-fade-in before:content-[''] before:absolute before:h-4 before:-top-4 before:left-0 before:right-0">
                                 <div className="flex flex-col">
                                     {magazineLinks.map((link) => (
-                                        <Link key={link.href} href={link.href} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
-                                            <Newspaper className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
+                                        <Link key={link.href} href={link.href} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-zi-text hover:bg-zi-tint hover:text-zi-brand transition-colors">
+                                            <Newspaper className="w-3.5 h-3.5 text-zi-brand" aria-hidden="true" />
                                             {link.label}
                                         </Link>
                                     ))}
                                 </div>
                                 {/* 지역 지면: 매거진 바로 아래 단계 */}
-                                <p className="mt-2 border-t border-zi-divider px-2 pt-3 pb-1 text-[11px] font-bold tracking-widest text-slate-400">지역 지면</p>
+                                <p className="mt-2 border-t border-zi-divider px-2 pt-3 pb-1 text-[11px] font-bold tracking-widest text-zi-text-meta">지역 지면</p>
                                 <div className="flex flex-col">
                                     {regions.length > 0 ? (
                                         regions.map((reg) => (
                                             <Link
                                                 key={reg.id}
                                                 href={`/magazine/local/${reg.slug}`}
-                                                className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                                                className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-zi-text-sub hover:bg-zi-tint hover:text-zi-brand transition-colors"
                                             >
                                                 <MapPin className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
                                                 {reg.name} 지면
                                             </Link>
                                         ))
                                     ) : (
-                                        <span className="px-2 text-[11px] text-slate-400 italic">개설된 지면이 없습니다.</span>
+                                        <span className="px-2 text-[11px] text-zi-text-meta italic">개설된 지면이 없습니다.</span>
                                     )}
                                 </div>
                             </div>
@@ -126,8 +126,8 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                                 className={cn(
                                     'text-ui-label font-ui-label tracking-[0.05em] pb-1 transition-all duration-150 active:scale-95',
                                     isActive(link.href)
-                                        ? 'border-b-2 border-zi-primary text-zi-primary font-semibold'
-                                        : 'text-slate-500 hover:text-zi-primary'
+                                        ? 'border-b-2 border-zi-brand text-zi-navy font-semibold'
+                                        : 'text-zi-nav hover:text-zi-brand'
                                 )}
                             >
                                 {link.label}
@@ -193,27 +193,27 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                                 className={cn(
                                     'flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-[15px] font-medium tracking-wide transition-all',
                                     pathname.startsWith('/magazine')
-                                        ? 'bg-indigo-50 text-indigo-900 font-semibold'
+                                        ? 'bg-zi-chip text-zi-text font-semibold'
                                         : 'text-zi-on-surface hover:bg-zi-surface-container'
                                 )}
                             >
                                 <span>매거진</span>
                                 {mobileMagazineOpen ? (
-                                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                                    <ChevronUp className="w-4 h-4 text-zi-text-meta" />
                                 ) : (
-                                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                                    <ChevronDown className="w-4 h-4 text-zi-text-meta" />
                                 )}
                             </button>
 
                             {/* 모바일 매거진 서브 아코디언 링크 */}
                             {mobileMagazineOpen && (
-                                <div className="mt-1 ml-4 pl-4 border-l-2 border-indigo-100 flex flex-col gap-1">
+                                <div className="mt-1 ml-4 pl-4 border-l-2 border-zi-chip flex flex-col gap-1">
                                     {magazineLinks.map((link) => (
                                         <Link
                                             key={link.href}
                                             href={link.href}
                                             aria-current={pathname === link.href ? 'page' : undefined}
-                                            className={cn('block text-sm font-semibold py-2.5 hover:text-indigo-600', pathname === link.href ? 'text-indigo-600' : 'text-slate-700')}
+                                            className={cn('block text-sm font-semibold py-2.5 hover:text-zi-brand', pathname === link.href ? 'text-zi-brand' : 'text-zi-text-sub')}
                                         >
                                             {link.label}
                                         </Link>
@@ -231,8 +231,8 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                                                             href={href}
                                                             aria-current={current ? 'page' : undefined}
                                                             className={cn(
-                                                                'flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-indigo-600',
-                                                                current ? 'text-indigo-600' : 'text-slate-700'
+                                                                'flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-zi-brand',
+                                                                current ? 'text-zi-brand' : 'text-zi-text-sub'
                                                             )}
                                                         >
                                                             <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-400" aria-hidden="true" />

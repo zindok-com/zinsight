@@ -19,10 +19,10 @@ const ICONS: Partial<Record<ChannelType, { path: string; hex: string }>> = {
 export function BrandIcon({ type, className = 'h-5 w-5' }: { type: ChannelType | null; className?: string }) {
     if (type === 'naver_blog') return <NaverBlogIcon className={className} />;
     if (type === 'linkedin') return <Linkedin className={className} style={{ color: '#0A66C2' }} aria-hidden="true" />;
-    if (type === 'brochure') return <FileText className={`${className} text-slate-600`} aria-hidden="true" />;
-    if (type === 'other') return <Link2 className={`${className} text-slate-600`} aria-hidden="true" />;
+    if (type === 'brochure') return <FileText className={`${className} text-zi-text-sub`} aria-hidden="true" />;
+    if (type === 'other') return <Link2 className={`${className} text-zi-text-sub`} aria-hidden="true" />;
     const icon = type ? ICONS[type] : undefined;
-    if (!icon) return <Globe className={`${className} text-slate-600`} aria-hidden="true" />;
+    if (!icon) return <Globe className={`${className} text-zi-text-sub`} aria-hidden="true" />;
     return (
         <svg viewBox="0 0 24 24" className={className} fill={`#${icon.hex}`} aria-hidden="true" focusable="false">
             <path d={icon.path} />

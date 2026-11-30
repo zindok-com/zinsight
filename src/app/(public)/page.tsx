@@ -73,7 +73,7 @@ export default async function PublicHomePage() {
 
     return (
         <>
-            <div className="min-h-screen bg-zi-surface text-zi-on-surface">
+            <div className="min-h-screen bg-white text-zi-text">
             {/* JSON-LD 구조화 데이터 */}
             <script
                 type="application/ld+json"
@@ -82,14 +82,14 @@ export default async function PublicHomePage() {
             {/* ─────────────────────────────── */}
             {/* Hero 섹션 */}
             {/* ─────────────────────────────── */}
-            <section className="relative overflow-hidden pb-16 pt-10 sm:pb-32 sm:pt-20">
+            <section className="relative overflow-hidden bg-zi-navy pb-16 pt-10 sm:pb-32 sm:pt-20">
                 <div className="relative z-10 mx-auto max-w-zi-container px-4 sm:px-6 text-center">
                     {/* 헤드라인: 보조 문구·슬로건·설명은 src/config/site.ts identity */}
-                    <p className="mb-3 sm:mb-4 text-[13px] sm:text-[15px] font-semibold tracking-wide text-zi-blue break-keep">{identity.tagline}</p>
-                    <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 leading-tight text-zi-primary mb-5 sm:mb-8 break-keep">
+                    <p className="mb-3 sm:mb-4 inline-flex rounded-full border border-zi-on-navy-label/35 bg-zi-on-navy-label/[0.12] px-3.5 py-1 text-[13px] sm:text-[15px] font-semibold tracking-wide text-zi-on-navy-label break-keep">{identity.tagline}</p>
+                    <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 leading-tight text-white mb-5 sm:mb-8 break-keep">
                         {identity.slogan}
                     </h1>
-                    <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-zi-on-surface-variant max-w-3xl mx-auto mb-8 sm:mb-12 break-keep">
+                    <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-zi-on-navy max-w-3xl mx-auto mb-8 sm:mb-12 break-keep">
                         {identity.heroDescription}
                     </p>
 
@@ -119,7 +119,7 @@ export default async function PublicHomePage() {
                     <div className="flex flex-col justify-center gap-3 sm:flex-row mt-2 px-2 sm:px-0">
                         <Link
                             href="/companies"
-                            className="inline-flex items-center justify-center rounded-zi-btn bg-zi-primary px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 shadow-sm hover:bg-zi-primary/90 gap-2"
+                            className="inline-flex items-center justify-center rounded-zi-btn bg-zi-brand px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 shadow-sm hover:bg-zi-brand-hover gap-2"
                         >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
@@ -129,7 +129,7 @@ export default async function PublicHomePage() {
                         </Link>
                         <Link
                             href="/magazine"
-                            className="inline-flex items-center justify-center rounded-zi-btn border border-zi-outline-variant bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-zi-on-surface transition-all active:scale-95 hover:bg-zi-surface-container-low gap-2"
+                            className="inline-flex items-center justify-center rounded-zi-btn border border-white/50 bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 hover:bg-white/10 gap-2"
                         >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
@@ -140,16 +140,13 @@ export default async function PublicHomePage() {
                         {home.aiDiagnosis.enabled && home.aiDiagnosis.href && (
                             <Link
                                 href={home.aiDiagnosis.href}
-                                className="inline-flex items-center justify-center rounded-zi-btn border border-zi-blue bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-zi-blue transition-all active:scale-95 hover:bg-zi-blue/5"
+                                className="inline-flex items-center justify-center rounded-zi-btn border border-zi-on-navy-label/60 bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-zi-on-navy-label transition-all active:scale-95 hover:bg-white/10"
                             >
                                 {home.aiDiagnosis.label}
                             </Link>
                         )}
                     </div>
                 </div>
-
-                {/* 장식 요소 */}
-                <div className="pointer-events-none absolute right-0 top-0 h-full w-1/3 -skew-x-12 translate-x-1/2 bg-slate-100/30" />
             </section>
 
             {/* ─────────────────────────────── */}
@@ -160,14 +157,14 @@ export default async function PublicHomePage() {
             {/* ─────────────────────────────── */}
             {/* 매거진 프리뷰 섹션 */}
             {/* ─────────────────────────────── */}
-            <section className="border-y border-zi-divider bg-white py-12 sm:py-24">
+            <section className="border-t border-zi-line bg-zi-tint py-12 sm:py-24">
                 <div className="mx-auto max-w-zi-container px-4 sm:px-6">
                     {/* 매거진 헤더 */}
                     <div className="mb-8 sm:mb-16 text-center">
                         <h2 className="font-serif mb-3 text-[24px] sm:text-zi-display font-semibold italic text-zi-primary">
                             진사이트 매거진
                         </h2>
-                        <p className="text-zi-body-md text-slate-500">
+                        <p className="text-zi-body-md text-zi-text-sub">
                             {identity.magazineIntro}
                         </p>
                     </div>

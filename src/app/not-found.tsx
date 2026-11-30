@@ -14,8 +14,8 @@ export default function NotFound() {
             <Link href="/" className="text-[20px] font-bold text-zi-primary">
                 {siteConfig.brand.name}
             </Link>
-            <h1 className="text-lg font-bold text-slate-900">페이지를 찾을 수 없습니다</h1>
-            <p className="text-sm leading-relaxed text-slate-600 break-keep">
+            <h1 className="text-lg font-bold text-zi-text">페이지를 찾을 수 없습니다</h1>
+            <p className="text-sm leading-relaxed text-zi-text-sub break-keep">
                 주소를 확인하시거나 매거진·기업 프로필에서 찾아 주세요.
             </p>
             <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">

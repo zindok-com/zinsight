@@ -106,11 +106,11 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                             {isSearchMode ? `"${keyword}" 검색` : '진사이트 매거진'}
                         </h1>
                         {!isSearchMode && (
-                            <p className="mt-1.5 text-[16px] sm:text-[20px] font-bold text-slate-700">로컬 비즈니스 허브</p>
+                            <p className="mt-1.5 text-[16px] sm:text-[20px] font-bold text-zi-text-sub">로컬 비즈니스 허브</p>
                         )}
                     </div>
                     {isSearchMode ? (
-                        <Link href="/magazine" className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-4">
+                        <Link href="/magazine" className="text-sm font-semibold text-zi-brand hover:text-zi-brand-hover underline underline-offset-4">
                             전체 기사 보기
                         </Link>
                     ) : (
@@ -151,7 +151,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                     {featuredPost.author ? (
                                         <Link 
                                             href={`/author/${featuredPost.author.slug}`} 
-                                            className="hover:text-indigo-600 underline underline-offset-4 decoration-indigo-300 transition-colors"
+                                            className="hover:text-zi-brand underline underline-offset-4 decoration-zi-brand/40 transition-colors"
                                         >
                                             {featuredPost.author.name}
                                         </Link>
@@ -166,7 +166,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                             </div>
                         </div>
                         <div className="lg:col-span-6 aspect-[16/10] w-full order-1 lg:order-2">
-                            <Link href={getPostUrl(featuredPost)} className="w-full h-full bg-slate-50 border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
+                            <Link href={getPostUrl(featuredPost)} className="w-full h-full bg-zi-tint border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
                                 {featuredPost.thumbnailUrl ? (
                                     <Image 
                                         src={featuredPost.thumbnailUrl} 
@@ -199,14 +199,14 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                 <Link
                                     key={reg.id}
                                     href={`/magazine/local/${reg.slug}`}
-                                    className="group flex items-center justify-between rounded-zi-card border border-zi-divider bg-white p-5 transition-all duration-300 hover:border-indigo-200 hover:shadow-sm"
+                                    className="group flex items-center justify-between rounded-zi-card border border-zi-divider bg-white p-5 transition-all duration-300 hover:border-zi-brand/30 hover:shadow-sm"
                                 >
                                     <div>
-                                        <p className="text-lg font-bold text-slate-800 transition-colors group-hover:text-indigo-600">{reg.name} 지면</p>
-                                        <p className="mt-1 text-xs text-slate-500">{reg.name} 관내 기업·기관 소식</p>
+                                        <p className="text-lg font-bold text-zi-text transition-colors group-hover:text-zi-brand">{reg.name} 지면</p>
+                                        <p className="mt-1 text-xs text-zi-text-meta">{reg.name} 관내 기업·기관 소식</p>
                                     </div>
-                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 transition-colors group-hover:bg-indigo-50">
-                                        <ArrowRight className="h-4 w-4 text-slate-400 transition-colors group-hover:text-indigo-600" aria-hidden="true" />
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zi-tint transition-colors group-hover:bg-zi-chip">
+                                        <ArrowRight className="h-4 w-4 text-zi-text-meta transition-colors group-hover:text-zi-brand" aria-hidden="true" />
                                     </span>
                                 </Link>
                             ))}
@@ -239,7 +239,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                                 <div className="h-full w-full transition-all duration-500 group-hover:scale-105 bg-zi-surface-container" />
                                             )}
                                             {(article as any).isPaid && (
-                                                <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50/90 backdrop-blur-sm border border-amber-200 px-2 py-0.5 rounded-full">
+                                                <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor/90 backdrop-blur-sm border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full">
                                                     {sponsoredBadgeLabel((article as any).category?.slug)}
                                                 </div>
                                             )}

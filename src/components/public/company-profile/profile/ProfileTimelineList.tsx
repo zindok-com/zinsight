@@ -22,7 +22,7 @@ export function ProfileTimelineList({ total, children }: ProfileTimelineListProp
     return (
         <div>
             <ol
-                className={`divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm ${
+                className={`divide-y divide-zi-line rounded-xl border border-zi-line bg-white shadow-sm ${
                     hasMore && !expanded ? COLLAPSED_CLASS : ''
                 }`}
             >
@@ -33,7 +33,7 @@ export function ProfileTimelineList({ total, children }: ProfileTimelineListProp
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
                     aria-expanded={expanded}
-                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-zi-blue hover:text-blue-700"
+                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-zi-blue hover:text-zi-brand-hover"
                 >
                     {expanded ? '접기' : `${total - VISIBLE_COUNT}건 더보기`}
                     {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}

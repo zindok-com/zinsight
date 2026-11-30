@@ -50,7 +50,7 @@ export function ProfileSectionNav({ sections, className = '' }: ProfileSectionNa
                                 className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold transition-colors ${
                                     active
                                         ? 'border-zi-blue text-zi-primary'
-                                        : 'border-transparent text-slate-600 hover:text-zi-primary'
+                                        : 'border-transparent text-zi-text-sub hover:text-zi-primary'
                                 }`}
                             >
                                 {s.label}

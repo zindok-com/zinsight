@@ -177,13 +177,14 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
 
     if (!posts || posts.length === 0) {
         return (
-            <div className="flex h-64 items-center justify-center rounded-zi-card border border-zi-divider bg-zi-surface-low text-zi-on-surface-variant">
+            <div className="flex h-64 items-center justify-center rounded-zi-card border border-zi-divider bg-zi-tint text-zi-on-surface-variant">
                 표시할 매거진 기사가 없습니다.
             </div>
         );
     }
 
-    const placeholderColors = ['#e5e2e1', '#dcd9d9', '#c4c7c9'];
+    // 썸네일 없는 카드 배경 (색 토큰)
+    const placeholderClasses = ['bg-zi-tint', 'bg-zi-chip', 'bg-zi-line'];
 
     return (
         <div className="group relative">
@@ -224,11 +225,10 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
                         inert={isClone || undefined}
                     >
                         <Link href={post.href} className="group/card block h-full" tabIndex={isClone ? -1 : undefined}>
-                            <article className="flex h-full flex-col">
+                            <article className="flex h-full flex-col rounded-zi-card border border-zi-line bg-white p-3 sm:p-4 transition-shadow group-hover/card:shadow-md">
                                 {/* 이미지 영역 */}
                                 <div 
-                                    className="relative mb-4 sm:mb-6 aspect-[4/3] overflow-hidden rounded-zi-card"
-                                    style={{ backgroundColor: placeholderColors[index % 3] }}
+                                    className={`relative mb-4 sm:mb-6 aspect-[4/3] overflow-hidden rounded-zi-card ${placeholderClasses[index % 3]}`}
                                 >
                                     {post.thumbnailUrl ? (
                                         <>
@@ -253,7 +253,7 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
                                         <div className="h-full w-full transition-all duration-500 group-hover/card:scale-105" />
                                     )}
                                     {post.sponsoredBadge && (
-                                        <span className="absolute top-2 right-2 z-10 rounded-full border border-amber-200 bg-amber-50/90 px-2 py-0.5 text-[11px] font-bold tracking-wider text-amber-700 backdrop-blur-sm">
+                                        <span className="absolute top-2 right-2 z-10 rounded-full border border-zi-sponsor-foreground/20 bg-zi-sponsor/90 px-2 py-0.5 text-[11px] font-bold tracking-wider text-zi-sponsor-foreground backdrop-blur-sm">
                                             {post.sponsoredBadge}
                                         </span>
                                     )}
@@ -279,7 +279,7 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
                                 </p>
 
                                 {/* 메타 정보 */}
-                                <div className="mt-auto flex items-center justify-between border-t border-zi-divider pt-4 text-zi-caption text-slate-400 mt-4">
+                                <div className="mt-auto flex items-center justify-between border-t border-zi-divider pt-4 text-zi-caption text-zi-text-meta mt-4">
                                     <span className="truncate pr-2">{post.author?.name || post.authorName || '진사이트 편집부'}</span>
                                     <time
                                         dateTime={new Date(post.publishedAt || post.createdAt).toISOString()}
@@ -318,7 +318,7 @@ export function MagazineCarousel({ posts }: MagazineCarouselProps) {
                             <span
                                 className={`block h-1.5 rounded-full transition-all duration-300 ${
                                     i === activeIndex
-                                        ? 'w-6 bg-zi-primary'
+                                        ? 'w-6 bg-zi-brand'
                                         : 'w-1.5 bg-zi-outline-variant'
                                 }`}
                             />

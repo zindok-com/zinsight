@@ -57,7 +57,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
 
                 {/* Author Card */}
                 <div className="bg-zi-surface-container-low border border-zi-divider/50 rounded-zi-card p-8 md:p-10 shadow-sm relative overflow-hidden mb-16">
-                    <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500"></div>
+                    <div className="absolute top-0 left-0 right-0 h-2 bg-zi-brand"></div>
                     <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
                         {author.avatarUrl ? (
                             <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white shadow-md flex-shrink-0">
@@ -71,13 +71,13 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                 />
                             </div>
                         ) : (
-                            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-150 flex items-center justify-center font-bold text-indigo-600 text-3xl shadow-md flex-shrink-0">
+                            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-zi-chip border border-zi-line flex items-center justify-center font-bold text-zi-brand text-3xl shadow-md flex-shrink-0">
                                 {author.name.slice(0, 2)}
                             </div>
                         )}
                         <div className="text-center md:text-left space-y-4 min-w-0">
                             <div>
-                                <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-600 tracking-wider border border-indigo-100 uppercase mb-2">
+                                <span className="inline-flex items-center rounded-full bg-zi-chip px-3 py-1 text-[11px] font-bold text-zi-brand tracking-wider border border-zi-chip uppercase mb-2">
                                     진사이트 매거진 에디터
                                 </span>
                                 <h1 className="text-3xl md:text-4xl font-serif font-bold text-zi-primary tracking-tight">
@@ -94,7 +94,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                 {/* Articles Header */}
                 <div className="mb-10 border-b border-zi-divider pb-4 flex items-center justify-between">
                     <h2 className="font-serif text-2xl font-bold text-zi-primary flex items-center gap-2">
-                        <BookOpen className="w-6 h-6 text-indigo-500" />
+                        <BookOpen className="w-6 h-6 text-zi-brand" />
                         {author.name} 에디터의 기사 ({author.posts.length})
                     </h2>
                 </div>
@@ -124,15 +124,15 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                                 className="object-cover transition-all duration-500 group-hover:scale-105"
                                             />
                                         ) : (
-                                            <div className="h-full w-full bg-slate-100 flex items-center justify-center text-slate-400 italic transition-all duration-500 group-hover:scale-105">
+                                            <div className="h-full w-full bg-zi-tint flex items-center justify-center text-zi-text-meta italic transition-all duration-500 group-hover:scale-105">
                                                 No Image
                                             </div>
                                         )}
                                     </div>
-                                    <span className="mb-3.5 block text-ui-label font-ui-label font-bold uppercase tracking-wider text-indigo-500">
+                                    <span className="mb-3.5 block text-ui-label font-ui-label font-bold uppercase tracking-wider text-zi-brand">
                                         {categoryLabel}
                                     </span>
-                                    <h3 className="mb-3 font-h3 text-h3 text-zi-primary group-hover:text-indigo-600 transition-colors leading-snug">
+                                    <h3 className="mb-3 font-h3 text-h3 text-zi-primary group-hover:text-zi-brand transition-colors leading-snug">
                                         {post.title}
                                     </h3>
                                     <p className="mb-6 line-clamp-3 overflow-hidden text-body-md font-body-md text-zi-on-surface-variant leading-relaxed">
@@ -145,7 +145,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                                 {new Date(post.publishedAt || post.createdAt).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })}
                                             </time>
                                         </div>
-                                        <div className="flex items-center text-indigo-500 font-semibold group-hover:translate-x-1 transition-transform">
+                                        <div className="flex items-center text-zi-brand font-semibold group-hover:translate-x-1 transition-transform">
                                             읽기 <ChevronRight className="w-4 h-4" />
                                         </div>
                                     </div>

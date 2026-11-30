@@ -181,7 +181,7 @@ function HighlightedText({ text, sponsoredLinks = false }: { text: string; spons
                                 />
                             )}
                             {block.caption && (
-                                <figcaption className="block text-sm text-slate-600 mt-3 font-medium">{block.caption}</figcaption>
+                                <figcaption className="block text-sm text-zi-text-sub mt-3 font-medium">{block.caption}</figcaption>
                             )}
                         </figure>
                     );
@@ -198,7 +198,7 @@ function HighlightedText({ text, sponsoredLinks = false }: { text: string; spons
                                 className="mx-auto h-auto max-w-full rounded-zi-card max-h-[450px] object-contain shadow-sm border border-zi-divider/30" 
                             />
                             {block.caption && (
-                                <figcaption className="block text-sm text-slate-600 mt-3 font-medium">{block.caption}</figcaption>
+                                <figcaption className="block text-sm text-zi-text-sub mt-3 font-medium">{block.caption}</figcaption>
                             )}
                         </figure>
                     );
@@ -308,7 +308,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                 <span className="text-xs font-bold uppercase tracking-wider text-zi-secondary bg-zi-surface-container-high px-3 py-1 rounded-full">
                                     {categoryLabel}
                                 </span>
-                                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                                <span className="text-xs font-bold text-zi-brand-hover uppercase tracking-wider bg-zi-chip px-3 py-1 rounded-full border border-zi-chip">
                                     {mainIndustry}
                                 </span>
                                 {post.region && (
@@ -317,7 +317,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                     </span>
                                 )}
                                 {post.isPaid && (
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2.5 py-1 rounded-full flex items-center gap-1">
                                         <span aria-hidden="true">✦</span>
                                         {sponsoredBadgeLabel(post.category?.slug)}
                                     </span>
@@ -327,7 +327,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                             {/* 모바일 파트너 표시 (스폰서드 콘텐츠 법적 고지용) */}
                             {post.isPaid && (
                                 <div className="sm:hidden mb-2.5">
-                                    <span className="inline-flex text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full items-center gap-1">
+                                    <span className="inline-flex text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full items-center gap-1">
                                         <span aria-hidden="true">✦</span>
                                         {sponsoredBadgeLabel(post.category?.slug)}
                                     </span>
@@ -358,7 +358,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                         {/* 썸네일 이미지 */}
                         {post.thumbnailUrl && (
                             <figure className="mb-12 w-full">
-                                <div className="aspect-[16/9] w-full bg-slate-50 border border-zi-divider/30 rounded-zi-card overflow-hidden relative shadow-sm">
+                                <div className="aspect-[16/9] w-full bg-zi-tint border border-zi-divider/30 rounded-zi-card overflow-hidden relative shadow-sm">
                                     <Image 
                                         src={post.thumbnailUrl} 
                                         alt={parsedContent?.thumbnailAlt || post.title}
@@ -369,7 +369,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                     />
                                 </div>
                                 {parsedContent?.thumbnailCaption && (
-                                    <figcaption className="mt-2.5 text-center text-xs text-slate-500 font-medium">
+                                    <figcaption className="mt-2.5 text-center text-xs text-zi-text-meta font-medium">
                                         {parsedContent.thumbnailCaption}
                                     </figcaption>
                                 )}
@@ -422,7 +422,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                     <Link
                                         key={`tag-${idx}`}
                                         href={`/magazine/tags/${encodeURIComponent(tag)}`}
-                                        className="px-3 py-1.5 bg-zi-surface-container-low text-zi-on-surface-variant hover:text-indigo-600 hover:border-indigo-300 rounded-full text-[13px] font-medium border border-zi-divider/50 transition-colors"
+                                        className="px-3 py-1.5 bg-zi-surface-container-low text-zi-on-surface-variant hover:text-zi-brand hover:border-zi-brand/40 rounded-full text-[13px] font-medium border border-zi-divider/50 transition-colors"
                                     >
                                         # {tag}
                                     </Link>
@@ -431,7 +431,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                     <Link
                                         key={`org-${po.organization.id}`}
                                         href={`/companies/${po.organization.slug || po.organization.id}`}
-                                        className="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-full text-[13px] font-medium border border-indigo-200/60 transition-colors"
+                                        className="px-3 py-1.5 bg-zi-chip text-zi-brand-hover hover:bg-zi-line rounded-full text-[13px] font-medium border border-zi-brand/30 transition-colors"
                                     >
                                         # {po.organization.company_name}
                                     </Link>
@@ -459,23 +459,23 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                             className="w-16 h-16 rounded-full object-cover shrink-0 border-2 border-white shadow-md"
                                         />
                                     ) : (
-                                        <div className="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 border-2 border-white shadow-md">
-                                            <span className="text-lg font-bold text-indigo-600">{initials}</span>
+                                        <div className="w-16 h-16 rounded-full bg-zi-chip flex items-center justify-center shrink-0 border-2 border-white shadow-md">
+                                            <span className="text-lg font-bold text-zi-brand">{initials}</span>
                                         </div>
                                     )}
                                     {/* 텍스트 */}
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">에디터</span>
+                                            <span className="text-[11px] font-bold uppercase tracking-widest text-zi-text-meta">에디터</span>
                                         </div>
-                                        <p className="mt-0.5 font-bold text-slate-900 text-base leading-snug">{authorName}</p>
+                                        <p className="mt-0.5 font-bold text-zi-text text-base leading-snug">{authorName}</p>
                                         {bio && (
-                                            <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed line-clamp-3">{bio}</p>
+                                            <p className="mt-1.5 text-[13px] text-zi-text-meta leading-relaxed line-clamp-3">{bio}</p>
                                         )}
                                         {authorSlug && (
                                             <Link
                                                 href={`/author/${authorSlug}`}
-                                                className="inline-flex items-center gap-1 mt-2.5 text-[12px] font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                                                className="inline-flex items-center gap-1 mt-2.5 text-[12px] font-bold text-zi-brand hover:text-zi-text transition-colors"
                                             >
                                                 에디터 프로필 보기 →
                                             </Link>
@@ -486,7 +486,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
 
                             return (
                                 <div className="mt-12 pt-8 border-t border-zi-divider">
-                                    <div className="p-5 sm:p-6 bg-gradient-to-br from-slate-50 to-indigo-50/30 border border-slate-200/80 rounded-2xl shadow-sm">
+                                    <div className="p-5 sm:p-6 bg-zi-tint border border-zi-line rounded-2xl shadow-sm">
                                         {card}
                                     </div>
                                 </div>
@@ -508,9 +508,9 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                     {/* 우측 고정(Sticky/Floating) 조직 프로필 바로가기 위젯 (데스크톱 xl 이상) */}
                     {post.organizations && post.organizations.length > 0 && (
                         <aside className="hidden xl:block sticky top-[35vh] space-y-4 self-start">
-                            <div className="p-5 bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl rounded-2xl">
-                                <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                                    <Building2 className="w-4 h-4 text-indigo-500" />
+                            <div className="p-5 bg-white/95 backdrop-blur-md border border-zi-line shadow-xl rounded-2xl">
+                                <div className="flex items-center gap-2 pb-3 mb-4 border-b border-zi-line text-xs font-bold text-zi-text-meta uppercase tracking-wider">
+                                    <Building2 className="w-4 h-4 text-zi-brand" />
                                     <span>연관 조직 프로필</span>
                                 </div>
                                 <div className="space-y-5">
@@ -518,29 +518,29 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                         <div key={po.organization.id} className="group flex flex-col gap-3">
                                             {/* 조직명 + 유형 배지 */}
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="font-bold text-sm text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                                                <span className="font-bold text-sm text-zi-text group-hover:text-zi-brand transition-colors line-clamp-1">
                                                     {po.organization.company_name}
                                                 </span>
                                                 {po.organization.entity_type && (
-                                                    <span className="text-[11px] font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded shrink-0">
+                                                    <span className="text-[11px] font-semibold px-2 py-0.5 bg-zi-tint text-zi-text-sub rounded shrink-0">
                                                         {po.organization.entity_type}
                                                     </span>
                                                 )}
                                             </div>
                                             {/* 비즈니스 요약 */}
                                             {po.organization.business_summary && (
-                                                <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                                <p className="text-xs text-zi-text-meta line-clamp-2 leading-relaxed">
                                                     {po.organization.business_summary}
                                                 </p>
                                             )}
                                             {/* 설명 문구 */}
-                                            <p className="text-[11px] text-slate-400 leading-snug">
+                                            <p className="text-[11px] text-zi-text-meta leading-snug">
                                                 사업 소개와 관련 기사를 기업 프로필에서 볼 수 있습니다.
                                             </p>
                                             {/* CTA 버튼 */}
                                             <Link
                                                 href={`/companies/${po.organization.slug || po.organization.id}`}
-                                                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md hover:shadow-indigo-200 active:scale-[0.98]"
+                                                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 bg-zi-brand hover:bg-zi-brand-hover text-white rounded-xl text-xs font-bold transition-all shadow-md hover:shadow-zi-brand/20 active:scale-[0.98]"
                                             >
                                                 <span>기업 프로필 보기</span>
                                                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -559,7 +559,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                 <div className="xl:hidden fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 max-w-[calc(100vw-2rem)]">
                     <Link
                         href={`/companies/${post.organizations[0].organization.slug || post.organizations[0].organization.id}`}
-                        className="flex min-h-11 items-center gap-2 px-4 py-3 bg-indigo-600 text-white font-bold text-xs rounded-full shadow-2xl hover:bg-indigo-700 active:scale-95 transition-all border border-indigo-500"
+                        className="flex min-h-11 items-center gap-2 px-4 py-3 bg-zi-brand text-white font-bold text-xs rounded-full shadow-2xl hover:bg-zi-brand-hover active:scale-95 transition-all border border-zi-brand"
                     >
                         <Building2 className="w-4 h-4 shrink-0" />
                         <span className="truncate">{post.organizations[0].organization.company_name} 프로필 →</span>

@@ -1,5 +1,27 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * 진사이트 색 체계 (B안, 2026-11 확정). 공개 화면 색은 여기서만 바꾼다.
+ * 대비(WCAG): 흰 배경 위 text 16.5 · sub 7.2 · meta 5.4 · brand 5.9, navy 위 onNavy 11.2 · onNavyLabel 9.1, 협찬 배지 6.1
+ * 로고 에셋(public/icon.svg)에는 블루가 없어(남색 #16213E·흰색) brand는 지정값을 쓴다.
+ */
+export const ziColors = {
+    brand: "#1A5FD0", // 강조색: 링크·주 버튼·카테고리 라벨·STEP 번호
+    brandHover: "#0F47A8",
+    navy: "#0B1F3A", // 히어로·푸터 배경, 제목 글자
+    text: "#0B1F3A",
+    textSub: "#4A5873",
+    textMeta: "#5B6B86",
+    nav: "#33415C", // 헤더 메뉴 글자
+    line: "#E3E9F3",
+    tint: "#F6F8FB", // 교차 섹션 배경
+    chip: "#E4EEFD", // 아이콘 칩 배경
+    onNavy: "#C9D6EA", // 남색 위 본문
+    onNavyLabel: "#9EC2FF", // 남색 위 라벨(eyebrow)
+    sponsorBg: "#FFF1DB", // 협찬 배지 (브랜드색과 분리)
+    sponsorText: "#8A4B00",
+} as const;
+
 const config = {
     darkMode: ["class"],
     content: [
@@ -52,19 +74,29 @@ const config = {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
-                // ── Zinsight Intellect Editorial Color Tokens ──
-                "zi-surface": "#faf9fe",
-                "zi-on-surface": "#1a1c1f",
-                "zi-on-surface-variant": "#43474f",
-                "zi-primary": "#001736",
-                "zi-secondary": "#006b5f",
-                "zi-tertiary": "#2f0c00",
-                "zi-outline": "#747780",
-                "zi-outline-variant": "#c4c6d0",
-                "zi-surface-container": "#eeedf2",
-                "zi-surface-container-low": "#f4f3f8",
-                "zi-surface-container-highest": "#e3e2e7",
-                "zi-blue": "hsl(var(--zi-blue))",
+                // ── 진사이트 색 체계 (B안: 남색 히어로·흰 헤더). 값은 파일 위 ziColors 한 곳에서만 정한다 ──
+                "zi-brand": { DEFAULT: ziColors.brand, hover: ziColors.brandHover },
+                "zi-navy": ziColors.navy,
+                "zi-text": { DEFAULT: ziColors.text, sub: ziColors.textSub, meta: ziColors.textMeta },
+                "zi-nav": ziColors.nav,
+                "zi-line": ziColors.line,
+                "zi-tint": ziColors.tint,
+                "zi-chip": ziColors.chip,
+                "zi-on-navy": { DEFAULT: ziColors.onNavy, label: ziColors.onNavyLabel },
+                "zi-sponsor": { DEFAULT: ziColors.sponsorBg, foreground: ziColors.sponsorText },
+                // 이전 토큰 이름 → 새 값 (기존 화면 코드가 그대로 새 색을 따르도록 유지)
+                "zi-primary": ziColors.navy,
+                "zi-blue": ziColors.brand,
+                "zi-secondary": ziColors.brand,
+                "zi-on-surface": ziColors.text,
+                "zi-on-surface-variant": ziColors.textSub,
+                "zi-outline": ziColors.textMeta,
+                "zi-outline-variant": ziColors.line,
+                "zi-divider": ziColors.line,
+                "zi-surface": ziColors.tint,
+                "zi-surface-container-low": ziColors.tint,
+                "zi-surface-container": ziColors.line,
+                "zi-surface-container-highest": ziColors.line,
             },
             fontFamily: {
                 sans: ["var(--font-pretendard)", "var(--font-sans)", "sans-serif"],

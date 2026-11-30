@@ -339,7 +339,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                 {...(inquiryIsWeb ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 data-ga-event="cta_inquiry_click"
                 data-ga-placement={placement}
-                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-zi-blue px-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 ${className}`}
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-zi-blue px-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-zi-brand-hover ${className}`}
             >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 문의하기
@@ -352,7 +352,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                 href={homepageHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue ${className}`}
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-zi-line bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue ${className}`}
             >
                 {label}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -401,9 +401,9 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                 </Link>
 
                 {/* ── 헤더: 로고/이니셜 + 조직명 + 유형·지역 / 데스크톱 CTA (문의 primary, 홈페이지 secondary) ── */}
-                <header className="mb-4 lg:mb-8 flex flex-col gap-4 border-b border-slate-200 pb-5 lg:pb-6 lg:flex-row lg:items-center lg:justify-between">
+                <header className="mb-4 lg:mb-8 flex flex-col gap-4 border-b border-zi-line pb-5 lg:pb-6 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                        <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-zi-line bg-white shadow-sm">
                             {company.logo_url ? (
                                 /* eslint-disable-next-line @next/next/no-img-element */
                                 <img src={company.logo_url} alt={`${company.company_name} 로고`} className="max-h-full max-w-full object-contain p-2" />
@@ -414,12 +414,12 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                             )}
                         </div>
                         <div className="min-w-0">
-                            <h1 className="text-2xl sm:text-4xl font-bold text-[#001736] font-serif tracking-tight break-keep">
+                            <h1 className="text-2xl sm:text-4xl font-bold text-zi-navy font-serif tracking-tight break-keep">
                                 {company.company_name}
                             </h1>
-                            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
+                            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zi-text-sub">
                                 {company.entity_type && (
-                                    <span className="inline-flex items-center rounded-md bg-teal-50 px-2 py-0.5 text-xs font-bold text-zi-secondary">
+                                    <span className="inline-flex items-center rounded-md bg-zi-chip px-2 py-0.5 text-xs font-bold text-zi-brand">
                                         {company.entity_type}
                                     </span>
                                 )}
@@ -454,7 +454,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                                 rel="noopener noreferrer"
                                                 aria-label={`${link.title} (새 창)`}
                                                 title={link.title}
-                                                className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-zi-blue hover:text-zi-blue"
+                                                className="flex h-11 w-11 items-center justify-center rounded-lg border border-zi-line bg-white text-zi-text-sub transition-colors hover:border-zi-blue hover:text-zi-blue"
                                             >
                                                 <ExternalLinkIcon type={link.type} className="h-[18px] w-[18px]" />
                                             </a>
@@ -465,7 +465,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                         <a
                                             {...brochureLinkProps('mobile_bar')}
                                             aria-label="소개자료 다운로드 (새 창)"
-                                            className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-zi-blue hover:text-zi-blue"
+                                            className="flex h-11 items-center gap-1.5 rounded-lg border border-zi-line bg-white px-3 text-sm font-semibold text-zi-text-sub transition-colors hover:border-zi-blue hover:text-zi-blue"
                                         >
                                             <Download className="h-4 w-4" aria-hidden="true" />
                                             소개자료
@@ -477,7 +477,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                         <a
                                             {...materialLinkProps(item, 'mobile_bar')}
                                             aria-label={`${item.label} 다운로드 (새 창)`}
-                                            className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-zi-blue hover:text-zi-blue"
+                                            className="flex h-11 items-center gap-1.5 rounded-lg border border-zi-line bg-white px-3 text-sm font-semibold text-zi-text-sub transition-colors hover:border-zi-blue hover:text-zi-blue"
                                         >
                                             <Download className="h-4 w-4" aria-hidden="true" />
                                             {item.label}
@@ -495,7 +495,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         {/* 섹션 아웃라인 + 스크롤 스파이 (데스크톱 전용) */}
                         <ProfileSectionNav
                             sections={navSections}
-                            className="hidden lg:block lg:order-first sticky top-20 z-20 -mb-4 border-b border-slate-200 bg-zi-surface/95 backdrop-blur"
+                            className="hidden lg:block lg:order-first sticky top-20 z-20 -mb-4 border-b border-zi-line bg-zi-surface/95 backdrop-blur"
                         />
 
                         {/* 소개 영상 (모바일 1순위, 데스크톱 3순위) */}
@@ -514,11 +514,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         {infoRows.length > 0 && (
                             <section aria-labelledby="info-heading" className="lg:hidden">
                                 <h2 id="info-heading" className="sr-only">주요 정보</h2>
-                                <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-4 shadow-sm">
+                                <dl className="divide-y divide-zi-line rounded-xl border border-zi-line bg-white px-4 shadow-sm">
                                     {infoRows.map((row) => (
                                         <div key={row.label} className="flex items-baseline gap-4 py-3">
-                                            <dt className="w-14 shrink-0 text-[13px] font-medium text-slate-500">{row.label}</dt>
-                                            <dd className="min-w-0 text-[14px] font-semibold text-slate-900 tabular-nums break-keep">{row.value}</dd>
+                                            <dt className="w-14 shrink-0 text-[13px] font-medium text-zi-text-meta">{row.label}</dt>
+                                            <dd className="min-w-0 text-[14px] font-semibold text-zi-text tabular-nums break-keep">{row.value}</dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -530,11 +530,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                             <h2 id="overview-heading" className={sectionHeading}>
                                 {company.company_name} 개요
                             </h2>
-                            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+                            <div className="rounded-xl border border-zi-line bg-white p-4 sm:p-6 shadow-sm">
                                 {company.business_summary?.trim() ? (
                                     <ProfileOverview text={company.business_summary} />
                                 ) : (
-                                    <p className="text-slate-400 italic">등록된 회사 소개가 없습니다.</p>
+                                    <p className="text-zi-text-meta italic">등록된 회사 소개가 없습니다.</p>
                                 )}
                             </div>
                         </section>
@@ -549,12 +549,12 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                     <CollapsibleTagGroup
                                         title="핵심 제품 및 서비스"
                                         items={coreKw?.products}
-                                        badgeStyle={{ bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-100' }}
+                                        badgeStyle={{ bg: 'bg-zi-chip', text: 'text-zi-brand-hover', border: 'border-zi-chip' }}
                                     />
                                     <CollapsibleTagGroup
                                         title="핵심 기술"
                                         items={coreKw?.technology}
-                                        badgeStyle={{ bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-100' }}
+                                        badgeStyle={{ bg: 'bg-zi-chip', text: 'text-zi-brand-hover', border: 'border-zi-chip' }}
                                     />
                                     <CollapsibleTagGroup
                                         title="주요 고객·시장"
@@ -572,7 +572,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                     {company.company_name} 주요 활동
                                 </h2>
                                 {company.articleCount > 0 && (
-                                    <span className="text-sm font-semibold text-slate-600 tabular-nums">
+                                    <span className="text-sm font-semibold text-zi-text-sub tabular-nums">
                                         관련 기사 {company.articleCount.toLocaleString()}건
                                     </span>
                                 )}
@@ -585,13 +585,13 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                         ) : (
                                             <li key={item.key} className="flex gap-3 sm:gap-4 px-4 py-3 sm:px-5">
                                                 <TimelineDate label={item.dateLabel} />
-                                                <p className="min-w-0 flex-1 text-sm sm:text-[15px] leading-relaxed text-slate-800 break-keep">{item.text}</p>
+                                                <p className="min-w-0 flex-1 text-sm sm:text-[15px] leading-relaxed text-zi-text break-keep">{item.text}</p>
                                             </li>
                                         )
                                     )}
                                 </ProfileTimelineList>
                             ) : (
-                                <div className="py-8 text-center text-sm text-slate-500 bg-white rounded-xl border border-dashed border-slate-200">
+                                <div className="py-8 text-center text-sm text-zi-text-meta bg-white rounded-xl border border-dashed border-zi-line">
                                     등록된 활동과 수집된 기사가 없습니다.
                                 </div>
                             )}
@@ -601,14 +601,14 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                     {/* ─── 우측 레일 (데스크톱 sticky). 모바일에서는 본문 뒤에 같은 지역 조직만 표시 ─── */}
                     <aside aria-label={`${company.company_name} 요약`} className="min-w-0">
                         <div className="flex flex-col gap-5 lg:sticky lg:top-24">
-                            <div className="hidden lg:block rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                            <div className="hidden lg:block rounded-xl border border-zi-line bg-white p-5 shadow-sm">
                                 {(inquiryHref || hasMaterials) && (
                                     <div className="mb-5 flex flex-col gap-2">
                                         {inquiryButton('rail', 'w-full')}
                                         {brochureHref && (
                                             <a
                                                 {...brochureLinkProps('rail')}
-                                                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue"
+                                                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-zi-line bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue"
                                             >
                                                 <Download className="h-4 w-4" aria-hidden="true" />
                                                 소개자료
@@ -618,7 +618,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                             <a
                                                 key={`material-${index}`}
                                                 {...materialLinkProps(item, 'rail')}
-                                                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue break-keep"
+                                                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-zi-line bg-white px-4 text-sm font-bold text-zi-primary transition-colors hover:border-zi-blue hover:text-zi-blue break-keep"
                                             >
                                                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                                                 {item.label}
@@ -630,15 +630,15 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                 <dl className="space-y-2.5 text-sm">
                                     {railRows.map((row) => (
                                         <div key={row.label} className="flex justify-between gap-3">
-                                            <dt className="shrink-0 text-[13px] text-slate-500">{row.label}</dt>
-                                            <dd className="min-w-0 text-right font-semibold text-slate-900 tabular-nums break-keep">{row.value}</dd>
+                                            <dt className="shrink-0 text-[13px] text-zi-text-meta">{row.label}</dt>
+                                            <dd className="min-w-0 text-right font-semibold text-zi-text tabular-nums break-keep">{row.value}</dd>
                                         </div>
                                     ))}
                                 </dl>
                             </div>
 
                             {externalLinks.length > 0 && (
-                                <div className="hidden lg:block rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                <div className="hidden lg:block rounded-xl border border-zi-line bg-white p-5 shadow-sm">
                                     <h2 className="mb-2 text-sm font-bold text-zi-primary">외부 링크</h2>
                                     <ul>
                                         {externalLinks.map((link) => (
@@ -647,7 +647,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                                     href={link.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex min-h-11 w-full items-center gap-2.5 text-sm font-semibold text-blue-700 hover:text-zi-blue"
+                                                    className="flex min-h-11 w-full items-center gap-2.5 text-sm font-semibold text-zi-brand hover:text-zi-brand-hover"
                                                 >
                                                     <ExternalLinkIcon type={link.type} className="h-4 w-4 shrink-0" />
                                                     <span className="min-w-0 flex-1">{link.title}</span>
@@ -660,9 +660,9 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                             )}
 
                             {company.region && regionPeers.length > 0 && (
-                                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                <div className="rounded-xl border border-zi-line bg-white p-5 shadow-sm">
                                     <h2 className="mb-2 text-sm font-bold text-zi-primary">{company.region.name}의 다른 기업·기관</h2>
-                                    <ul className="divide-y divide-slate-100">
+                                    <ul className="divide-y divide-zi-line">
                                         {regionPeers.map((org) => {
                                             const latest = formatRadarDate(org.latestArticleDate);
                                             return (
@@ -671,7 +671,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                                         href={`/companies/${org.slug || org.id}`}
                                                         className="flex min-h-14 items-center gap-3 py-2.5 group"
                                                     >
-                                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-sm font-bold text-zi-primary">
+                                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zi-line bg-white text-sm font-bold text-zi-primary">
                                                             {org.logo_url ? (
                                                                 /* eslint-disable-next-line @next/next/no-img-element */
                                                                 <img src={org.logo_url} alt="" loading="lazy" className="max-h-full max-w-full object-contain p-1" />
@@ -680,10 +680,10 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                                             )}
                                                         </span>
                                                         <span className="min-w-0">
-                                                            <span className="block truncate text-sm font-semibold text-slate-900 group-hover:text-zi-blue">
+                                                            <span className="block truncate text-sm font-semibold text-zi-text group-hover:text-zi-blue">
                                                                 {org.company_name}
                                                             </span>
-                                                            <span className="block truncate text-xs text-slate-500">
+                                                            <span className="block truncate text-xs text-zi-text-meta">
                                                                 {[org.entity_type, latest ? `최근 활동 ${latest}` : null].filter(Boolean).join(' · ')}
                                                             </span>
                                                         </span>
@@ -706,11 +706,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                 </div>
 
                 {/* 진사이트 자체 등록 안내: 이 조직의 '문의하기'(cta_inquiry_click)와 구분되는 작은 글자 링크 */}
-                <p className="mt-10 border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
+                <p className="mt-10 border-t border-zi-line pt-6 text-center text-xs text-zi-text-meta">
                     <Link
                         href={siteConfig.contact.href}
                         data-zi-cta="profile_footer"
-                        className="inline-flex min-h-11 items-center px-2 underline-offset-2 hover:text-slate-600 hover:underline"
+                        className="inline-flex min-h-11 items-center px-2 underline-offset-2 hover:text-zi-text-sub hover:underline"
                     >
                         {siteConfig.contact.registerLabel} →
                     </Link>
@@ -731,7 +731,7 @@ function ExternalLinkIcon({ type, className }: { type: ChannelType; className: s
 
 function TimelineDate({ label }: { label: string | null }) {
     return label ? (
-        <time className="w-[3.75rem] sm:w-16 shrink-0 pt-px text-xs sm:text-sm font-bold text-slate-500 tabular-nums">{label}</time>
+        <time className="w-[3.75rem] sm:w-16 shrink-0 pt-px text-xs sm:text-sm font-bold text-zi-text-meta tabular-nums">{label}</time>
     ) : (
         <span className="w-[3.75rem] sm:w-16 shrink-0 text-sm text-slate-300" aria-label="시기 미기재">—</span>
     );
@@ -743,7 +743,7 @@ function ArticleTimelineRow({ dateLabel, article }: { dateLabel: string | null; 
         <li className="flex gap-3 sm:gap-4 p-4 sm:px-5">
             <TimelineDate label={dateLabel} />
             <div className="min-w-0 flex-1">
-                <p className={`mb-0.5 text-xs font-semibold ${article.isMagazine ? 'text-amber-800' : 'text-zi-blue'}`}>{article.category}</p>
+                <p className={`mb-0.5 text-xs font-semibold ${article.isMagazine ? 'text-zi-brand' : 'text-zi-text-meta'}`}>{article.category}</p>
                 <h3>
                     {article.url ? (
                         article.isMagazine ? (
@@ -751,14 +751,14 @@ function ArticleTimelineRow({ dateLabel, article }: { dateLabel: string | null; 
                         ) : (
                             <a href={article.url} target="_blank" rel="noopener noreferrer" className={titleClass}>
                                 {article.title}
-                                <ExternalLink className="ml-1 inline h-3 w-3 align-baseline text-slate-400" aria-label="(새 창)" />
+                                <ExternalLink className="ml-1 inline h-3 w-3 align-baseline text-zi-text-meta" aria-label="(새 창)" />
                             </a>
                         )
                     ) : (
                         <span className={titleClass}>{article.title}</span>
                     )}
                 </h3>
-                {article.summary && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-600">{article.summary}</p>}
+                {article.summary && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zi-text-sub">{article.summary}</p>}
             </div>
             {article.thumbnailUrl && (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -766,7 +766,7 @@ function ArticleTimelineRow({ dateLabel, article }: { dateLabel: string | null; 
                     src={article.thumbnailUrl}
                     alt=""
                     loading="lazy"
-                    className="h-14 w-16 sm:h-[72px] sm:w-28 shrink-0 rounded-lg border border-slate-100 object-cover"
+                    className="h-14 w-16 sm:h-[72px] sm:w-28 shrink-0 rounded-lg border border-zi-line object-cover"
                 />
             )}
         </li>

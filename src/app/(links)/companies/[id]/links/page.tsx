@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const cardClass =
-    'flex min-h-[76px] items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70 transition-colors hover:bg-slate-50 active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue';
+    'flex min-h-[76px] items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-zi-line transition-colors hover:bg-zi-tint active:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue';
 
 function isExternal(url: string): boolean {
     return /^https?:\/\//i.test(url);
@@ -44,7 +44,7 @@ function isExternal(url: string): boolean {
 
 function Thumb({ src, fallback }: { src: string | null; fallback?: React.ReactNode }) {
     return (
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-zi-tint">
             {src ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -76,14 +76,14 @@ export default async function OrgLinksPage({ params }: PageProps) {
     const inquiry = data.inquiry;
 
     return (
-        <div className="min-h-screen bg-slate-100">
+        <div className="min-h-screen bg-zi-tint">
             <main
                 id="org-links"
-                className="relative mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-slate-50 sm:shadow-sm"
+                className="relative mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-zi-tint sm:shadow-sm"
             >
                 {/* ① 로고·조직명·한 줄 소개 */}
-                <header className="bg-gradient-to-b from-blue-50 via-slate-50 to-slate-50 px-5 pt-10 pb-5 text-center">
-                    <span className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white text-3xl font-bold text-zi-primary shadow-sm">
+                <header className="bg-zi-tint px-5 pt-10 pb-5 text-center">
+                    <span className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-zi-line bg-white text-3xl font-bold text-zi-primary shadow-sm">
                         {data.logoUrl ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img src={data.logoUrl} alt={`${data.name} 로고`} className="max-h-full max-w-full object-contain p-2" />
@@ -92,7 +92,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                         )}
                     </span>
                     <h1 className="mt-4 font-serif text-2xl font-bold text-zi-primary break-keep">{data.name}</h1>
-                    {data.tagline && <p className="mt-1.5 text-sm leading-relaxed text-slate-600 line-clamp-2 break-keep">{data.tagline}</p>}
+                    {data.tagline && <p className="mt-1.5 text-sm leading-relaxed text-zi-text-sub line-clamp-2 break-keep">{data.tagline}</p>}
 
                     {/* ② SNS 아이콘 */}
                     {iconLinks.length > 0 && (
@@ -106,7 +106,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                         aria-label={iconLabel(link)}
                                         title={iconLabel(link)}
                                         {...linkTrackAttrs(link)}
-                                        className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
+                                        className="flex h-11 w-11 items-center justify-center rounded-full border border-zi-line bg-white shadow-sm transition-colors hover:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
                                     >
                                         <BrandIcon type={link.channelType} />
                                     </a>
@@ -135,10 +135,10 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                 />
                                 <span className="min-w-0 flex-1">
                                     <span className="block text-[11px] font-semibold text-zi-blue">진사이트 기업 프로필</span>
-                                    <span className="block truncate text-[15px] font-bold text-slate-900">프로필 전체 보기</span>
-                                    <span className="block truncate text-xs text-slate-500">개요 · 제품·서비스 · 주요 활동</span>
+                                    <span className="block truncate text-[15px] font-bold text-zi-text">프로필 전체 보기</span>
+                                    <span className="block truncate text-xs text-zi-text-meta">개요 · 제품·서비스 · 주요 활동</span>
                                 </span>
-                                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                                <ChevronRight className="h-4 w-4 shrink-0 text-zi-text-meta" aria-hidden="true" />
                             </a>
                         </li>
                         {data.articles.map((article) => {
@@ -152,10 +152,10 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                     >
                                         <Thumb src={article.thumbnailUrl} />
                                         <span className="min-w-0 flex-1">
-                                            <span className="block text-[11px] font-semibold text-amber-700">
+                                            <span className="block text-[11px] font-semibold text-zi-sponsor-foreground">
                                                 진사이트 매거진{date ? ` · ${date}` : ''}
                                             </span>
-                                            <span className="block text-[15px] font-bold leading-snug text-slate-900 line-clamp-2 break-keep">{article.title}</span>
+                                            <span className="block text-[15px] font-bold leading-snug text-zi-text line-clamp-2 break-keep">{article.title}</span>
                                         </span>
                                     </a>
                                 </li>
@@ -171,8 +171,8 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                 >
                                     <Thumb src={link.thumbnailUrl} fallback={<BrandIcon type={link.channelType} className="h-6 w-6" />} />
                                     <span className="min-w-0 flex-1">
-                                        {link.subtitle && <span className="block truncate text-[11px] font-semibold text-slate-500">{link.subtitle}</span>}
-                                        <span className="block text-[15px] font-bold leading-snug text-slate-900 line-clamp-2 break-keep">{link.label}</span>
+                                        {link.subtitle && <span className="block truncate text-[11px] font-semibold text-zi-text-meta">{link.subtitle}</span>}
+                                        <span className="block text-[15px] font-bold leading-snug text-zi-text line-clamp-2 break-keep">{link.label}</span>
                                     </span>
                                 </a>
                             </li>
@@ -188,7 +188,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                         href={link.url}
                                         {...(isExternal(link.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                         {...linkTrackAttrs(link)}
-                                        className="flex min-h-[52px] items-center justify-center rounded-xl bg-white px-4 text-center text-[15px] font-bold text-slate-900 shadow-sm ring-1 ring-slate-200/70 transition-colors hover:bg-slate-50 active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue break-keep"
+                                        className="flex min-h-[52px] items-center justify-center rounded-xl bg-white px-4 text-center text-[15px] font-bold text-zi-text shadow-sm ring-1 ring-zi-line transition-colors hover:bg-zi-tint active:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue break-keep"
                                     >
                                         {link.label}
                                     </a>
@@ -198,11 +198,11 @@ export default async function OrgLinksPage({ params }: PageProps) {
                     )}
 
                     {/* ⑥ 하단 표기: '진사이트 기업 프로필'는 위 프로필 카드 라벨 하나만 두고 여기는 브랜드 표기 (통계 key 'home' 유지) */}
-                    <p className="mt-10 text-center text-xs text-slate-400">
+                    <p className="mt-10 text-center text-xs text-zi-text-meta">
                         <a
                             href="/"
                             {...trackAttrs({ key: 'home', label: siteConfig.brand.name, kind: 'internal' })}
-                            className="inline-flex min-h-11 items-center gap-1.5 px-2 underline-offset-2 hover:text-slate-600 hover:underline"
+                            className="inline-flex min-h-11 items-center gap-1.5 px-2 underline-offset-2 hover:text-zi-text-sub hover:underline"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={siteConfig.brand.logoPath} alt="" width={16} height={16} className="rounded" />
@@ -210,11 +210,11 @@ export default async function OrgLinksPage({ params }: PageProps) {
                         </a>
                     </p>
                     {/* 진사이트 자체 등록 안내: 고객사 문의·통계와 분리 (data-link-key 없음 → 카드 통계에 안 잡힘, GA는 zinsight_register_cta_click) */}
-                    <p className="mt-1 text-center text-[11px] text-slate-400">
+                    <p className="mt-1 text-center text-[11px] text-zi-text-meta">
                         <a
                             href={siteConfig.contact.href}
                             data-zi-cta="card_footer"
-                            className="inline-flex min-h-11 items-center px-2 underline-offset-2 hover:text-slate-600 hover:underline"
+                            className="inline-flex min-h-11 items-center px-2 underline-offset-2 hover:text-zi-text-sub hover:underline"
                         >
                             {siteConfig.contact.registerLabel} →
                         </a>
@@ -224,14 +224,14 @@ export default async function OrgLinksPage({ params }: PageProps) {
                 {/* ⑤ 하단 고정 바: 주 버튼 하나 + 보조 글자 링크 (통계 키 inquiry·lead 유지)
                     연락 수단이 있으면 [문의하기(전화 우선, 없으면 문의 URL·메일)] 아래에 '연락처 남기기' 글자 링크,
                     없으면 [연락처 남기기]가 주 버튼 */}
-                <div className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[480px] border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[calc(0.25rem+env(safe-area-inset-bottom))] backdrop-blur">
+                <div className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[480px] border-t border-zi-line bg-white/95 px-4 pt-3 pb-[calc(0.25rem+env(safe-area-inset-bottom))] backdrop-blur">
                     <div className={inquiry ? 'flex flex-col' : 'pb-2'}>
                         {inquiry && (
                             <a
                                 href={inquiry.href}
                                 {...(isExternal(inquiry.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                 {...trackAttrs({ key: 'inquiry', label: inquiryLabel(inquiry), kind: 'cta' })}
-                                className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue"
+                                className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-zi-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue"
                             >
                                 <InquiryIcon type={inquiry.type} />
                                 문의하기

@@ -20,7 +20,7 @@ export function AiCitationCases({ cases }: { cases: AiCitationCase[] }) {
                     <h2 id="ai-citations-title" className="mb-3 text-[20px] sm:text-zi-headline-md font-bold text-zi-primary">
                         AI가 진사이트를 인용한 사례
                     </h2>
-                    <p className="mx-auto max-w-2xl text-zi-body-md text-slate-500 break-keep">
+                    <p className="mx-auto max-w-2xl text-zi-body-md text-zi-text-meta break-keep">
                         AI 서비스에 실제로 물어본 질문과, 답변에 근거로 쓰인 진사이트 기사·프로필입니다.
                     </p>
                 </div>
@@ -29,7 +29,7 @@ export function AiCitationCases({ cases }: { cases: AiCitationCase[] }) {
                     {visible.map((item) => (
                         <li key={item.id}>
                             <article className="flex h-full flex-col overflow-hidden rounded-zi-card border border-zi-divider bg-zi-surface">
-                                <div className="relative aspect-[4/3] bg-slate-100">
+                                <div className="relative aspect-[4/3] bg-zi-tint">
                                     <Image
                                         src={item.imageUrl}
                                         alt={item.imageAlt ?? `${item.aiService} 답변 화면: ${item.question}`}
@@ -42,11 +42,11 @@ export function AiCitationCases({ cases }: { cases: AiCitationCase[] }) {
                                     <p className="mb-2 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-zi-blue">
                                         <span>{item.aiService}</span>
                                         <span aria-hidden="true" className="text-slate-300">·</span>
-                                        <time dateTime={item.checkedAt} className="text-slate-500">
+                                        <time dateTime={item.checkedAt} className="text-zi-text-meta">
                                             {item.checkedAt.replace(/-/g, '.')} 확인
                                         </time>
                                     </p>
-                                    <p className="text-[15px] sm:text-[16px] font-bold leading-snug text-slate-900 break-keep">
+                                    <p className="text-[15px] sm:text-[16px] font-bold leading-snug text-zi-text break-keep">
                                         <span className="sr-only">물어본 질문: </span>“{item.question}”
                                     </p>
                                     {item.links.length > 0 && (
@@ -66,7 +66,7 @@ export function AiCitationCases({ cases }: { cases: AiCitationCase[] }) {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-6 text-center text-[12px] text-slate-400 break-keep">AI 답변은 질문 시점과 서비스에 따라 달라질 수 있습니다.</p>
+                <p className="mt-6 text-center text-[12px] text-zi-text-meta break-keep">AI 답변은 질문 시점과 서비스에 따라 달라질 수 있습니다.</p>
             </div>
         </section>
     );
@@ -95,7 +95,7 @@ function ProfileVisual() {
     return (
         <div className="flex h-full flex-col justify-center gap-2">
             <div className="flex gap-3 rounded-xl bg-white p-3 shadow-sm">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zi-blue/10 text-zi-blue">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zi-chip text-zi-brand">
                     <Building2 className="h-4 w-4" />
                 </span>
                 <div className="flex-1 space-y-1.5 pt-0.5">
@@ -115,7 +115,7 @@ function ProfileVisual() {
 function ContactVisual() {
     return (
         <div className="flex h-full flex-col justify-center gap-2">
-            <div className="hiw-pop flex items-center justify-center gap-1.5 rounded-lg bg-zi-primary px-3 py-2 text-[12px] font-semibold text-white" style={d(1.6)}>
+            <div className="hiw-pop flex items-center justify-center gap-1.5 rounded-lg bg-zi-brand px-3 py-2 text-[12px] font-semibold text-white" style={d(1.6)}>
                 <Globe className="h-3.5 w-3.5" />
                 홈페이지 방문
             </div>
@@ -144,7 +144,7 @@ function HowItWorks() {
                     <h2 id="how-it-works-title" className="mb-3 text-[20px] sm:text-zi-headline-md font-bold text-zi-primary">
                         이렇게 작동합니다
                     </h2>
-                    <p className="mx-auto max-w-2xl text-zi-body-md text-slate-500 break-keep text-balance">
+                    <p className="mx-auto max-w-2xl text-zi-body-md text-zi-text-meta break-keep text-balance">
                         기업 이야기를 검색과 AI가 읽기 쉬운 기사·프로필로 정리해,
                         <br className="hidden sm:block" /> 찾아온 고객이 우리 회사를 쉽게 찾도록 돕습니다.
                     </p>
@@ -160,8 +160,8 @@ function HowItWorks() {
                                     </div>
                                     <div className="flex-1 p-5 md:p-6">
                                         <p className="mb-1 text-[12px] font-bold tracking-wider text-zi-blue">STEP {i + 1}</p>
-                                        <h3 className="mb-1.5 text-[16px] font-bold text-slate-900 break-keep">{title}</h3>
-                                        <p className="text-[14px] leading-relaxed text-slate-600 break-keep">{body}</p>
+                                        <h3 className="mb-1.5 text-[16px] font-bold text-zi-text break-keep">{title}</h3>
+                                        <p className="text-[14px] leading-relaxed text-zi-text-sub break-keep">{body}</p>
                                     </div>
                                 </div>
                                 {i < STEPS.length - 1 && (

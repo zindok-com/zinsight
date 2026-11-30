@@ -115,7 +115,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                         </h1>
                     </div>
                     {isSearchMode ? (
-                        <Link href="/magazine" className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-4">
+                        <Link href="/magazine" className="text-sm font-semibold text-zi-brand hover:text-zi-brand-hover underline underline-offset-4">
                             전체 기사 보기
                         </Link>
                     ) : (
@@ -156,7 +156,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                                     {featuredPost.author ? (
                                         <Link 
                                             href={`/author/${featuredPost.author.slug}`} 
-                                            className="hover:text-indigo-600 underline underline-offset-4 decoration-indigo-300 transition-colors"
+                                            className="hover:text-zi-brand underline underline-offset-4 decoration-zi-brand/40 transition-colors"
                                         >
                                             {featuredPost.author.name}
                                         </Link>
@@ -171,7 +171,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                             </div>
                         </div>
                         <div className="lg:col-span-6 aspect-[16/10] w-full order-1 lg:order-2">
-                            <Link href={getPostUrl(featuredPost)} className="w-full h-full bg-slate-50 border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
+                            <Link href={getPostUrl(featuredPost)} className="w-full h-full bg-zi-tint border border-zi-divider/30 rounded-zi-card overflow-hidden shadow-sm relative block group">
                                 {featuredPost.thumbnailUrl ? (
                                     <Image 
                                         src={featuredPost.thumbnailUrl} 
@@ -216,7 +216,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                                                 <div className="h-full w-full transition-all duration-500 group-hover:scale-105 bg-zi-surface-container" />
                                             )}
                                             {(article as any).isPaid && (
-                                                <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50/90 backdrop-blur-sm border border-amber-200 px-2 py-0.5 rounded-full">
+                                                <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor/90 backdrop-blur-sm border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full">
                                                     {sponsoredBadgeLabel((article as any).category?.slug)}
                                                 </div>
                                             )}

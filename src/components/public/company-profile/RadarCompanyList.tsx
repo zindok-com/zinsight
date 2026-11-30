@@ -18,7 +18,7 @@ interface RadarCompanyListProps {
 function OrgMark({ name, logoUrl, size }: { name: string; logoUrl?: string | null; size: 'sm' | 'md' }) {
     const box = size === 'md' ? 'h-10 w-10 text-base' : 'h-9 w-9 text-sm';
     return (
-        <span className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white font-bold text-zi-primary`}>
+        <span className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zi-line bg-white font-bold text-zi-primary`}>
             {logoUrl ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={logoUrl} alt="" loading="lazy" className="max-h-full max-w-full object-contain p-1" />
@@ -59,14 +59,14 @@ function textWidth(text: string): number {
 export function RadarCompanyList({ companies, isInitialState }: RadarCompanyListProps) {
     if (!companies || companies.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-zi-line bg-white px-6 py-16 text-center shadow-sm">
                 <SearchX className="mb-4 h-10 w-10 text-slate-300" aria-hidden="true" />
                 <h2 className="mb-2 text-base font-bold text-zi-on-surface">조직을 찾을 수 없습니다</h2>
                 <p className="text-sm text-zi-on-surface-variant">해당 조건에 맞는 조직 또는 기업 데이터가 없습니다.</p>
                 {!isInitialState && (
                     <Link
                         href="/companies"
-                        className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-200 px-5 text-sm font-semibold text-zi-primary transition-colors hover:bg-zi-surface-container"
+                        className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-zi-line px-5 text-sm font-semibold text-zi-primary transition-colors hover:bg-zi-surface-container"
                     >
                         전체 조직 보기 <ArrowRight className="h-4 w-4" />
                     </Link>
@@ -91,11 +91,11 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
     return (
         <>
             {/* ── 데스크톱: 표형 목록 ── */}
-            <div className="hidden lg:block rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="hidden lg:block rounded-xl border border-zi-line bg-white shadow-sm">
                 <table className="w-full table-fixed border-collapse text-left">
                     <caption className="sr-only">등록된 기관 및 기업 목록</caption>
-                    <thead className="sticky top-20 z-10 bg-slate-50">
-                        <tr className="border-b border-slate-200 text-[13px] font-semibold text-slate-600">
+                    <thead className="sticky top-20 z-10 bg-zi-tint">
+                        <tr className="border-b border-zi-line text-[13px] font-semibold text-zi-text-sub">
                             <th scope="col" className="w-[22%] rounded-tl-xl px-4 py-3">조직</th>
                             <th scope="col" className="px-4 py-3">한 줄 소개</th>
                             <th scope="col" className="w-[24%] px-4 py-3">핵심 키워드</th>
@@ -104,13 +104,13 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                             <th scope="col" className="w-[10%] rounded-tr-xl px-4 py-3 text-right">최근 활동</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-zi-line">
                         {rows.map(({ company, href, meta, tagline, keywords, age, latest }) => {
                             const shown = keywords.slice(0, visibleKeywordCount(keywords, 21));
                             const rest = keywords.length - shown.length;
                             return (
                             // 조직명 링크를 행 전체로 늘려 행 클릭을 보조 동작으로 제공 (JS 불필요)
-                            <tr key={company.id} className="relative h-[56px] cursor-pointer transition-colors hover:bg-blue-50/60 focus-within:bg-blue-50/60">
+                            <tr key={company.id} className="relative h-[56px] cursor-pointer transition-colors hover:bg-zi-chip/60 focus-within:bg-zi-chip/60">
                                 <th scope="row" className="px-4 py-2.5 font-normal">
                                     <div className="flex min-w-0 items-center gap-3">
                                         <OrgMark name={company.company_name} logoUrl={company.logo_url} size="sm" />
@@ -121,23 +121,23 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                                             >
                                                 {company.company_name}
                                             </Link>
-                                            {meta && <span className="block truncate text-xs text-slate-500">{meta}</span>}
+                                            {meta && <span className="block truncate text-xs text-zi-text-meta">{meta}</span>}
                                         </div>
                                     </div>
                                 </th>
-                                <td className="px-4 py-2.5 text-sm text-slate-700">
+                                <td className="px-4 py-2.5 text-sm text-zi-text-sub">
                                     {tagline ? <p className="truncate" title={tagline}>{tagline}</p> : <EmptyCell />}
                                 </td>
                                 <td className="px-4 py-2.5">
                                     {shown.length > 0 ? (
                                         <div className="flex flex-wrap items-center gap-1">
                                             {shown.map((k) => (
-                                                <span key={k} className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 break-keep">
+                                                <span key={k} className="rounded-md bg-zi-tint px-2 py-0.5 text-xs font-medium text-zi-text-sub break-keep">
                                                     {k}
                                                 </span>
                                             ))}
                                             {rest > 0 && (
-                                                <span className="text-xs font-semibold text-slate-500" aria-label={`외 ${rest}개`}>
+                                                <span className="text-xs font-semibold text-zi-text-meta" aria-label={`외 ${rest}개`}>
                                                     +{rest}
                                                 </span>
                                             )}
@@ -146,11 +146,11 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                                         <EmptyCell />
                                     )}
                                 </td>
-                                <td className="px-3 py-2.5 text-right text-sm text-slate-700 tabular-nums">{age ?? <EmptyCell />}</td>
-                                <td className="px-3 py-2.5 text-right text-sm font-semibold text-slate-900 tabular-nums">
+                                <td className="px-3 py-2.5 text-right text-sm text-zi-text-sub tabular-nums">{age ?? <EmptyCell />}</td>
+                                <td className="px-3 py-2.5 text-right text-sm font-semibold text-zi-text tabular-nums">
                                     {company.articleCount > 0 ? `${company.articleCount}건` : <EmptyCell />}
                                 </td>
-                                <td className="px-4 py-2.5 text-right text-sm text-slate-700 tabular-nums">{latest ?? <EmptyCell />}</td>
+                                <td className="px-4 py-2.5 text-right text-sm text-zi-text-sub tabular-nums">{latest ?? <EmptyCell />}</td>
                             </tr>
                             );
                         })}
@@ -173,7 +173,7 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                         <li key={company.id}>
                             <Link
                                 href={href}
-                                className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors active:bg-slate-50"
+                                className="block rounded-xl border border-zi-line bg-white p-4 shadow-sm transition-colors active:bg-zi-tint"
                             >
                                 <div className="flex items-center justify-between gap-3">
                                     <span className="flex min-w-0 items-center gap-2.5">
@@ -181,14 +181,14 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
                                         <span className="truncate text-[15px] font-bold text-zi-primary">{company.company_name}</span>
                                     </span>
                                     {company.entity_type && (
-                                        <span className="shrink-0 rounded-md bg-teal-50 px-2 py-0.5 text-xs font-bold text-zi-secondary">
+                                        <span className="shrink-0 rounded-md bg-zi-chip px-2 py-0.5 text-xs font-bold text-zi-brand">
                                             {company.entity_type}
                                         </span>
                                     )}
                                 </div>
-                                {tagline && <p className="mt-2 truncate text-sm text-slate-700">{tagline}</p>}
+                                {tagline && <p className="mt-2 truncate text-sm text-zi-text-sub">{tagline}</p>}
                                 {(keywordText || statParts.length > 0) && (
-                                    <p className="mt-2 flex min-w-0 items-center gap-1 text-xs text-slate-500 tabular-nums">
+                                    <p className="mt-2 flex min-w-0 items-center gap-1 text-xs text-zi-text-meta tabular-nums">
                                         {keywordText && <span className="min-w-0 truncate">{keywordText}</span>}
                                         {extra > 0 && <span className="shrink-0">+{extra}</span>}
                                         {statParts.length > 0 && (
