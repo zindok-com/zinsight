@@ -1549,6 +1549,9 @@ export function MagazineForm({
                     <MagazineFullPreview
                         formData={formData}
                         categoryLabel={categoryLabel}
+                        categorySlug={activeCategorySlug}
+                        regionName={regions.find((r: any) => r.id === formData.regionId)?.name ?? null}
+                        hasOrganizations={selectedOrganizations.length > 0}
                         scrollAreaRef={scrollAreaRef}
                     />
                 )}

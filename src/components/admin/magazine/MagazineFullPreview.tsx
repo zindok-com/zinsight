@@ -1,124 +1,116 @@
 'use client';
 
 import React from 'react';
-import { HighlightedText } from '@/components/admin/magazine/MagazineHighlightedText';
+import { ArticleBody } from '@/components/magazine/ArticleBody';
+import { sponsoredBadgeLabel } from '@/config/site';
 
 export interface MagazineFullPreviewProps {
     scrollAreaRef: React.RefObject<HTMLDivElement | null>;
     categoryLabel: string;
+    categorySlug?: string | null;
+    regionName?: string | null;
+    /** 연관 조직이 있으면 공개 페이지 xl에서 오른쪽 프로필 패널(280px+간격) 때문에 본문이 776px로 좁아진다 */
+    hasOrganizations?: boolean;
     formData: {
         title: string;
         authorName: string;
         thumbnailUrl: string;
+        thumbnailAlt?: string;
+        thumbnailCaption?: string;
+        targetKeywords?: string;
+        isPaid?: boolean;
         lead: string;
         bodies: Array<{ title: string; content: string }>;
         closing: string;
     };
 }
 
+/**
+ * 관리자 미리보기 — 공개 기사 페이지(MagazinePostDetail)와 같은 폭·헤더·본문 렌더러(ArticleBody)를 쓴다.
+ * 헤더·썸네일 클래스를 바꿀 때는 MagazinePostDetail도 같이 바꾼다.
+ * 폭: 공개 페이지 본문 컨테이너(max-w-4xl, px-4 sm:px-6)와 같음 → 본문 최대 848px.
+ *     연관 조직이 있으면 xl에서 776px(공개 페이지 xl 그리드의 본문 칸과 같음).
+ */
 export function MagazineFullPreview({
     scrollAreaRef,
     categoryLabel,
+    categorySlug,
+    regionName,
+    hasOrganizations = false,
     formData,
 }: MagazineFullPreviewProps) {
+    const mainIndustry = formData.targetKeywords?.split(',')[0]?.trim() || '인사이트';
+
     return (
         <div ref={scrollAreaRef} className="lg:flex-1 lg:min-h-0 lg:h-full lg:overflow-y-auto lg:pb-4">
-            <div className="bg-zi-surface text-zi-on-surface p-6 md:p-10 rounded-xl border border-slate-200 shadow-inner max-w-3xl mx-auto space-y-12 min-h-[500px]">
-                {/* Meta Tags & Category */}
-                <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                        <span className="font-ui-label text-[11px] uppercase tracking-widest bg-zi-surface-container-highest px-3 py-1.5 rounded-full text-zi-blue font-bold">
-                            {categoryLabel}
-                        </span>
-                    </div>
-
-                    <h1 className="font-h1 text-[32px] md:text-[38px] leading-[1.2] text-zi-primary tracking-tight font-serif font-bold">
-                        {formData.title || '제목이 여기에 표시됩니다'}
-                    </h1>
-
-                    <div className="flex items-center justify-between border-y border-zi-surface-container py-4 mt-8">
-                        <div className="flex items-center gap-4 text-zi-outline text-[13px]">
-                            <span className="text-zi-on-surface font-semibold">
-                                By {formData.authorName}
+            {/* lg 미만: 편집 카드 안쪽 여백(p-6)을 상쇄해 휴대폰에서도 공개 페이지 본문 폭에 가깝게 */}
+            <div className="-mx-6 lg:mx-0 bg-zi-surface text-zi-on-surface font-sans border-y lg:border lg:rounded-xl border-slate-200">
+                <div className={`mx-auto max-w-4xl px-4 sm:px-6 py-5 sm:py-10 ${hasOrganizations ? 'xl:max-w-[824px]' : ''}`}>
+                    {/* 기사 헤더 */}
+                    <header className="mb-8 sm:mb-12">
+                        <div className="hidden sm:flex flex-wrap items-center gap-2 mb-6">
+                            <span className="text-xs font-bold uppercase tracking-wider text-zi-secondary bg-zi-surface-container-high px-3 py-1 rounded-full">
+                                {categoryLabel}
                             </span>
+                            <span className="text-xs font-bold text-zi-brand-hover uppercase tracking-wider bg-zi-chip px-3 py-1 rounded-full border border-zi-chip">
+                                {mainIndustry}
+                            </span>
+                            {regionName && (
+                                <span className="text-xs font-semibold text-zi-on-surface-variant bg-zi-surface px-3 py-1 rounded-full border border-zi-divider">
+                                    {regionName}
+                                </span>
+                            )}
+                            {formData.isPaid && (
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <span aria-hidden="true">✦</span>
+                                    {sponsoredBadgeLabel(categorySlug)}
+                                </span>
+                            )}
+                        </div>
+
+                        <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
+                            {formData.title || <span className="text-slate-300">제목이 여기에 표시됩니다</span>}
+                        </h1>
+
+                        <div className="flex items-center gap-2.5 sm:gap-4 text-xs sm:text-ui-label font-ui-label text-zi-outline">
+                            <span>글 {formData.authorName || '진사이트 편집부'}</span>
                             <span>•</span>
                             <span>
-                                {new Date().toLocaleDateString('ko-KR', {
-                                    year: 'numeric',
-                                    month: 'long',
-                                    day: 'numeric',
-                                })}
+                                {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' })}
                             </span>
                         </div>
-                    </div>
+                    </header>
+
+                    {/* 썸네일 이미지 (공개 페이지는 next/image fill + object-contain) */}
+                    {formData.thumbnailUrl ? (
+                        <figure className="mb-12 w-full">
+                            <div className="aspect-[16/9] w-full bg-zi-tint border border-zi-divider/30 rounded-zi-card overflow-hidden relative shadow-sm">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={formData.thumbnailUrl}
+                                    alt={formData.thumbnailAlt || formData.title}
+                                    className="absolute inset-0 w-full h-full object-contain"
+                                />
+                            </div>
+                            {formData.thumbnailCaption && (
+                                <figcaption className="mt-2.5 text-center text-xs text-zi-text-meta font-medium">
+                                    {formData.thumbnailCaption}
+                                </figcaption>
+                            )}
+                        </figure>
+                    ) : (
+                        <div className="mb-12 w-full aspect-[16/9] bg-slate-100 rounded-zi-card flex flex-col items-center justify-center border-2 border-dashed border-slate-200 text-slate-400 text-sm">
+                            <span>썸네일 이미지가 설정되지 않았습니다</span>
+                        </div>
+                    )}
+
+                    {/* 본문 — 공개 페이지와 같은 렌더러. 링크는 편집 화면을 벗어나지 않게 모두 새 탭 */}
+                    <ArticleBody
+                        structured={{ lead: formData.lead, bodies: formData.bodies, closing: formData.closing }}
+                        sponsoredLinks={!!formData.isPaid}
+                        forceNewTab
+                    />
                 </div>
-
-                {/* Thumbnail */}
-                {formData.thumbnailUrl ? (
-                    <div className="w-full aspect-[16/9] bg-zi-surface-container-low rounded-zi-card overflow-hidden relative shadow-sm">
-                        <img
-                            src={formData.thumbnailUrl}
-                            alt={formData.title}
-                            className="object-cover w-full h-full"
-                        />
-                    </div>
-                ) : (
-                    <div className="w-full aspect-[16/9] bg-slate-100 rounded-zi-card flex flex-col items-center justify-center border-2 border-dashed border-slate-200 text-slate-400 text-sm">
-                        <span>썸네일 이미지가 설정되지 않았습니다</span>
-                        <span className="text-xs text-slate-300 mt-1">이미지를 올리면 미리보기에 자동으로 렌더링됩니다</span>
-                    </div>
-                )}
-
-                {/* Body Content */}
-                <article className="max-w-none space-y-12">
-                    {/* Lead */}
-                    {formData.lead ? (
-                        <div className="text-[17px] leading-[1.7] text-zi-on-surface border-l-4 border-zi-blue pl-6 py-2 bg-gradient-to-r from-zi-blue/5 to-transparent rounded-r-lg">
-                            <HighlightedText text={formData.lead} />
-                        </div>
-                    ) : (
-                        <div className="text-slate-400 italic text-sm">리드문구가 작성되지 않았습니다.</div>
-                    )}
-
-                    {/* Bodies */}
-                    {formData.bodies && formData.bodies.map((body, idx) => {
-                        if (!body.title && !body.content) return null;
-                        return (
-                            <section key={idx} className="flex flex-col gap-4">
-                                {body.title && (
-                                    <h2 className="font-h2 text-[22px] md:text-[24px] text-zi-primary border-b border-zi-surface-container-highest pb-3 flex items-center gap-2 font-semibold">
-                                        <span className="text-zi-blue text-[20px] opacity-50 font-serif italic">{(idx + 1).toString().padStart(2, '0')}.</span>
-                                        {body.title}
-                                    </h2>
-                                )}
-                                {body.content ? (
-                                    <div className="text-[15px] leading-relaxed text-zi-on-surface-variant">
-                                        <HighlightedText text={body.content} />
-                                    </div>
-                                ) : (
-                                    <div className="text-slate-300 italic text-xs">내용이 비어 있습니다.</div>
-                                )}
-                            </section>
-                        );
-                    })}
-
-                    {/* Closing */}
-                    {formData.closing ? (
-                        <div className="mt-8 p-6 bg-zi-surface-container-low rounded-zi-card border border-zi-surface-container-highest text-[15px]">
-                            <div className="flex items-center gap-2 mb-3">
-                                <div className="w-2 h-2 rounded-full bg-zi-blue" />
-                                <span className="font-ui-label text-xs font-bold text-zi-secondary uppercase tracking-widest">
-                                    Closing Thoughts
-                                </span>
-                            </div>
-                            <div className="text-zi-on-surface-variant">
-                                <HighlightedText text={formData.closing} />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="text-slate-400 italic text-sm">클로징 문구가 작성되지 않았습니다.</div>
-                    )}
-                </article>
             </div>
         </div>
     );

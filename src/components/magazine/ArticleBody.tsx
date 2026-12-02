@@ -1,38 +1,70 @@
-'use client';
-
+/**
+ * 매거진 기사 본문 렌더러 — 공개 기사 페이지와 관리자 미리보기가 함께 쓴다.
+ * 본문 스타일은 이 파일에만 둔다(레이아웃 CSS에 기대지 않음). 훅이 없어 서버·클라이언트 양쪽에서 렌더된다.
+ */
 import React from 'react';
+import { sanitizeHref } from '@/lib/utils';
 import { extractYouTubeId, isDirectVideoUrl } from '@/lib/video';
 
-export function renderHighlightedParts(text: string) {
+export interface ArticleStructuredContent {
+    lead?: string;
+    bodies?: { title: string; content: string }[];
+    closing?: string;
+    thumbnailAlt?: string;
+    thumbnailCaption?: string;
+}
+
+/** 저장된 content 문자열 → 구조화 본문. JSON이 아니면(구형 기사) null */
+export function parseArticleContent(content: string | null | undefined): ArticleStructuredContent | null {
+    if (!content || !content.trim().startsWith('{')) return null;
+    try {
+        return JSON.parse(content);
+    } catch (e) {
+        console.error('Failed to parse content JSON:', e);
+        return null;
+    }
+}
+
+interface LinkOptions {
+    /** 후원(isPaid) 기사면 사이트 밖 링크에 모두 rel="sponsored" */
+    sponsoredLinks: boolean;
+    /** 미리보기: 내부 링크도 새 탭으로 열어 편집 화면을 벗어나지 않게 */
+    forceNewTab: boolean;
+}
+
+function isInternalHref(url: string): boolean {
+    return url.startsWith('/') || url.startsWith('#') || /^https?:\/\/(www\.)?zinsight\.co\.kr(\/|$)/i.test(url);
+}
+
+function renderHighlightedParts(text: string, opts: LinkOptions) {
     const parts = text.split(/(\*\*\{.*?\}\*\*|\*\*.*?\*\*|\[.*?\]\(.*?\))/g);
     return parts.map((part, i) => {
         if (part.startsWith('**{') && part.endsWith('}**')) {
             const content = part.slice(3, -3);
-            return (
-                <span key={i} className="font-bold text-zi-blue underline decoration-zi-blue/30 underline-offset-4">
-                    {content}
-                </span>
-            );
+            return <span key={i} className="font-bold text-zi-blue underline decoration-zi-blue/30 underline-offset-4">{content}</span>;
         }
         if (part.startsWith('**') && part.endsWith('**')) {
             const content = part.slice(2, -2);
-            return (
-                <span key={i} className="font-bold text-zi-blue">
-                    {content}
-                </span>
-            );
+            return <span key={i} className="font-bold text-zi-blue">{content}</span>;
         }
         if (part.startsWith('[') && part.endsWith(')')) {
-            const match = part.match(/^\[(.*?)\]\((.*?)\)$/);
+            const match = part.match(/^\[(.*?)\]\((.*?)(?:\s+"(.*?)")?\)$/);
             if (match) {
                 const linkText = match[1];
-                const url = match[2];
+                const url = sanitizeHref(match[2].trim());
+                if (!url) return linkText;
+                const title = match[3];
+                // 사이트 내부 링크는 같은 탭에서 열고, 외부 링크만 새 탭으로
+                const internal = isInternalHref(url);
+                const isSponsored = title === 'sponsored' || (opts.sponsoredLinks && !internal);
+                const rel = isSponsored ? 'sponsored noopener' : 'noopener';
+                const newTab = opts.forceNewTab || !internal;
                 return (
                     <a
                         key={i}
                         href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={newTab ? '_blank' : undefined}
+                        rel={internal && !isSponsored && !newTab ? undefined : rel}
                         className="font-bold text-zi-blue underline underline-offset-4 decoration-zi-blue/30 hover:text-zi-blue/80 transition-colors"
                     >
                         {linkText}
@@ -44,7 +76,7 @@ export function renderHighlightedParts(text: string) {
     });
 }
 
-export type HighlightBlock =
+type HighlightBlock =
     | { type: 'image'; url: string; alt?: string; caption?: string }
     | { type: 'video'; url: string; youtubeId?: string | null; caption?: string }
     | { type: 'divider' }
@@ -53,7 +85,7 @@ export type HighlightBlock =
     | { type: 'paragraph'; text: string };
 
 // Inline custom parser for **text** -> zi-blue, **{text}** -> zi-blue + underline, and bullet points
-export function HighlightedText({ text }: { text: string }) {
+function HighlightedText({ text, opts }: { text: string; opts: LinkOptions }) {
     if (!text) return null;
 
     const lines = text.split('\n');
@@ -150,7 +182,7 @@ export function HighlightedText({ text }: { text: string }) {
                     return (
                         <figure key={idx} className="block my-8 text-center m-0">
                             {block.youtubeId ? (
-                                <div className="aspect-video w-full max-w-2xl mx-auto rounded-zi-card overflow-hidden bg-black shadow-sm border border-zi-surface-container">
+                                <div className="aspect-video w-full max-w-3xl mx-auto rounded-zi-card overflow-hidden bg-black shadow-sm border border-zi-divider/30">
                                     <iframe
                                         src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}`}
                                         title={block.caption || 'YouTube video player'}
@@ -165,11 +197,11 @@ export function HighlightedText({ text }: { text: string }) {
                                     controls
                                     playsInline
                                     preload="metadata"
-                                    className="mx-auto w-full max-w-2xl max-h-[420px] rounded-zi-card bg-black shadow-sm border border-zi-surface-container"
+                                    className="mx-auto w-full max-w-3xl max-h-[520px] rounded-zi-card bg-black shadow-sm border border-zi-divider/30"
                                 />
                             )}
                             {block.caption && (
-                                <figcaption className="block text-sm text-slate-600 mt-3 font-medium">{block.caption}</figcaption>
+                                <figcaption className="block text-sm text-zi-text-sub mt-3 font-medium">{block.caption}</figcaption>
                             )}
                         </figure>
                     );
@@ -178,13 +210,16 @@ export function HighlightedText({ text }: { text: string }) {
                 if (block.type === 'image') {
                     return (
                         <figure key={idx} className="block my-8 text-center m-0">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={block.url}
                                 alt={block.alt || ''}
-                                className="mx-auto rounded-zi-card max-h-[300px] object-contain shadow-sm border border-zi-surface-container"
+                                loading="lazy"
+                                decoding="async"
+                                className="mx-auto h-auto max-w-full rounded-zi-card max-h-[450px] object-contain shadow-sm border border-zi-divider/30"
                             />
                             {block.caption && (
-                                <figcaption className="block text-sm text-slate-600 mt-3 font-medium">{block.caption}</figcaption>
+                                <figcaption className="block text-sm text-zi-text-sub mt-3 font-medium">{block.caption}</figcaption>
                             )}
                         </figure>
                     );
@@ -193,7 +228,7 @@ export function HighlightedText({ text }: { text: string }) {
                 if (block.type === 'divider') {
                     return (
                         <span key={idx} className="block py-4">
-                            <hr className="border-slate-200" />
+                            <hr className="border-zi-divider/40" />
                         </span>
                     );
                 }
@@ -212,7 +247,7 @@ export function HighlightedText({ text }: { text: string }) {
                         <span key={idx} className="flex items-start gap-2.5 mb-2.5 pl-1.5 last:mb-0">
                             <span className="font-bold shrink-0 select-none text-zi-blue leading-relaxed">•</span>
                             <span className="flex-1 leading-relaxed">
-                                {renderHighlightedParts(block.text)}
+                                {renderHighlightedParts(block.text, opts)}
                             </span>
                         </span>
                     );
@@ -220,10 +255,62 @@ export function HighlightedText({ text }: { text: string }) {
 
                 return (
                     <span key={idx} className="block mb-2.5 last:mb-0 leading-[1.8]">
-                        {renderHighlightedParts(block.text)}
+                        {renderHighlightedParts(block.text, opts)}
                     </span>
                 );
             })}
         </>
+    );
+}
+
+export interface ArticleBodyProps {
+    /** 구조화 본문. null이면 legacyContent를 통째로 렌더 */
+    structured: ArticleStructuredContent | null;
+    /** 구형(JSON이 아닌) 기사 본문 */
+    legacyContent?: string;
+    sponsoredLinks?: boolean;
+    forceNewTab?: boolean;
+}
+
+export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = false, forceNewTab = false }: ArticleBodyProps) {
+    const opts: LinkOptions = { sponsoredLinks, forceNewTab };
+    return (
+        <article className="prose prose-zi max-w-none text-zi-on-surface">
+            {structured ? (
+                /* 구조화된 JSON 데이터 포맷 */
+                <div className="space-y-12">
+                    {/* 리드 섹션 */}
+                    {structured.lead && (
+                        <p className="font-sans m-0 p-6 sm:p-8 bg-zi-surface-container-low rounded-zi-card border border-zi-divider/50 text-[17px] sm:text-[18px] leading-relaxed font-medium text-zi-on-surface-variant italic">
+                            <HighlightedText text={structured.lead} opts={opts} />
+                        </p>
+                    )}
+
+                    {/* 본문 섹션들 (제목·내용이 모두 빈 섹션은 건너뜀) */}
+                    {structured.bodies?.map((section, idx) => (section.title || section.content) ? (
+                        <div key={idx} className="space-y-4">
+                            <h3 className="font-h2 text-[20px] sm:text-h2 text-zi-primary border-b border-zi-divider pb-2.5">
+                                {section.title}
+                            </h3>
+                            <div className="text-[16px] leading-relaxed whitespace-pre-line text-zi-on-surface">
+                                <HighlightedText text={section.content} opts={opts} />
+                            </div>
+                        </div>
+                    ) : null)}
+
+                    {/* 클로징 섹션 */}
+                    {structured.closing && (
+                        <div className="pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed">
+                            <HighlightedText text={structured.closing} opts={opts} />
+                        </div>
+                    )}
+                </div>
+            ) : (
+                /* 구형 데이터 포맷 */
+                <div className="text-[16px]">
+                    <HighlightedText text={legacyContent} opts={opts} />
+                </div>
+            )}
+        </article>
     );
 }
