@@ -10,6 +10,8 @@ export interface ArticleStructuredContent {
     lead?: string;
     bodies?: { title: string; content: string }[];
     closing?: string;
+    /** 클로징 강조 박스(편집 요약일 때만 켬). 없으면 꺼짐 */
+    closingHighlight?: boolean;
     thumbnailAlt?: string;
     thumbnailCaption?: string;
 }
@@ -85,7 +87,8 @@ type HighlightBlock =
     | { type: 'paragraph'; text: string };
 
 // Inline custom parser for **text** -> zi-blue, **{text}** -> zi-blue + underline, and bullet points
-function HighlightedText({ text, opts }: { text: string; opts: LinkOptions }) {
+// lineHeight: 단락 줄간격 클래스(리드는 1.6, 그 밖은 1.8)
+function HighlightedText({ text, opts, lineHeight = 'leading-[1.8]' }: { text: string; opts: LinkOptions; lineHeight?: string }) {
     if (!text) return null;
 
     const lines = text.split('\n');
@@ -254,7 +257,7 @@ function HighlightedText({ text, opts }: { text: string; opts: LinkOptions }) {
                 }
 
                 return (
-                    <span key={idx} className="block mb-2.5 last:mb-0 leading-[1.8]">
+                    <span key={idx} className={`block mb-2.5 last:mb-0 ${lineHeight}`}>
                         {renderHighlightedParts(block.text, opts)}
                     </span>
                 );
@@ -279,10 +282,11 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
             {structured ? (
                 /* 구조화된 JSON 데이터 포맷 */
                 <div className="space-y-12">
-                    {/* 리드 섹션 */}
+                    {/* 리드 섹션 — 제목 아래 요약 블록: 굵게, 줄마다 분리, 왼쪽 3px 남색 막대.
+                        아래 구분선은 다음 블록과의 간격(space-y-12) 한가운데에 after로 그린다 */}
                     {structured.lead && (
-                        <p className="font-sans m-0 p-6 sm:p-8 bg-zi-surface-container-low rounded-zi-card border border-zi-divider/50 text-[17px] sm:text-[18px] leading-relaxed font-medium text-zi-on-surface-variant italic">
-                            <HighlightedText text={structured.lead} opts={opts} />
+                        <p className="relative font-sans m-0 py-1 pl-4 border-l-[3px] border-zi-navy text-[17px] sm:text-[18px] leading-[1.6] font-bold not-italic text-zi-text after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-6 after:h-px after:bg-zi-line">
+                            <HighlightedText text={structured.lead} opts={opts} lineHeight="leading-[1.6]" />
                         </p>
                     )}
 
@@ -299,8 +303,12 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                     ) : null)}
 
                     {/* 클로징 섹션 */}
+                    {/* 강조 켬: 위쪽 2px 브랜드색 선 + 안쪽 여백 + 흰 상자, 글자는 보통 굵기.
+                        기사 화면 바탕이 이미 tint(#F6F8FB)라 같은 색 배경은 구분이 안 돼 흰색을 쓴다 */}
                     {structured.closing && (
-                        <div className="pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed">
+                        <div className={structured.closingHighlight
+                            ? 'p-6 sm:p-8 bg-white border-t-2 border-zi-brand rounded-b-zi-card text-[16px] leading-relaxed font-normal text-zi-text'
+                            : 'pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed'}>
                             <HighlightedText text={structured.closing} opts={opts} />
                         </div>
                     )}

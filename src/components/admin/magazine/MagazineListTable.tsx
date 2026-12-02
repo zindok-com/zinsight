@@ -131,9 +131,13 @@ export function MagazineListTable({
 
         const rawContent = fullPost.content || '';
         let parsedData = { lead: '', bodies: [{ title: '', content: '' }], closing: '' };
+        // 빠른 편집에 없는 content JSON 값(closingHighlight·thumbnailAlt·thumbnailCaption)은 저장 때 그대로 돌려 넣는다
+        let contentExtras: Record<string, unknown> = {};
         try {
             const parsed = JSON.parse(rawContent);
             if (parsed.lead || parsed.bodies || parsed.closing) {
+                const { lead: _l, bodies: _b, closing: _c, ...rest } = parsed;
+                contentExtras = rest;
                 parsedData.lead = parsed.lead || '';
                 parsedData.bodies = parsed.bodies?.length ? parsed.bodies : [{ title: '', content: '' }];
                 parsedData.closing = parsed.closing || '';
@@ -152,6 +156,7 @@ export function MagazineListTable({
             lead: parsedData.lead,
             bodies: parsedData.bodies,
             closing: parsedData.closing,
+            contentExtras,
             thumbnailUrl: fullPost.thumbnailUrl || '',
             status: fullPost.status,
             authorId: fullPost.authorId || null,
@@ -189,6 +194,7 @@ export function MagazineListTable({
             const validBodies = editForm.bodies.filter((b: any) => b.title.trim() !== '' || b.content.trim() !== '');
 
             const structuredContent = JSON.stringify({
+                ...(editForm.contentExtras || {}),
                 lead: editForm.lead || '',
                 bodies: validBodies.length > 0 ? validBodies : [{ title: '', content: '' }],
                 closing: editForm.closing || ''

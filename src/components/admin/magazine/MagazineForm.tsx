@@ -307,6 +307,7 @@ export function MagazineForm({
                             ? parsed.bodies 
                             : [{ title: '', content: '' }],
                         closing: parsed.closing || '',
+                        closingHighlight: parsed.closingHighlight === true,
                         thumbnailAlt: parsed.thumbnailAlt || '',
                         thumbnailCaption: parsed.thumbnailCaption || ''
                     };
@@ -315,6 +316,7 @@ export function MagazineForm({
                         lead: '',
                         bodies: [{ title: '', content: post.content }],
                         closing: '',
+                        closingHighlight: false,
                         thumbnailAlt: '',
                         thumbnailCaption: ''
                     };
@@ -327,6 +329,7 @@ export function MagazineForm({
             lead: '',
             bodies: [{ title: '', content: '' }],
             closing: '',
+            closingHighlight: false,
             thumbnailAlt: '',
             thumbnailCaption: ''
         };
@@ -352,6 +355,7 @@ export function MagazineForm({
         lead: parsedContent.lead,
         bodies: parsedContent.bodies,
         closing: parsedContent.closing,
+        closingHighlight: parsedContent.closingHighlight,
         thumbnailUrl: post?.thumbnailUrl || '',
         thumbnailAlt: parsedContent.thumbnailAlt || '',
         thumbnailCaption: parsedContent.thumbnailCaption || '',
@@ -527,11 +531,13 @@ export function MagazineForm({
                 lead: formData.lead || '',
                 bodies: validBodies.length > 0 ? validBodies : [{ title: '', content: '' }],
                 closing: formData.closing || '',
+                // 켰을 때만 저장(꺼짐이 기본) — DB 컬럼 없이 content JSON 안에 둔다
+                ...(formData.closingHighlight ? { closingHighlight: true } : {}),
                 thumbnailAlt: formData.thumbnailAlt || '',
                 thumbnailCaption: formData.thumbnailCaption || '',
             });
 
-            const { lead, bodies, closing, thumbnailAlt, thumbnailCaption, ...cleanFormData } = formData;
+            const { lead, bodies, closing, closingHighlight, thumbnailAlt, thumbnailCaption, ...cleanFormData } = formData;
 
             const submitPayload = {
                 ...cleanFormData,
@@ -1537,6 +1543,18 @@ export function MagazineForm({
                                     onKeyDown={(e) => handleTextareaKeyDown(e, 'closing')}
                                     required
                                 />
+                                <div className="flex items-start gap-2 pt-1">
+                                    <Checkbox
+                                        id="closingHighlight"
+                                        checked={!!formData.closingHighlight}
+                                        onCheckedChange={(v) => setFormData({ ...formData, closingHighlight: v === true })}
+                                        className="mt-0.5"
+                                    />
+                                    <div className="space-y-0.5">
+                                        <Label htmlFor="closingHighlight" className="text-xs font-semibold text-slate-700 cursor-pointer">클로징 강조</Label>
+                                        <p className="text-[11px] text-slate-500">편집부 요약일 때만 켜세요. 고객사 문의·홍보 문구가 강조 상자에 들어가면 광고처럼 보입니다.</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         </div>

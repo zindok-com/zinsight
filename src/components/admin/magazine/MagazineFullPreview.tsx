@@ -22,6 +22,7 @@ export interface MagazineFullPreviewProps {
         lead: string;
         bodies: Array<{ title: string; content: string }>;
         closing: string;
+        closingHighlight?: boolean;
     };
 }
 
@@ -106,7 +107,7 @@ export function MagazineFullPreview({
 
                     {/* 본문 — 공개 페이지와 같은 렌더러. 링크는 편집 화면을 벗어나지 않게 모두 새 탭 */}
                     <ArticleBody
-                        structured={{ lead: formData.lead, bodies: formData.bodies, closing: formData.closing }}
+                        structured={{ lead: formData.lead, bodies: formData.bodies, closing: formData.closing, closingHighlight: !!formData.closingHighlight }}
                         sponsoredLinks={!!formData.isPaid}
                         forceNewTab
                     />
