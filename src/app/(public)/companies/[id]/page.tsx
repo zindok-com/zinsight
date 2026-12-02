@@ -32,6 +32,14 @@ import {
     parseCleanStringArray,
     extractFirstParagraph,
 } from '@/lib/site';
+import {
+    PROFILE_SOCIAL_DESCRIPTION_MAX,
+    buildProfileDescription,
+    buildProfileKeywords,
+    buildProfileSocialTitle,
+    buildProfileTitle,
+    type ProfileMetaInput,
+} from '@/lib/company-profile-meta';
 
 export const revalidate = 3600; // 1시간마다 ISR 재생성 (크롤러 응답 속도 및 캐시 효율 극대화)
 export const dynamicParams = true;
@@ -48,49 +56,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     const url = `${SITE_BASE_URL}/companies/${company.slug || company.id}`;
     
-    const aliases = parseAliases(company.aliases);
     const coreKw = parseKeywords(company.core_keywords);
 
-    const keyFeature = coreKw?.technology?.[0] || coreKw?.products?.[0] || '';
-    const regionName = company.region?.name ? `${company.region.name} ` : '';
-
-    // 검색 최적화(SEO) 맞춤 타이틀 (회사명 + 대표 별칭 1개: 지역 + 핵심키워드 + radarProfile.titleSuffix)
-    // 구분자는 ':' 하나만 쓴다 (루트 template의 '| 진사이트'와 ' - '가 겹치지 않도록)
-    const head = `${company.company_name}${pickTitleAlias(company.company_name, aliases)}`;
-    const tail = `${regionName}${keyFeature ? keyFeature + ' ' : ''}${siteConfig.radarProfile.titleSuffix}`;
-    const title = `${head}: ${tail}`;
-    // <title>에는 루트 template이 '| 진사이트'를 붙이므로, template이 적용되지 않는 OG/트위터에만 직접 붙임
-    const socialTitle = `${title} | 진사이트`;
-
-    let description = company.business_summary;
-    if (!description) {
-        const products = coreKw?.products?.slice(0, 3).join(', ') || '';
-        const tech = coreKw?.technology?.slice(0, 3).join(', ') || '';
-        description = `${regionName ? regionName + '소재 ' : ''}${company.company_name}의 사업 소개${products ? `(${products})` : ''}, 제품·서비스, 관련 기사를 정리한 기업 프로필입니다.`;
-    } else if (description.length > 150) {
-        description = description.slice(0, 150) + '...';
-    }
-
-    const tags = [
-        company.company_name,
-        ...aliases,
-        company.region?.name,
-        ...(coreKw?.technology || []),
-        ...(coreKw?.products || []),
-        ...(coreKw?.target_market || []),
-        '기업 프로필',
-        '기업 프로필',
-        '진사이트'
-    ].filter(Boolean) as string[];
+    // 문구 규칙은 src/lib/company-profile-meta.ts (제목 30자·설명 100자·키워드 5개·OG 설명 80자)
+    // <title>에는 루트 template이 '| 진사이트'를 붙인다
+    const metaInput: ProfileMetaInput = {
+        companyName: company.company_name,
+        regionName: company.region?.name,
+        entityType: company.entity_type,
+        businessSummary: company.business_summary,
+        technology: parseCleanStringArray(coreKw?.technology),
+        products: parseCleanStringArray(coreKw?.products),
+    };
+    const title = buildProfileTitle(metaInput);
+    const description = buildProfileDescription(metaInput);
+    const socialTitle = buildProfileSocialTitle(metaInput);
+    const socialDescription = buildProfileDescription(metaInput, PROFILE_SOCIAL_DESCRIPTION_MAX);
 
     return {
         title,
         description,
-        keywords: tags,
+        keywords: buildProfileKeywords(metaInput),
         alternates: { canonical: url },
         openGraph: {
             title: socialTitle,
-            description,
+            description: socialDescription,
             type: 'profile',
             url,
             siteName: '진사이트',
@@ -99,7 +89,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         twitter: {
             card: 'summary_large_image',
             title: socialTitle,
-            description,
+            description: socialDescription,
             images: [`${SITE_BASE_URL}/img/zinsight_icon.png`]
         }
     };
@@ -118,21 +108,6 @@ function parseKeywords(keywordsStr: any) {
     } catch {
         return null;
     }
-}
-
-/**
- * 메타 타이틀에 붙일 대표 별칭 1개: 조직명과 법인 표기만 다른 별칭("(주)예스넷", "예스넷 주식회사")은 제외.
- * 조직명이 이미 길면(20자 초과) 붙이지 않는다.
- */
-function pickTitleAlias(companyName: string, aliases: string[]): string {
-    const normalize = (s: string) => s.replace(/주식회사|\(주\)|㈜|\s+/g, '').toLowerCase();
-    if (companyName.length > 20) return '';
-    const base = normalize(companyName);
-    const alias = aliases.find((a) => {
-        const n = normalize(a);
-        return n && n !== base && !base.includes(n) && !n.includes(base);
-    });
-    return alias ? `(${alias.trim()})` : '';
 }
 
 /**
@@ -238,12 +213,15 @@ export default async function CompanyProfilePage({ params }: PageProps) {
             {
                 '@type': 'BreadcrumbList',
                 '@id': buildBreadcrumbId(url),
+                // 지역 단계는 화면의 '○○ 전체 보기' 링크와 같은 ?regionId= 형식. 지역이 없으면 단계 생략
                 'itemListElement': [
-                    { '@type': 'ListItem', 'position': 1, 'name': '홈', 'item': SITE_BASE_URL },
-                    { '@type': 'ListItem', 'position': 2, 'name': '기업 프로필', 'item': `${SITE_BASE_URL}/companies` },
-                    { '@type': 'ListItem', 'position': 3, 'name': company.region?.name || '지역', 'item': `${SITE_BASE_URL}/companies?region=${company.region?.id}` },
-                    { '@type': 'ListItem', 'position': 4, 'name': company.company_name, 'item': url },
-                ],
+                    { name: '홈', item: SITE_BASE_URL },
+                    { name: '기업 프로필', item: `${SITE_BASE_URL}/companies` },
+                    ...(company.region
+                        ? [{ name: company.region.name, item: `${SITE_BASE_URL}/companies?regionId=${company.region.id}` }]
+                        : []),
+                    { name: company.company_name, item: url },
+                ].map((crumb, index) => ({ '@type': 'ListItem', 'position': index + 1, ...crumb })),
             },
             {
                 '@type': company.entity_type === '대학/교육기관' ? 'EducationalOrganization' : 'Organization',
@@ -255,7 +233,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                 ...(sameAsUrls.length > 0 ? { 'sameAs': sameAsUrls } : {}),
                 ...(logoUrl ? { 'logo': logoUrl } : {}),
                 ...(company.founded_year ? { 'foundingDate': company.founded_year } : {}),
-                ...(company.ceo_name ? { 'founder': { '@type': 'Person', 'name': company.ceo_name } } : {}),
+                // 대표자(ceo_name)는 창업자와 다를 수 있어 founder로 넣지 않는다
                 ...(address ? { 'address': address } : {}),
                 ...(company.region ? {
                     'location': {

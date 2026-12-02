@@ -1,6 +1,7 @@
 'use server';
 
 import { prisma } from '@/lib/db';
+import { PUBLIC_ORGANIZATION_WHERE } from '@/lib/public-organization';
 import { type RadarSort } from '@/lib/radar';
 import { normalizeExtraMaterials } from '@/lib/org-materials';
 import { resolveOrgChannels } from '@/lib/org-channels';
@@ -281,17 +282,17 @@ export async function getRadarCompanyDetail(companyIdOrSlug: number | string) {
     try {
         company = await prisma.organization.findFirst({
             where: {
-                OR: [
-                    ...(isNum ? [{ id: numericId }] : []),
-                    { slug: stringSlug },
+                AND: [
+                    PUBLIC_ORGANIZATION_WHERE,
+                    { OR: [...(isNum ? [{ id: numericId }] : []), { slug: stringSlug }] },
                 ],
             },
             include: commonInclude,
         });
     } catch {
         if (isNum) {
-            company = await prisma.organization.findUnique({
-                where: { id: numericId },
+            company = await prisma.organization.findFirst({
+                where: { AND: [PUBLIC_ORGANIZATION_WHERE, { id: numericId }] },
                 include: commonInclude,
             });
         }

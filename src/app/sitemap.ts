@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { prisma } from '@/lib/db';
 import { getMagazinePostPath } from '@/lib/site';
 import { isPagePublished } from '@/config/site';
+import { PUBLIC_ORGANIZATION_WHERE, publicOrganizationPath } from '@/lib/public-organization';
 
 // sitemap 자체도 1시간마다 재생성
 export const revalidate = 3600;
@@ -101,14 +102,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             };
         });
 
-        // Fetch active organizations for sitemap inclusion
+        // 공개 기업 프로필과 같은 조회 조건(PUBLIC_ORGANIZATION_WHERE)·같은 주소 규칙
         const organizations = await prisma.organization.findMany({
+            where: PUBLIC_ORGANIZATION_WHERE,
             select: { id: true, slug: true, updated_at: true },
             orderBy: { updated_at: 'desc' }
         });
 
         const orgRoutes: MetadataRoute.Sitemap = organizations.map((org) => ({
-            url: `${baseUrl}/companies/${org.slug || org.id}`,
+            url: `${baseUrl}${publicOrganizationPath(org)}`,
             lastModified: org.updated_at,
             changeFrequency: 'weekly' as const,
             priority: 0.6,

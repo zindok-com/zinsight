@@ -186,12 +186,11 @@ export function parsePostalAddress(
     const matchSido = trimmed.match(SIDO_PREFIX_REGEX);
     let addressRegion: string | undefined = matchSido ? matchSido[0] : undefined;
 
-    // 주소 텍스트에 시·도가 없으나 regionName이 있는 경우 기본 매핑
+    // 주소 텍스트에 시·도가 없으면 지역 이름에 시·도가 드러난 경우만 채우고, 그 밖에는 비워 둔다 (추정값을 넣지 않음)
     if (!addressRegion && regionName) {
         if (regionName.includes('서울')) addressRegion = '서울특별시';
         else if (regionName.includes('인천')) addressRegion = '인천광역시';
         else if (regionName.includes('부산')) addressRegion = '부산광역시';
-        else addressRegion = '경기도';
     }
 
     // 2. 기초 지자체 (시/군/구) - 관할 지역
