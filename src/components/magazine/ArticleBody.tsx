@@ -303,11 +303,11 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                     ) : null)}
 
                     {/* 클로징 섹션 */}
-                    {/* 강조 켬: 위쪽 2px 브랜드색 선 + 안쪽 여백 + 흰 상자, 글자는 보통 굵기.
-                        기사 화면 바탕이 이미 tint(#F6F8FB)라 같은 색 배경은 구분이 안 돼 흰색을 쓴다 */}
+                    {/* 강조 켬: 연한 파란 배경 + 옅은 브랜드색 테두리 + 위쪽 3px 브랜드색 선 + 안쪽 여백, 글자는 보통 굵기.
+                        기사 화면 바탕이 #F6F8FB라 흰색·tint 배경만으로는 구분이 약해 chip 계열 배경을 쓴다(글자 대비 약 15:1) */}
                     {structured.closing && (
                         <div className={structured.closingHighlight
-                            ? 'p-6 sm:p-8 bg-white border-t-2 border-zi-brand rounded-b-zi-card text-[16px] leading-relaxed font-normal text-zi-text'
+                            ? 'p-6 sm:p-8 bg-zi-chip/60 border border-zi-brand/20 border-t-[3px] border-t-zi-brand rounded-zi-card text-[16px] leading-relaxed font-normal text-zi-text'
                             : 'pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed'}>
                             <HighlightedText text={structured.closing} opts={opts} />
                         </div>
