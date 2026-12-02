@@ -34,7 +34,8 @@ export function PublicFooter() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-zi-navy">
+        // data-nosnippet: 푸터 문구가 검색 결과 설명(스니펫)에 섞이지 않게
+        <footer data-nosnippet className="bg-zi-navy">
             <div className="mx-auto max-w-zi-container px-4 sm:px-6 py-8 sm:py-12">
                 <div className="flex flex-col items-start justify-between gap-8 sm:gap-12 md:flex-row">
                     {/* 브랜드 블록 */}

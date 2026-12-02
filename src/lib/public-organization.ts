@@ -1,4 +1,7 @@
+import { cache } from 'react';
 import type { Prisma } from '@prisma/client';
+import { prisma } from '@/lib/db';
+import { shortRegionName } from '@/lib/company-profile-meta';
 
 /**
  * 공개 기업 프로필(/companies/[slug])로 보여 주는 조직의 조회 조건.
@@ -11,3 +14,21 @@ export const PUBLIC_ORGANIZATION_WHERE: Prisma.OrganizationWhereInput = {};
 export function publicOrganizationPath(org: { id: number; slug: string | null }): string {
     return `/companies/${org.slug || org.id}`;
 }
+
+/**
+ * 운영 지역 표기 '안양·광명·의왕': 활성 지역(regions.is_active)의 짧은 이름을 등록 순(id)으로 잇는다.
+ * 하드코딩하지 않고 지역을 켜고 끄면 목록 제목·설명이 따라 바뀐다. 조회 실패 시 config의 serviceAreas
+ */
+export const getServiceAreaLabel = cache(async (fallback: string): Promise<string> => {
+    try {
+        const regions = await prisma.region.findMany({
+            where: { isActive: true },
+            select: { name: true },
+            orderBy: { id: 'asc' },
+        });
+        const label = regions.map((r) => shortRegionName(r.name)).filter(Boolean).join('·');
+        return label || fallback;
+    } catch {
+        return fallback;
+    }
+});

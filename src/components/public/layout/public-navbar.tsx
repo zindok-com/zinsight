@@ -60,7 +60,8 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
 
     return (
         <>
-            <header className="sticky top-0 z-50 w-full border-b border-zi-divider bg-white">
+            {/* data-nosnippet: 메뉴 글자가 검색 결과 설명(스니펫)에 섞이지 않게 */}
+            <header data-nosnippet className="sticky top-0 z-50 w-full border-b border-zi-divider bg-white">
                 <div className="mx-auto flex h-16 sm:h-20 max-w-zi-container items-center justify-between px-4 sm:px-6">
                     {/* 로고 */}
                     <Link
@@ -163,6 +164,7 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
             {isOpen && (
                 <div
                     id="mobile-nav-drawer"
+                    data-nosnippet
                     role="dialog"
                     aria-modal="true"
                     aria-label="사이트 메뉴"

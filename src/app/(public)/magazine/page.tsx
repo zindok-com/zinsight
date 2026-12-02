@@ -15,8 +15,9 @@ export const revalidate = 1800; // 30분마다 ISR 재생성
 const domain = "www.zinsight.co.kr";
 const baseUrl = `https://${domain}`;
 
-const MAGAZINE_TITLE = '진사이트 매거진 — 로컬 비즈니스 허브';
-const MAGAZINE_DESCRIPTION = `${siteConfig.identity.serviceAreas} 등 지역 기업과 기관의 이야기를 기사로 정리해 전하는 진사이트 매거진입니다. 지역 지면별로 최신 기사를 모아 봅니다.`;
+const MAGAZINE_TITLE = '진사이트 매거진 · 지역 기업 이야기';
+/** 메타 설명이자 화면 제목 아래 소개글 */
+const MAGAZINE_DESCRIPTION = `${siteConfig.identity.serviceAreas} 등 지역 기업과 기관의 이야기를 기사로 정리해 전하는 진사이트 매거진입니다. 지역 지면별 최신 기사를 모았고, 기사 속 기업은 기업 프로필로 이어집니다.`;
 
 export const metadata: Metadata = {
     title: { absolute: MAGAZINE_TITLE },
@@ -106,19 +107,14 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                             {isSearchMode ? `"${keyword}" 검색` : '진사이트 매거진'}
                         </h1>
                         {!isSearchMode && (
-                            <p className="mt-1.5 text-[16px] sm:text-[20px] font-bold text-zi-text-sub">로컬 비즈니스 허브</p>
+                            <p className="mt-2 max-w-2xl text-body-md text-zi-on-surface-variant break-keep">{MAGAZINE_DESCRIPTION}</p>
                         )}
                     </div>
-                    {isSearchMode ? (
+                    {/* 소개글은 제목 아래 한 곳에만 (오른쪽 중복 문구 제거) */}
+                    {isSearchMode && (
                         <Link href="/magazine" className="text-sm font-semibold text-zi-brand hover:text-zi-brand-hover underline underline-offset-4">
                             전체 기사 보기
                         </Link>
-                    ) : (
-                        <div className="hidden text-right md:block">
-                            <p className="max-w-sm text-body-md font-body-md text-zi-on-surface-variant leading-relaxed break-keep [text-wrap:balance]">
-                                지역 기업과 기관의 이야기를 기사로 정리해 전합니다.
-                            </p>
-                        </div>
                     )}
                 </div>
 

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import MagazinePostDetail from '@/components/public/magazine/MagazinePostDetail';
-import { buildArticlePublisherJsonLd, SITE_BASE_URL, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
+import { buildArticlePublisherJsonLd, pageTitle, SITE_BASE_URL, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
+import { articleDescriptionSources, fitDescription } from '@/lib/meta-text';
 
 
 export const revalidate = 3600; // 1시간마다 ISR 재생성
@@ -72,24 +73,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     const categoryLabel = magazineCategoryLabel(post.category);
     // 기사 제목만 사용 (분류명을 ' - '로 붙이면 제목 속 하이픈과 겹쳐 구분자가 반복됨).
-    // <title>은 루트 template이 '| 진사이트'를 붙이고, template이 적용되지 않는 OG/트위터에는 직접 붙임
+    // <title>은 루트 template이 '| 진사이트'를 붙이고('진사이트'로 시작하면 생략), og:title은 꼬리 없이 같은 제목
     const title = post.title;
-    const socialTitle = `${post.title} | 진사이트`;
 
-    let description = post.summary || '';
-    if (!description) {
-        try {
-            if (post.content.trim().startsWith('{')) {
-                const parsed = JSON.parse(post.content);
-                description = parsed.lead?.slice(0, 160) || '';
-            }
-        } catch {}
-        if (!description && !post.content.trim().startsWith('{')) {
-            description = post.content.slice(0, 160).trim();
-        }
-        if (!description) description = `${post.title} — 진사이트 매거진 기사`;
-    }
-    description = description.replace(/\*\*/g, '').replace(/\*\{.*?\}\*/g, '').slice(0, 160);
+    // 설명: 부제(요약) → 리드 → 본문 순, 80~110자 문장 경계 (src/lib/meta-text.ts)
+    const description =
+        fitDescription(articleDescriptionSources(post.summary, post.content)) || `${post.title} — 진사이트 매거진 기사`;
 
     const ogImage = post.thumbnailUrl || `${baseUrl}/img/zinsight_icon.png`;
     // 화면 배지와 동일한 소스로 article:tag 다중 출력
@@ -103,10 +92,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ].filter((v, i, arr) => v && arr.indexOf(v) === i); // 중복 제거
 
     return {
-        title,
+        title: pageTitle(title),
         description,
-        // 포스트별 동적 키워드
-        keywords: tags,
         alternates: {
             canonical: `${baseUrl}/magazine/tech-marketing/${post.slug}`,
         },
@@ -115,7 +102,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             follow: post.status === 'PUBLISHED',
         },
         openGraph: {
-            title: socialTitle,
+            title,
             description,
             type: 'article',
             url: `${baseUrl}/magazine/tech-marketing/${post.slug}`,
@@ -130,7 +117,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         },
         twitter: {
             card: 'summary_large_image',
-            title: socialTitle,
+            title,
             description,
             images: [ogImage],
         },

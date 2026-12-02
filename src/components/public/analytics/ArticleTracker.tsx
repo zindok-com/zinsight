@@ -111,11 +111,13 @@ export function ArticleTracker({ postId, slug, category, region }: ArticleTracke
 
 interface OrganizationTrackerProps {
     orgId: number;
+    /** 조직명 (방문 기록 대상 이름. 페이지 제목 형식과 무관하게 정확한 이름을 남김) */
+    name?: string | null;
     slug?: string | null;
     region?: string | null;
 }
 
-export function OrganizationTracker({ orgId, slug, region }: OrganizationTrackerProps) {
+export function OrganizationTracker({ orgId, name, slug, region }: OrganizationTrackerProps) {
     // 1. organization_profile_view: 조직 프로필 진입 시 발생 + B2B 기관 IP 역추적 로깅
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -123,7 +125,7 @@ export function OrganizationTracker({ orgId, slug, region }: OrganizationTracker
                 pagePath: window.location.pathname,
                 pageType: 'radar',
                 targetId: orgId,
-                targetName: document.title.replace(/\s*기업 (?:분석 )?프로필.*$/i, '').replace(/\s*\|\s*진사이트.*$/i, '').trim() || slug || String(orgId),
+                targetName: name?.trim() || slug || String(orgId),
                 referrer: document.referrer || null,
             }).catch(() => {});
         }
@@ -133,7 +135,7 @@ export function OrganizationTracker({ orgId, slug, region }: OrganizationTracker
             organization_slug: slug || String(orgId),
             organization_region: region ?? 'none',
         });
-    }, [orgId, slug, region]);
+    }, [orgId, name, slug, region]);
 
     // 2. 이벤트 위임: 조직 프로필 내 링크 클릭 감지 (연관 기사 이동 및 아웃바운드)
     useEffect(() => {

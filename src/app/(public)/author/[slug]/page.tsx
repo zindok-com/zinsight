@@ -5,7 +5,7 @@ import { cardImageSrc } from '@/lib/image-variants';
 import { ArrowLeft, BookOpen, Calendar, ChevronRight } from 'lucide-react';
 import { getPublicAuthorBySlug } from '@/actions/admin/author-actions';
 import { Metadata } from 'next';
-import { buildSocialMetadata, getMagazinePostPath, toAbsoluteUrl } from '@/lib/site';
+import { buildSocialMetadata, getMagazinePostPath, pageTitle, toAbsoluteUrl } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const description = author.bio || `${author.name} 에디터가 작성한 진사이트 매거진 기사 목록입니다.`;
 
     return {
-        title,
+        title: pageTitle(title),
         description,
         alternates: { canonical: toAbsoluteUrl(`/author/${slug}`) },
         ...buildSocialMetadata({

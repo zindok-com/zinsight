@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     metadataBase: new URL(baseUrl),
     title: {
         template: `%s | ${brand.name}`,
+        // 홈 제목. '진사이트'로 시작하는 제목은 각 페이지에서 absolute로 꼬리 생략(lib/site pageTitle)
         default: identity.defaultTitle,
     },
     description: SITE_DESCRIPTION,
-    keywords: identity.keywords,
     authors: [{ name: `${brand.name} 편집부` }],
     creator: brand.name,
     publisher: brand.name,

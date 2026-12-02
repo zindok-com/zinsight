@@ -15,6 +15,7 @@ import { RadarSearchBar } from '@/components/public/company-profile/RadarSearchB
 import { RadarCompanyList } from '@/components/public/company-profile/RadarCompanyList';
 // import { AeoLeadMagnetBanner } from '@/components/public/aeo/AeoLeadMagnetBanner';
 import { buildSocialMetadata } from '@/lib/site';
+import { getServiceAreaLabel } from '@/lib/public-organization';
 import { siteConfig } from '@/config/site';
 import { parseRadarSort } from '@/lib/radar';
 
@@ -44,7 +45,7 @@ export async function generateMetadata({
 
     if (query) {
         const title = `"${query}" 관련 기업 프로필`;
-        const description = `진사이트 기업 프로필에서 "${query}"와 관련된 지역 기업·기관 프로필을 모았습니다.`;
+        const description = `진사이트 기업 프로필에서 "${query}"와 관련된 지역 기업 프로필을 모았습니다.`;
         return {
             title,
             description,
@@ -57,8 +58,10 @@ export async function generateMetadata({
         };
     }
 
-    // 목록 제목·설명은 src/config/site.ts radarList (사실 그대로의 표현)
-    const { title, description } = siteConfig.radarList;
+    // 목록 제목·설명은 src/config/site.ts radarList. 지역 표기는 활성 지역에서 만든다
+    const areas = await getServiceAreaLabel(siteConfig.identity.serviceAreas);
+    const title = siteConfig.radarList.title(areas);
+    const description = siteConfig.radarList.description(areas);
     return {
         title,
         description,
@@ -96,7 +99,7 @@ export default async function CompaniesPage({
     const isInitialState = !selectedRegionId && !selectedEntityType && !searchQuery;
 
     // 데이터 페칭
-    const [regions, totalStats, entityTypes, { companies, total, totalPages }] = await Promise.all([
+    const [regions, totalStats, entityTypes, { companies, total, totalPages }, areas] = await Promise.all([
         getRadarRegions(),
         getRadarTotalStats(),
         getRadarEntityTypes(),
@@ -110,6 +113,7 @@ export default async function CompaniesPage({
             currentPage,
             pageSize
         ),
+        getServiceAreaLabel(siteConfig.identity.serviceAreas),
     ]);
 
     return (
@@ -132,6 +136,7 @@ export default async function CompaniesPage({
                     currentSort={sort}
                     total={total}
                     showSort={totalStats.totalCompanies > SORT_UI_MIN_COMPANIES}
+                    intro={siteConfig.radarList.description(areas)}
                 />
 
                 {/* ── 조직 목록 카드 리스트 (클라이언트 컴포넌트) ── */}

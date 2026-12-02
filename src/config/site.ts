@@ -108,13 +108,13 @@ export const siteConfig = {
             '기업 이야기를 기사와 프로필로 정리해, 검색과 AI가 회사를 정확히 소개하도록 돕습니다.',
         metaDescription:
             '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 기사와 기업 프로필로 검색과 AI 답변에 회사가 정확히 소개되도록 돕습니다. 진독(ZINDOK)이 운영합니다.',
-        defaultTitle: '진사이트 | AI가 가장 먼저 찾는 기업으로 만듭니다',
-        ogTitle: '진사이트 | AI가 가장 먼저 찾는 기업으로 만듭니다',
+        /** 홈 제목 (진사이트로 시작하므로 꼬리 없이 absolute). 루트 default·og:title 공통 */
+        defaultTitle: '진사이트 · 지역 기업을 취재하고 소개하는 기업 미디어',
+        ogTitle: '진사이트 · 지역 기업을 취재하고 소개하는 기업 미디어',
         ogDescription:
             '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 기사와 기업 프로필로 검색과 AI 답변에 회사가 정확히 소개되도록 돕습니다. 진독(ZINDOK)이 운영합니다.',
         footerIntro: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진독(ZINDOK)이 운영합니다.',
         magazineIntro: '지역 기업과 기관의 이야기를 기사로 정리해 전합니다.',
-        keywords: ['진사이트', 'zinsight', '진독', 'zindok', '기업 프로필', '지역 기업', '기업 미디어', 'AEO', 'SEO', 'GEO'],
     },
 
     /** 진사이트 자체 기업 등록·제휴 문의 (푸터·프로필·카드 하단). 고객사 '문의하기'와 별개 */
@@ -141,16 +141,20 @@ export const siteConfig = {
 
     /** 기업 프로필 */
     radarProfile: {
-        /** 프로필 제목 꼬리 ('{회사}: {지역} {키워드} 기업 프로필'). 바꾸면 ArticleTracker가 제목에서 떼어 내는 문구도 함께 바뀜 */
+        /** 프로필 이름 꼬리 (JSON-LD ProfilePage name '{회사} 기업 프로필'). <title> 규칙은 src/lib/company-profile-meta.ts */
         titleSuffix: '기업 프로필',
         /** 헤더에 보일 공식 채널 수 (대표 홈페이지 포함, 소개자료 제외). 저장 개수 제한은 아님 */
         headerChannelCount: 3,
     },
 
-    /** 기업 프로필 목록 (검색어 없는 기본 화면) */
+    /**
+     * 기업 프로필 목록 (검색어 없는 기본 화면). areas는 운영 중인 지역(활성 지역)에서 만든 '안양·광명·의왕' 형태.
+     * description은 화면 제목 아래 소개글로도 그대로 쓴다
+     */
     radarList: {
-        title: `${SERVICE_AREAS} 기업·기관 프로필`,
-        description: `${SERVICE_AREAS} 기업과 기관의 사업 소개, 제품·서비스, 최근 기사를 프로필로 정리했습니다.`,
+        title: (areas: string) => `${areas} 기업 프로필`,
+        description: (areas: string) =>
+            `${areas}의 기업과 기관을 정리한 진사이트 기업 프로필입니다. 회사 개요와 제품, 최신 소식을 확인할 수 있습니다.`,
     },
 
     /** 새 페이지 공개 여부: false인 동안 noindex·sitemap 제외·메뉴 숨김 */
@@ -165,7 +169,7 @@ export const siteConfig = {
      */
     about: {
         identity: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.',
-        metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필, 운영사 진독(ZINDOK)을 소개합니다.',
+        metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필이 하는 일, 걸어온 길, 운영사 진독(ZINDOK)을 소개합니다.',
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
         showEditorial: false,
         /** 편집 원칙 (초안). {correctionEmail}은 company.correctionEmail로 바뀜 */

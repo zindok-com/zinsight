@@ -8,6 +8,7 @@ import {
     buildSiteOrganizationJsonLd,
     buildSocialMetadata,
     buildWebPageId,
+    pageTitle,
     serializeJsonLd,
     SITE_BASE_URL,
     SITE_ORGANIZATION_ID,
@@ -24,14 +25,16 @@ const { brand, company, about, contact } = siteConfig;
 const published = isPagePublished('about');
 
 const title = `${brand.name} 소개`;
+/** <title>·og:title (화면 제목은 title) */
+const metaTitle = `${brand.name} 소개 · 지역 기업 미디어 플랫폼`;
 const description = about.metaDescription;
 
 export const metadata: Metadata = {
-    title,
+    title: pageTitle(metaTitle),
     description,
     alternates: { canonical: PAGE_URL },
     robots: published ? { index: true, follow: true } : { index: false, follow: false },
-    ...buildSocialMetadata({ title, description, path: PATH }),
+    ...buildSocialMetadata({ title: metaTitle, description, path: PATH }),
 };
 
 const SECTIONS = [

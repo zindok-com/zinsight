@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description,
         // 검색 색인 제외 (프로필 페이지가 대표 문서), 링크는 따라가도록 follow
         robots: { index: false, follow: true },
-        openGraph: { title: `${title} | ${siteConfig.brand.name}`, description, type: 'website', siteName: siteConfig.brand.name, locale: 'ko_KR' },
-        twitter: { card: 'summary', title: `${title} | ${siteConfig.brand.name}`, description },
+        openGraph: { title, description, type: 'website', siteName: siteConfig.brand.name, locale: 'ko_KR' },
+        twitter: { card: 'summary', title, description },
     };
 }
 

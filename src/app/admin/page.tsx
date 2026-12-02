@@ -188,7 +188,7 @@ export default async function Home() {
                             <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm shrink-0">1</div>
                             <div>
                                 <h4 className="font-semibold text-sm text-slate-800">지역(지자체) 및 조직 등록</h4>
-                                <p className="text-xs text-muted-foreground mt-1">지역(지자체) 관리 및 조직 관리 메뉴에서 모니터링할 지자체와 기업·기관 프로필을 등록합니다.</p>
+                                <p className="text-xs text-muted-foreground mt-1">지역(지자체) 관리 및 조직 관리 메뉴에서 모니터링할 지자체와 기업 프로필을 등록합니다.</p>
                             </div>
                         </div>
                         <div className="flex p-4 rounded-xl border bg-slate-50/50 items-start gap-4 hover:bg-white hover:shadow-sm transition-all duration-200">

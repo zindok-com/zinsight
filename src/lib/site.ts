@@ -66,10 +66,17 @@ export function getMagazinePostPath(post: {
 }
 
 /**
+ * <title> 값: 제목이 사이트 이름('진사이트')으로 시작하면 루트 template의 ' | 진사이트' 꼬리를 생략(absolute).
+ */
+export function pageTitle(title: string): Metadata['title'] {
+    return title.startsWith(SITE_NAME) ? { absolute: title } : title;
+}
+
+/**
  * 페이지별 OG/트위터 메타데이터 생성.
  * 페이지가 openGraph/twitter를 지정하지 않으면 루트 레이아웃의 홈 제목이 그대로 노출되므로,
  * 목록·허브·정적 페이지는 이 헬퍼로 지정합니다.
- * <title>과 달리 OG/트위터에는 루트 template이 적용되지 않아 '| 진사이트'를 직접 붙입니다.
+ * og:title은 꼬리('| 진사이트') 없이 페이지 제목 그대로 씁니다 (사이트 이름은 og:site_name).
  */
 export function buildSocialMetadata({
     title,
@@ -84,7 +91,7 @@ export function buildSocialMetadata({
     type?: 'website' | 'profile';
     image?: { url: string; width?: number; height?: number; alt?: string };
 }): Pick<Metadata, 'openGraph' | 'twitter'> {
-    const socialTitle = `${title} | ${SITE_NAME}`;
+    const socialTitle = title;
     const ogImage = image ?? { url: siteConfig.brand.logoPath, alt: SITE_NAME };
     return {
         openGraph: {

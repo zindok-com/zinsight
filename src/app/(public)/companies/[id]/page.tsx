@@ -31,15 +31,9 @@ import {
     parsePostalAddress,
     parseCleanStringArray,
     extractFirstParagraph,
+    pageTitle,
 } from '@/lib/site';
-import {
-    PROFILE_SOCIAL_DESCRIPTION_MAX,
-    buildProfileDescription,
-    buildProfileKeywords,
-    buildProfileSocialTitle,
-    buildProfileTitle,
-    type ProfileMetaInput,
-} from '@/lib/company-profile-meta';
+import { buildProfileDescription, buildProfileTitle, type ProfileMetaInput } from '@/lib/company-profile-meta';
 
 export const revalidate = 3600; // 1시간마다 ISR 재생성 (크롤러 응답 속도 및 캐시 효율 극대화)
 export const dynamicParams = true;
@@ -58,8 +52,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     
     const coreKw = parseKeywords(company.core_keywords);
 
-    // 문구 규칙은 src/lib/company-profile-meta.ts (제목 30자·설명 100자·키워드 5개·OG 설명 80자)
-    // <title>에는 루트 template이 '| 진사이트'를 붙인다
+    // 문구 규칙은 src/lib/company-profile-meta.ts (제목 30자 규칙, 설명 80~110자 문장 경계)
+    // <title>에는 루트 template이 '| 진사이트'를 붙이고, og:title은 꼬리 없이 같은 제목
     const metaInput: ProfileMetaInput = {
         companyName: company.company_name,
         regionName: company.region?.name,
@@ -70,17 +64,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
     const title = buildProfileTitle(metaInput);
     const description = buildProfileDescription(metaInput);
-    const socialTitle = buildProfileSocialTitle(metaInput);
-    const socialDescription = buildProfileDescription(metaInput, PROFILE_SOCIAL_DESCRIPTION_MAX);
 
     return {
-        title,
+        title: pageTitle(title),
         description,
-        keywords: buildProfileKeywords(metaInput),
         alternates: { canonical: url },
         openGraph: {
-            title: socialTitle,
-            description: socialDescription,
+            title,
+            description,
             type: 'profile',
             url,
             siteName: '진사이트',
@@ -88,8 +79,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         },
         twitter: {
             card: 'summary_large_image',
-            title: socialTitle,
-            description: socialDescription,
+            title,
+            description,
             images: [`${SITE_BASE_URL}/img/zinsight_icon.png`]
         }
     };
@@ -360,6 +351,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
             {/* GA4 조직 프로필 뷰 및 아웃바운드 링크 트래커 */}
             <OrganizationTracker
                 orgId={company.id}
+                name={company.company_name}
                 slug={company.slug || String(company.id)}
                 region={company.region?.name ?? null}
             />

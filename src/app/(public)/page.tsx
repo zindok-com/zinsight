@@ -10,6 +10,8 @@ import { siteConfig } from '@/config/site';
 export const revalidate = 3600; // 1시간마다 ISR 재생성 (force-dynamic 제거 → 구글봇이 안정적으로 캐시된 HTML 수집 가능)
 
 export const metadata: Metadata = {
+    title: { absolute: siteConfig.identity.defaultTitle },
+    description: SITE_DESCRIPTION,
     alternates: {
         canonical: SITE_BASE_URL,
     },

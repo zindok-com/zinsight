@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getZinsightNewsPosts } from '@/actions/public/magazine-actions';
 import { cardImageSrc } from '@/lib/image-variants';
-import { buildSocialMetadata, getMagazinePostPath, SITE_BASE_URL } from '@/lib/site';
+import { buildSocialMetadata, getMagazinePostPath, pageTitle, SITE_BASE_URL } from '@/lib/site';
 import { formatMagazineDate } from '@/lib/magazine-date';
 
 /**
@@ -14,10 +14,11 @@ import { formatMagazineDate } from '@/lib/magazine-date';
 export const revalidate = 1800;
 
 const TITLE = '진사이트 소식';
-const DESCRIPTION = '진사이트 서비스 소개와 운영 소식을 전합니다.';
+/** 메타 설명이자 화면 제목 아래 소개글 */
+const DESCRIPTION = '진사이트와 운영사 진독(ZINDOK)의 소식을 전합니다. 서비스 업데이트와 새 기능 안내, 기관·기업과 맺은 협약 소식을 최근 글부터 한곳에 모았습니다.';
 
 export const metadata: Metadata = {
-    title: TITLE,
+    title: pageTitle(TITLE),
     description: DESCRIPTION,
     alternates: { canonical: `${SITE_BASE_URL}/magazine/news` },
     ...buildSocialMetadata({ title: TITLE, description: DESCRIPTION, path: '/magazine/news' }),

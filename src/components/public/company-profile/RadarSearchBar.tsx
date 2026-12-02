@@ -16,6 +16,8 @@ interface RadarSearchBarProps {
     total: number;
     /** 조직 수가 적으면 정렬 UI를 숨김 */
     showSort: boolean;
+    /** 제목 아래 소개글 (목록 메타 설명과 같은 문장) */
+    intro: string;
 }
 
 /**
@@ -31,6 +33,7 @@ export function RadarSearchBar({
     currentSort,
     total,
     showSort,
+    intro,
 }: RadarSearchBarProps) {
     const router = useRouter();
     const formRef = useRef<HTMLFormElement>(null);
@@ -71,9 +74,9 @@ export function RadarSearchBar({
         <div className="mb-5 sm:mb-6">
             <div className="mb-4">
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zi-primary break-keep">
-                    지역 기업·기관 프로필을 찾아보세요
+                    지역 기업 프로필을 찾아보세요
                 </h1>
-                <p className="mt-1 text-sm text-zi-text-sub">관내 기업·기관을 지역별로 탐색하세요</p>
+                <p className="mt-1 text-sm text-zi-text-sub break-keep">{intro}</p>
             </div>
 
             <form

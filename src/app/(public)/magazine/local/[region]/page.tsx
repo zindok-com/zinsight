@@ -7,6 +7,12 @@ import RegionHubClient from './RegionHubClient';
 import { Building2 } from 'lucide-react';
 import { buildSocialMetadata } from '@/lib/site';
 
+/** 지역 지면 제목 (꼬리 없이 absolute) */
+const regionTitle = (name: string) => `${name} 기업 소식 | 진사이트 매거진`;
+/** 메타 설명이자 화면 제목 아래 소개글 */
+const regionDescription = (name: string) =>
+    `진사이트 매거진 ${name} 지면입니다. ${name} 기업과 기관을 취재한 기사와 지원사업 소식을 모아, 지역 기업의 최근 소식을 한곳에서 볼 수 있습니다.`;
+
 export const revalidate = 1800; // 30분마다 ISR 재생성
 export const dynamicParams = true;
 
@@ -51,12 +57,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         };
     }
 
-    const title = `${region.name} 지면: 지역 기업·기관 소식`;
-    const description = `진사이트 매거진 ${region.name} 지면입니다. ${region.name} 기업과 기관을 취재한 기사와 지원사업 소식을 모았습니다.`;
+    const title = regionTitle(region.name);
+    const description = regionDescription(region.name);
     const path = `/magazine/local/${regionSlug}`;
 
     return {
-        title,
+        title: { absolute: title },
         description,
         alternates: {
             canonical: `${baseUrl}${path}`,
@@ -103,11 +109,8 @@ export default async function LocalRegionPage({ params }: PageProps) {
                         <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary uppercase tracking-tighter">
                             {region.name} 지면
                         </h1>
-                    </div>
-                    <div className="max-w-md text-right hidden md:block">
-                        <p className="text-xs text-zi-on-surface-variant leading-relaxed break-keep [text-wrap:balance]">
-                            진사이트 매거진이 {region.name} 기업과 기관을<br />
-                            취재해 전하는 지면입니다.
+                        <p className="mt-2 max-w-2xl text-body-md text-zi-on-surface-variant break-keep">
+                            {regionDescription(region.name)}
                         </p>
                     </div>
                 </div>
