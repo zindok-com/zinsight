@@ -2,16 +2,19 @@
 갱신: 2026-12-03 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
-기업 프로필 메타 정리(길이 규칙·구조화 데이터 오류 수정) — 커밋 완료, push는 사용자 승인 대기.
-매거진 리드·클로징 작업은 push 완료, 배포 후 운영 확인 남음.
+사이트 메타데이터 최종 형식 적용 — 커밋 완료, push는 사용자 승인 대기.
+매거진 리드·클로징, 프로필 메타 1차(1744d15)는 push 완료, 배포 후 운영 확인 남음.
 
 ## 현재 상태
-- 완료·커밋(push 전): 기업 프로필 메타 길이 정리 + 구조화 데이터 수정
-  - 규칙은 src/lib/company-profile-meta.ts: 제목 "{조직명} 기업 프로필", "{조직명}: {지역} {핵심키워드} 기업 프로필"이 30자 이하면 그쪽(꼬리 '| 진사이트' 제외 글자 수, 별칭 제외)
-  - 설명 100자·OG 설명 80자, 문장 경계에서 자름(첫 문장 혼자 넘치면 단어 경계 + …). 소개 없으면 자동 문장. keywords 최대 5개
-  - BreadcrumbList 지역 단계 ?regionId=, 지역 없으면 생략 / founder 제거 / 주소 시·도 경기도 기본값 제거
-  - sitemap과 상세 조회가 PUBLIC_ORGANIZATION_WHERE(src/lib/public-organization.ts) 공유. 지금은 공개·숨김 필드가 없어 조건 없음(전체)
-  - 확인: 개발 DB 5곳 전후 비교, Rich Results Test(예스넷 코드) 오류 0, pnpm build 통과
+- 완료·커밋(push 전): 메타데이터 최종 형식
+  - 설명 규칙 src/lib/meta-text.ts fitDescription: 80~110자 문장 경계, 출처 순서대로 이어 붙임. 기사는 요약(summary, 부제 필드 없음) → 리드 → 본문
+  - 프로필 제목 src/lib/company-profile-meta.ts: "{조직명} · {지역 짧은 이름} 기업 프로필", 30자 이하면 핵심키워드 추가, 지역 없으면 "{조직명} 기업 프로필"
+  - '진사이트'로 시작하는 제목은 pageTitle()(src/lib/site.ts)로 absolute. og:title은 꼬리 없음(buildSocialMetadata). keywords meta 전부 제거
+  - /companies 제목·설명의 지역 표기는 활성 지역 id 순(getServiceAreaLabel, src/lib/public-organization.ts). 개발 DB는 안양·의왕만 있음
+  - 목록·지면 제목 아래 소개글 = 메타 설명과 같은 문장 (/companies, /magazine, 지역 지면, /magazine/news)
+  - data-nosnippet: 상단 header, 모바일 메뉴 드로어, 매거진 하위 메뉴 nav, footer
+  - 조직 방문 기록 이름은 페이지 제목 파싱 대신 OrganizationTracker name prop
+- 완료·push: 기업 프로필 메타 1차 + 구조화 데이터 수정 (1744d15) — BreadcrumbList ?regionId=, founder 제거, 경기도 기본값 제거, sitemap 조건 공유
 - 완료·push: 리드 요약 블록 스타일 + 클로징 강조 옵션 (82e03b1)
   - 리드: 굵게 700, 17/18px, 줄간격 1.6, 남색 글자, 왼쪽 3px 남색 막대, 아래 #E3E9F3 구분선(after). 기존 <p>에 클래스만, 기울임 없음
   - 클로징 강조(기본 꺼짐): 연한 파란 배경(chip 60%) + 옅은 브랜드색 테두리 + 위 3px 브랜드색 선 + 안쪽 여백 (cfb07d9에서 진하게 조정). 편집 화면 클로징 아래 '클로징 강조' 체크박스
@@ -21,7 +24,7 @@
 - 완료·push: 미리보기와 공개 기사 본문 공용 렌더러 통일 (0acfc8b)
 
 ## 다음 할 일 (우선순위 순)
-0. 기업 프로필 메타 커밋 push(사용자 승인 후). 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
+0. 메타데이터 최종 형식 커밋 push(사용자 승인 후). 운영에서 /companies 제목이 안양·광명·의왕 순으로 나오는지 확인(지역 id 순, 추정). 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
 1. cfb07d9·82e03b1·0acfc8b 배포 후 운영 확인: 리드 새 모양, 클로징 기본(점선) 그대로인지
 2. 편집기에서 '클로징 강조' 켜고 실제 저장 → 공개 화면 반영 확인 (저장 경로는 아직 미테스트)
 3. (확인 필요) 연관 조직 없는 기사는 공개 페이지 xl에서 본문이 1104px까지 넓어짐(코드상 계산, 화면 미확인)
