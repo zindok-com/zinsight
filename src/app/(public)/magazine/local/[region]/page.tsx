@@ -6,12 +6,15 @@ import { getLocalPosts } from '@/actions/public/magazine-actions';
 import RegionHubClient from './RegionHubClient';
 import { Building2 } from 'lucide-react';
 import { buildSocialMetadata } from '@/lib/site';
+import { shortRegionName } from '@/lib/company-profile-meta';
 
-/** 지역 지면 제목 (꼬리 없이 absolute) */
-const regionTitle = (name: string) => `${name} 기업 소식 | 진사이트 매거진`;
+/** 지역 지면 제목 (꼬리 없이 absolute). 지역은 짧은 이름 (안양시 → 안양) */
+const regionTitle = (name: string) => `${shortRegionName(name)} 기업 소식 | 진사이트 매거진`;
 /** 메타 설명이자 화면 제목 아래 소개글 */
-const regionDescription = (name: string) =>
-    `진사이트 매거진 ${name} 지면입니다. ${name} 기업과 기관을 취재한 기사와 지원사업 소식을 모아, 지역 기업의 최근 소식을 한곳에서 볼 수 있습니다.`;
+const regionDescription = (name: string) => {
+    const n = shortRegionName(name);
+    return `진사이트 매거진 ${n} 지면입니다. ${n} 기업과 기관을 취재한 기사와 지원사업 소식을 모아, 지역 기업의 최근 소식을 한곳에서 볼 수 있습니다.`;
+};
 
 export const revalidate = 1800; // 30분마다 ISR 재생성
 export const dynamicParams = true;
@@ -107,7 +110,7 @@ export default async function LocalRegionPage({ params }: PageProps) {
                             <Building2 className="w-4 h-4" /> {region.name} 기업·기관 소식과 지원 정보
                         </span>
                         <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary uppercase tracking-tighter">
-                            {region.name} 지면
+                            {shortRegionName(region.name)} 지면
                         </h1>
                         <p className="mt-2 max-w-2xl text-body-md text-zi-on-surface-variant break-keep">
                             {regionDescription(region.name)}

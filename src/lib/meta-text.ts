@@ -1,11 +1,11 @@
 /**
  * 검색·공유용 설명(description) 문구 공통 규칙. 외부 의존성 없는 순수 함수 (비교 스크립트에서도 그대로 씀).
- * - 80~110자, 문장 경계에서 자른다 (문장 중간에서 끊지 않음)
- * - 앞 출처(예: 요약 → 리드 → 본문)부터 문장을 이어 붙이고, 80자에 못 미치면 다음 출처 문장을 더한다
+ * - 110자 이내, 문장 경계에서 자른다 (문장 중간에서 끊지 않음). 하한은 두지 않는다
+ * - 앞 출처(예: 요약 → 리드 → 본문)부터 본다. 한 출처에서 110자 안에 들어가는 문장을 앞에서부터 이어 붙이고,
+ *   그 출처에서 한 문장도 못 얻을 때만 다음 출처로 넘어간다
  * - 첫 문장 하나가 110자를 넘을 때만 단어 경계에서 자르고 "…"를 붙인다
  */
 
-export const DESCRIPTION_MIN = 80;
 export const DESCRIPTION_MAX = 110;
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -64,20 +64,20 @@ export function articleDescriptionSources(summary: string | null | undefined, co
 
 export function fitDescription(
     sources: Array<string | null | undefined>,
-    { min = DESCRIPTION_MIN, max = DESCRIPTION_MAX }: { min?: number; max?: number } = {}
+    { max = DESCRIPTION_MAX }: { max?: number } = {}
 ): string {
     const lists = sources.map((s) => splitSentences(stripInlineMarkup(s))).filter((l) => l.length > 0);
     if (lists.length === 0) return '';
 
-    let out = '';
     for (const sentences of lists) {
+        let out = '';
         for (const s of sentences) {
-            if (out.includes(s)) continue; // 요약과 리드가 같은 문장일 때 반복하지 않음
+            if (out.includes(s)) continue; // 같은 문장 반복 방지
             const next = out ? `${out} ${s}` : s;
             if (next.length > max) break;
             out = next;
         }
-        if (out.length >= min) return out;
+        if (out) return out;
     }
-    return out || cutLongSentence(lists[0][0], max);
+    return cutLongSentence(lists[0][0], max);
 }

@@ -52,10 +52,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     
     const coreKw = parseKeywords(company.core_keywords);
 
-    // 문구 규칙은 src/lib/company-profile-meta.ts (제목 30자 규칙, 설명 80~110자 문장 경계)
+    // 문구 규칙은 src/lib/company-profile-meta.ts (제목 "조직명(별칭) 기업 프로필", 설명 110자 이내 문장 경계)
     // <title>에는 루트 template이 '| 진사이트'를 붙이고, og:title은 꼬리 없이 같은 제목
     const metaInput: ProfileMetaInput = {
         companyName: company.company_name,
+        aliases: parseAliases(company.aliases),
         regionName: company.region?.name,
         entityType: company.entity_type,
         businessSummary: company.business_summary,

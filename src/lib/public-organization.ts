@@ -16,17 +16,23 @@ export function publicOrganizationPath(org: { id: number; slug: string | null })
 }
 
 /**
- * 운영 지역 표기 '안양·광명·의왕': 활성 지역(regions.is_active)의 짧은 이름을 등록 순(id)으로 잇는다.
- * 하드코딩하지 않고 지역을 켜고 끄면 목록 제목·설명이 따라 바뀐다. 조회 실패 시 config의 serviceAreas
+ * 운영 지역 표기 '안양·의왕': 공개 조직이 1곳 이상인 활성 지역의 짧은 이름을 공개 조직 수 많은 순(같으면 등록 순)으로 잇는다.
+ * 조직이 0곳인 지역은 뺀다. 조회 실패·결과 없음이면 config의 serviceAreas
  */
 export const getServiceAreaLabel = cache(async (fallback: string): Promise<string> => {
     try {
-        const regions = await prisma.region.findMany({
-            where: { isActive: true },
-            select: { name: true },
-            orderBy: { id: 'asc' },
-        });
-        const label = regions.map((r) => shortRegionName(r.name)).filter(Boolean).join('·');
+        const [counts, regions] = await Promise.all([
+            prisma.organization.groupBy({ by: ['region_id'], where: PUBLIC_ORGANIZATION_WHERE, _count: { _all: true } }),
+            prisma.region.findMany({ where: { isActive: true }, select: { id: true, name: true } }),
+        ]);
+        const countOf = new Map(counts.map((c) => [c.region_id, c._count._all]));
+        const label = regions
+            .map((r) => ({ ...r, n: countOf.get(r.id) ?? 0 }))
+            .filter((r) => r.n > 0)
+            .sort((a, b) => b.n - a.n || a.id - b.id)
+            .map((r) => shortRegionName(r.name))
+            .filter(Boolean)
+            .join('·');
         return label || fallback;
     } catch {
         return fallback;

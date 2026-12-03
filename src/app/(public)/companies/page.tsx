@@ -58,7 +58,7 @@ export async function generateMetadata({
         };
     }
 
-    // 목록 제목·설명은 src/config/site.ts radarList. 지역 표기는 활성 지역에서 만든다
+    // 목록 제목(=화면 h1)·설명은 src/config/site.ts radarList. 지역 표기는 공개 조직이 있는 지역을 조직 수 많은 순으로
     const areas = await getServiceAreaLabel(siteConfig.identity.serviceAreas);
     const title = siteConfig.radarList.title(areas);
     const description = siteConfig.radarList.description(areas);
@@ -136,6 +136,7 @@ export default async function CompaniesPage({
                     currentSort={sort}
                     total={total}
                     showSort={totalStats.totalCompanies > SORT_UI_MIN_COMPANIES}
+                    heading={siteConfig.radarList.title(areas)}
                     intro={siteConfig.radarList.description(areas)}
                 />
 
