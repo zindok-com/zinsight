@@ -2,15 +2,18 @@
 갱신: 2026-12-03 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
-사이트 메타데이터 최종 형식 적용 — 커밋 완료, push는 사용자 승인 대기.
+사이트 메타데이터 최종 형식 적용 + 프로필 제목·지역 표기 조정 — 커밋 완료, push는 사용자 승인 대기(두 번 모두 한 번에).
 매거진 리드·클로징, 프로필 메타 1차(1744d15)는 push 완료, 배포 후 운영 확인 남음.
 
 ## 현재 상태
-- 완료·커밋(push 전): 메타데이터 최종 형식
-  - 설명 규칙 src/lib/meta-text.ts fitDescription: 80~110자 문장 경계, 출처 순서대로 이어 붙임. 기사는 요약(summary, 부제 필드 없음) → 리드 → 본문
-  - 프로필 제목 src/lib/company-profile-meta.ts: "{조직명} · {지역 짧은 이름} 기업 프로필", 30자 이하면 핵심키워드 추가, 지역 없으면 "{조직명} 기업 프로필"
+- 완료·커밋(push 전): 프로필 제목·지역 표기 조정 (058e492 뒤 작업 커밋)
+  - 프로필 제목 "{조직명}({별칭}) 기업 프로필"(pickTitleAlias: 법인 표기만 다른 별칭 제외, 조직명 20자 초과 시 생략). 지역·핵심키워드 뺌
+  - 자동 설명 지역은 짧은 이름, 대학=교육기관·교육/공공/협회/재단=기관
+  - 설명 80자 하한 삭제: 한 출처에서 110자까지 문장을 붙이고, 못 얻을 때만 다음 출처
+  - /companies 제목=h1, 지역은 공개 조직 수 많은 순·0곳 제외(getServiceAreaLabel). 지역 지면 제목·소개·h1 짧은 이름
+- 완료·커밋(push 전): 메타데이터 최종 형식 (058e492)
+  - 설명 규칙 src/lib/meta-text.ts fitDescription: 110자 문장 경계. 기사는 요약(summary, 부제 필드 없음) → 리드 → 본문
   - '진사이트'로 시작하는 제목은 pageTitle()(src/lib/site.ts)로 absolute. og:title은 꼬리 없음(buildSocialMetadata). keywords meta 전부 제거
-  - /companies 제목·설명의 지역 표기는 활성 지역 id 순(getServiceAreaLabel, src/lib/public-organization.ts). 개발 DB는 안양·의왕만 있음
   - 목록·지면 제목 아래 소개글 = 메타 설명과 같은 문장 (/companies, /magazine, 지역 지면, /magazine/news)
   - data-nosnippet: 상단 header, 모바일 메뉴 드로어, 매거진 하위 메뉴 nav, footer
   - 조직 방문 기록 이름은 페이지 제목 파싱 대신 OrganizationTracker name prop
@@ -24,7 +27,7 @@
 - 완료·push: 미리보기와 공개 기사 본문 공용 렌더러 통일 (0acfc8b)
 
 ## 다음 할 일 (우선순위 순)
-0. 메타데이터 최종 형식 커밋 push(사용자 승인 후). 운영에서 /companies 제목이 안양·광명·의왕 순으로 나오는지 확인(지역 id 순, 추정). 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
+0. 메타 커밋 push(사용자 승인 후). 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
 1. cfb07d9·82e03b1·0acfc8b 배포 후 운영 확인: 리드 새 모양, 클로징 기본(점선) 그대로인지
 2. 편집기에서 '클로징 강조' 켜고 실제 저장 → 공개 화면 반영 확인 (저장 경로는 아직 미테스트)
 3. (확인 필요) 연관 조직 없는 기사는 공개 페이지 xl에서 본문이 1104px까지 넓어짐(코드상 계산, 화면 미확인)
@@ -34,6 +37,7 @@
 7. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
+- 명칭은 "기업 프로필" 유지(진사이트 프로필 안 취소, 사용자 12-03)
 - 리드 위치는 지금처럼 썸네일 아래 유지(사용자, 12-02). 제목 바로 아래로 옮기지 않음
 - 클로징 강조 상자는 연한 파란 배경·테두리·위 3px 선 — 이유: 기사 바탕이 #F6F8FB라 지정색·흰색은 티가 안 남(사용자 요청으로 진하게, 12-02)
 - 클로징 강조 플래그는 DB 컬럼 대신 content JSON — 이유: 마이그레이션 불필요, 서버 액션은 허용 키만 DB로 보냄
