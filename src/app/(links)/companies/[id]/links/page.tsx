@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { id } = await params;
     const data = await getOrgLinkPage(decodeURIComponent(id));
     if (!data) return { title: '링크를 찾을 수 없습니다', robots: { index: false, follow: false } };
-    // 브라우저 제목: '{조직명} {카드 표시 이름} | 진사이트' (카드 이름은 src/config/site.ts card)
-    const title = `${data.name} ${siteConfig.card.displayName}`;
+    // 브라우저 제목·공유 카드 제목 모두 '{조직명} | 진사이트' (template 대신 absolute로 같은 문장)
+    const title = `${data.name} | ${siteConfig.brand.name}`;
     const description = data.tagline ?? `${data.name}의 홈페이지·SNS·소식을 한곳에 모은 ${siteConfig.card.displayName}입니다.`;
     return {
-        title,
+        title: { absolute: title },
         description,
         // 검색 색인 제외 (프로필 페이지가 대표 문서), 링크는 따라가도록 follow
         robots: { index: false, follow: true },
