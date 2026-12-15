@@ -128,12 +128,21 @@ export function OrgAnalyticsClient({ data, orgId, currentPeriod }: Props) {
                         </button>
                     ))}
                 </div>
+                <div className="flex flex-wrap items-center gap-2">
+                <Link
+                    href={`/admin/companies/${orgId}/analytics/report?period=all`}
+                    className="px-4 py-1.5 rounded-full text-sm font-medium border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 transition-colors"
+                    title="프로필·연결 기사·진사이트 카드 통계를 한 문서로 (인쇄 → PDF 저장)"
+                >
+                    🖨️ 통합 리포트 (PDF)
+                </Link>
                 <button
                     onClick={() => setShowReportModal(true)}
                     className="px-4 py-1.5 rounded-full text-sm font-medium border border-indigo-200 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
                 >
                     📄 리포트 생성
                 </button>
+                </div>
             </div>
 
             {/* 요약 카드 */}
