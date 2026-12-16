@@ -72,7 +72,8 @@ export async function getPagePerformance(
                         ],
                     },
                 ],
-                rowLimit: 50,
+                // 기사 묶음은 기사 수 × 주소 변형(옛 경로·www 없는 주소)만큼 행이 생긴다
+                rowLimit: 1000,
             },
         });
         const rows = res.data.rows ?? [];

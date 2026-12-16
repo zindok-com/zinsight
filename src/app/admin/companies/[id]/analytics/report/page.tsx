@@ -260,6 +260,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
     const imageTotal = notes.imageImpressions.profile + notes.imageImpressions.articles;
     const coverageRate = notes.queryCoverage.total > 0 ? notes.queryCoverage.withQuery / notes.queryCoverage.total : null;
     const googleArticleVisits = notes.googleVisits.articles;
+    const googleVisitsTotal = googleArticleVisits + notes.googleVisits.profile;
 
     // 1쪽 '한눈에 보기' 문장 (데이터가 있는 것만)
     const highlights: string[] = [];
@@ -581,13 +582,17 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                 <b>검색 노출</b>은 구글 검색 결과에 보인 횟수(누르지 않아도 1회), <b>조회</b>는 네이버·직접 방문·SNS 등 모든 경로로 페이지를 연
                                 횟수라 서로 다릅니다. 기사 조회 {n(articleTotals.views)}회 중 구글을 거쳐 온 방문은 {n(googleArticleVisits)}회입니다.
                             </li>
+                            {searchClicks !== googleVisitsTotal && (
+                                <li>
+                                    검색 클릭(Search Console {n(searchClicks)}회)과 구글 유입 방문(GA4 {n(googleVisitsTotal)}회)은 집계 도구가 달라 다릅니다
+                                    (이미지·디스커버 유입, 분석 쿠키 거부 등).
+                                </li>
+                            )}
                             <li>
-                                검색 클릭(Search Console {n(searchClicks)}회)과 구글 유입 방문(GA4 {n(googleArticleVisits + notes.googleVisits.profile)}회)은 집계
-                                도구가 달라 다릅니다 (이미지·디스커버 유입, 분석 쿠키 거부 등).
-                            </li>
-                            <li>
-                                구글 이미지 검색 노출 {n(imageTotal)}회(프로필 {n(notes.imageImpressions.profile)}·기사 {n(notes.imageImpressions.articles)})는 웹
-                                검색 노출에 넣지 않았습니다. 검색 수치는 구글 집계가 늦어 {data.gscRange.endDate}까지, 조회는 {data.range.endDate}까지입니다.
+                                {imageTotal > 0 &&
+                                    `구글 이미지 검색 노출 ${n(imageTotal)}회(프로필 ${n(notes.imageImpressions.profile)}·기사 ${n(notes.imageImpressions.articles)})는 웹 검색 노출에 넣지 않았습니다. `}
+                                검색 수치는 구글 집계가 늦어 {data.gscRange.endDate}까지
+                                {period === 'all' ? '(구글은 최근 16개월만 보관)' : ''}, 조회는 {data.range.endDate}까지입니다.
                             </li>
                             <li>
                                 프로필은 프로필 주소(옛 /insight-radar 포함), 기사는 각 기사 주소만 세어 겹치지 않습니다. 조회·유입·지역·기기·링크 이동은 Google
