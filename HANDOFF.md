@@ -1,12 +1,17 @@
 # HANDOFF — zinsight
-갱신: 2026-12-16 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-16 16:50 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
-CMS 리포트 기능 점검·수정 + 조직 통합 리포트 2쪽 확장 — 커밋 완료(2e63dd3), push는 사용자 승인 대기.
-운영 패스키: Vercel Production 환경변수 WEBAUTHN_RP_ID 누락이 원인 → 사용자가 추가·재배포 후 확인 필요.
+조직 통합 리포트(대림대 요청)를 정확·상세하게 — 검색 수치 설명까지 포함한 2쪽 리포트. push 완료, 운영 PDF 인쇄 확인만 남음.
 
 ## 현재 상태
-- 완료·커밋(push 전): CMS 리포트 점검 (2e63dd3)
+- 완료·push: 통합 리포트 검색 수치 정확도·상세도 (878b243, bd4ffff)
+  - 기사별 GSC는 articlePagesScope([slug]) 정확 주소(옛 /magazine/{slug}·www 없는 주소 포함). getPagePerformance에 searchType('web'|'image'), rowLimit 1000
+  - 페이지별 성과 표: 프로필 행·기사 합계·전체 합계(=상단 '구글 검색 노출'), 클릭률·평균 순위
+  - 2쪽 '수치 읽는 법': 조회 vs 노출, 검색 클릭 vs GA4 구글 유입, 이미지 검색 노출(합계 제외), 검색어 공개 비율, 집계 기간. 검색어 0건이면 이유 안내
+  - 인쇄 모의 측정 진독 누적: 1쪽 979px·2쪽 1020px(A4 가용 약 1032px, 2쪽 여유 적음)
+- 완료·확인: 운영 패스키 — WEBAUTHN_RP_ID 추가·재배포 후 등록·로그인 정상(사용자 확인)
+- 완료·push: CMS 리포트 점검 (2e63dd3)
   - 프로필 GA4·GSC 조회를 'slug 포함' → 프로필 경로 정확 일치(src/lib/analytics/page-scope.ts profilePageScope: /companies·옛 /insight-radar, slug·숫자 ID). 진독은 누적 프로필 조회 335→146, 검색 노출 499→86으로 바로잡힘(기사 수치가 섞여 있었음)
   - 리포트 생성 모달: 빈 쪽 인쇄 → 스냅샷 저장 후 /admin/analytics/reports/{id}로 이동. 뷰어 필드 이름 오류(플랫폼 label·sharePct, 지역 sessions) 수정, 인쇄 시 사이드바 숨김
   - 통합 리포트 1쪽 요약·2쪽 상세. 기사 묶음은 articlePagesScope 정규식 한 번 조회. 인쇄 모의 측정 1쪽 906px·2쪽 975px(A4 가용 약 1032px)
@@ -32,8 +37,8 @@ CMS 리포트 기능 점검·수정 + 조직 통합 리포트 2쪽 확장 — �
 - 완료·push: 미리보기와 공개 기사 본문 공용 렌더러 통일 (0acfc8b)
 
 ## 다음 할 일 (우선순위 순)
-0. 2e63dd3 push(사용자 승인 후) → 운영에서 통합 리포트 실제 인쇄(PDF) 2쪽 확인. 운영 패스키: 사용자가 WEBAUTHN_RP_ID 추가·재배포하면 POST /api/auth/passkey/login/options 200 확인
-0-1. 후속 후보: 조직 애널리틱스 AEO 문구에 조직 이름 빠짐(AeoAnswerIndexSection audit.targetName 빈 값), slug를 바꾼 조직의 옛 slug 경로 조회는 프로필 수치에서 빠짐(예: daelim-uc)
+0. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
+0-1. 후속 후보: 기사 개별 애널리틱스(analytics-actions getPagePerformance(post.slug))는 아직 slug 포함 조건, 조직 애널리틱스 AEO 문구에 조직 이름 빠짐(AeoAnswerIndexSection audit.targetName 빈 값), slug를 바꾼 조직의 옛 slug 경로 조회는 프로필 수치에서 빠짐(예: daelim-uc)
 0-2. 메타 관련: 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
 1. cfb07d9·82e03b1·0acfc8b 배포 후 운영 확인: 리드 새 모양, 클로징 기본(점선) 그대로인지
 2. 편집기에서 '클로징 강조' 켜고 실제 저장 → 공개 화면 반영 확인 (저장 경로는 아직 미테스트)
