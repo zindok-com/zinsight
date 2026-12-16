@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Printer, ExternalLink, Code2, ChevronDown, ChevronUp } from 'lucide-react';
+import { cityName, platformName } from '@/lib/analytics/display-names';
 
 interface ReportSnapshotViewerProps {
     report: {
@@ -16,6 +17,19 @@ interface ReportSnapshotViewerProps {
         dataSnapshot: any;
     };
 }
+
+// 인쇄 시 관리자 메뉴·바깥 여백을 뺀다 (조직 통합 리포트와 같은 규칙)
+const PRINT_CSS = `
+@page { size: A4 portrait; margin: 12mm; }
+@media print {
+  html, body { background: #fff !important; }
+  #admin-sidebar, [aria-controls="admin-sidebar"] { display: none !important; }
+  main { padding: 0 !important; }
+  tr { break-inside: avoid; }
+}
+`;
+
+const DEVICE_LABEL: Record<string, string> = { desktop: 'PC', mobile: '모바일', tablet: '태블릿' };
 
 const PERIOD_LABEL: Record<number, string> = {
     7: '최근 7일',
@@ -34,6 +48,8 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
     const searchQueries: any[] = snapshot.searchQueries || [];
     const outboundLinkTable: any[] = snapshot.outboundLinkTable || [];
     const geography: any[] = snapshot.geography || [];
+    const devices: any[] = snapshot.visitorAttributes?.devices || [];
+    const deviceTotal = devices.reduce((sum: number, d: any) => sum + (d.sessions ?? 0), 0);
     const gsc = snapshot.gsc || null;
     const isDetailed = report.reportType === 'detailed';
 
@@ -43,7 +59,8 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
             : `/admin/companies/${report.entityId}/analytics`;
 
     return (
-        <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div className="max-w-4xl mx-auto px-4 py-8 space-y-6 print:p-0 print:max-w-none">
+            <style>{PRINT_CSS}</style>
             {/* 상단 네비게이션 (인쇄 시 숨김) */}
             <div className="flex items-center justify-between print:hidden">
                 <Link
@@ -99,7 +116,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
 
                 {/* 1. 핵심 성과 요약 (KPI) */}
                 <div className="space-y-3">
-                    <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">1. 핵심 성과 지표 (KPI)</h2>
+                    <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">핵심 성과 지표</h2>
                     {report.entityType === 'article' ? (
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
@@ -146,7 +163,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                 {/* 2. 구글 검색 성과 (GSC, 기사 리포트인 경우) */}
                 {gsc && (
                     <div className="space-y-3">
-                        <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">2. 구글 검색 노출 성과 (Search Console)</h2>
+                        <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">구글 검색 노출 성과 (Search Console)</h2>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                             <div className="rounded-xl border p-4">
                                 <p className="text-[11px] text-slate-500">검색 노출수</p>
@@ -169,7 +186,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                 )}
 
                 {/* 3. 유입 채널 및 세부 플랫폼 */}
-                {(trafficSources.length > 0 || platformBreakdown.length > 0) && (
+                {(trafficSources.length > 0 || (isDetailed && platformBreakdown.length > 0)) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {trafficSources.length > 0 && (
                             <div className="space-y-3">
@@ -197,7 +214,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                             </div>
                         )}
 
-                        {platformBreakdown.length > 0 && (
+                        {isDetailed && platformBreakdown.length > 0 && (
                             <div className="space-y-3">
                                 <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">세부 유입 플랫폼 TOP</h2>
                                 <div className="border rounded-xl overflow-hidden">
@@ -212,9 +229,9 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                                         <tbody>
                                             {platformBreakdown.slice(0, 8).map((p: any, i: number) => (
                                                 <tr key={i} className="border-b last:border-b-0">
-                                                    <td className="px-3.5 py-2.5 font-medium">{p.platform}</td>
+                                                    <td className="px-3.5 py-2.5 font-medium">{platformName(p.label ?? p.platform ?? '')}</td>
                                                     <td className="px-3.5 py-2.5 text-right font-semibold">{(p.sessions ?? 0).toLocaleString()}</td>
-                                                    <td className="px-3.5 py-2.5 text-right text-slate-500">{p.sharePercent ?? 0}%</td>
+                                                    <td className="px-3.5 py-2.5 text-right text-slate-500">{p.sharePct ?? p.sharePercent ?? 0}%</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -226,7 +243,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                 )}
 
                 {/* 4. 상세형 추가 데이터 (아웃바운드 링크 / 검색어 / 지역 분포) */}
-                {(isDetailed || outboundLinkTable.length > 0 || searchQueries.length > 0) && (
+                {isDetailed && (
                     <div className="space-y-6">
                         {outboundLinkTable.length > 0 && (
                             <div className="space-y-3">
@@ -280,17 +297,31 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                             </div>
                         )}
 
-                        {isDetailed && geography.length > 0 && (
+                        {devices.length > 0 && deviceTotal > 0 && (
                             <div className="space-y-3">
-                                <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">방문자 지역 분포 TOP 10</h2>
+                                <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">방문 기기</h2>
+                                <div className="flex flex-wrap gap-2">
+                                    {devices.map((d: any, i: number) => (
+                                        <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-slate-50 text-xs">
+                                            <span className="font-medium text-slate-700">{DEVICE_LABEL[d.device] ?? d.device}</span>
+                                            <span className="font-bold text-indigo-600">{Math.round(((d.sessions ?? 0) / deviceTotal) * 100)}%</span>
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {geography.length > 0 && (
+                            <div className="space-y-3">
+                                <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">방문자 지역 (세션 순 상위 10)</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {geography.slice(0, 10).map((g: any, i: number) => (
                                         <span
                                             key={i}
                                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-slate-50 text-xs"
                                         >
-                                            <span className="font-medium text-slate-700">{g.cityKr || g.city}</span>
-                                            <span className="font-bold text-indigo-600">{(g.views ?? 0).toLocaleString()}</span>
+                                            <span className="font-medium text-slate-700">{g.cityKr || cityName(g.city ?? '')}</span>
+                                            <span className="font-bold text-indigo-600">{(g.sessions ?? g.views ?? 0).toLocaleString()}</span>
                                         </span>
                                     ))}
                                 </div>

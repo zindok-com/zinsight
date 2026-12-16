@@ -4,21 +4,22 @@ import { ArrowLeft } from 'lucide-react';
 import {
     getOrgCombinedReport,
     type CombinedChannelRow,
+    type CombinedNamedRow,
+    type CombinedQueryRow,
     type CombinedReportPeriod,
+    type CombinedTrendPoint,
 } from '@/actions/admin/org-combined-report-actions';
 import { PrintButton } from '@/components/share-stats/PrintButton';
 import {
-    KpiGrid,
     Section,
-    ShareBarList,
     ShareBrand,
     ShareFooter,
     EmptyNote,
     formatPercent,
-    sourceRows,
     linkRows,
 } from '@/components/share-stats/ShareStatsParts';
 import type { CustomChannel } from '@/lib/analytics/types';
+import { cityName, platformName } from '@/lib/analytics/display-names';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '통합 리포트' };
@@ -28,15 +29,18 @@ interface PageProps {
     searchParams: Promise<{ period?: string }>;
 }
 
-// A4 세로. 브라우저 '인쇄 → PDF로 저장'으로 내려받음. 관리자 메뉴·바깥 여백은 인쇄에서 뺌
+// A4 세로 2쪽 (1쪽 성과 요약, 2쪽 상세 분석). 브라우저 '인쇄 → PDF로 저장'으로 내려받음.
+// 관리자 메뉴·바깥 여백은 인쇄에서 뺌. 기사가 아주 많으면 1쪽 표가 넘쳐 3쪽이 될 수 있음
 const PRINT_CSS = `
 @page { size: A4 portrait; margin: 12mm; }
+.report-page-2 section > div:last-child { margin-top: 0.5rem; }
 @media print {
   html, body { background: #fff !important; }
   #admin-sidebar, [aria-controls="admin-sidebar"] { display: none !important; }
   main { padding: 0 !important; }
   .report-sheet { box-shadow: none !important; border: 0 !important; padding: 0 !important; max-width: none !important; }
-  .report-sheet section { padding: 10px 12px; }
+  .report-sheet section { padding: 8px 12px; }
+  .report-page-2 { break-before: page; border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
 }
@@ -57,6 +61,10 @@ const CHANNEL_NAME: Record<CustomChannel, string> = {
     other: '기타',
 };
 
+const DEVICE_NAME: Record<string, string> = { desktop: 'PC', mobile: '모바일', tablet: '태블릿', smart_tv: 'TV' };
+const VISITOR_TYPE_NAME: Record<string, string> = { new: '처음 방문', returning: '다시 방문' };
+const QUERY_SOURCE_NAME: Record<CombinedQueryRow['source'], string> = { profile: '프로필', articles: '기사', both: '둘 다' };
+
 const n = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('ko-KR'));
 
 function parsePeriod(p?: string): CombinedReportPeriod {
@@ -70,6 +78,9 @@ function channelRows(rows: CombinedChannelRow[]) {
     const total = rows.reduce((s, r) => s + r.sessions, 0);
     return rows.map((r) => ({ key: r.channel, name: CHANNEL_NAME[r.channel] ?? r.label, value: r.sessions, share: total > 0 ? r.sessions / total : 0 }));
 }
+
+const namedRows = (rows: CombinedNamedRow[], rename: (name: string) => string = (s) => s) =>
+    rows.map((r) => ({ key: r.key, name: rename(r.name), value: r.sessions, share: r.share }));
 
 function Kpis({ items }: { items: Array<{ label: string; value: string; sub?: string; accent?: boolean }> }) {
     return (
@@ -85,6 +96,129 @@ function Kpis({ items }: { items: Array<{ label: string; value: string; sub?: st
                 </div>
             ))}
         </dl>
+    );
+}
+
+/** 프로필·기사 조회 누적 막대 (일 또는 월) */
+function TrendBars({ points, monthly }: { points: CombinedTrendPoint[]; monthly: boolean }) {
+    const totals = points.map((p) => p.profile + p.articles);
+    if (totals.every((t) => t === 0)) return <EmptyNote />;
+    const max = Math.max(1, ...totals);
+    const label = (key: string) =>
+        monthly ? `${key.slice(2, 4)}.${Number(key.slice(5, 7))}` : `${Number(key.slice(5, 7))}.${Number(key.slice(8, 10))}`;
+    const ticks = new Set([0, Math.floor((points.length - 1) / 2), points.length - 1]);
+    return (
+        <div>
+            <div className="flex items-center justify-between text-[10px] text-slate-500 tabular-nums">
+                <span className="flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-sm bg-indigo-500 print-exact" aria-hidden="true" />
+                        기업 프로필
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-sm bg-sky-300 print-exact" aria-hidden="true" />
+                        연결 기사
+                    </span>
+                </span>
+                <span>
+                    {monthly ? '월' : '일'} 최대 {n(max)}회
+                </span>
+            </div>
+            <div
+                className="mt-1 flex h-[96px] items-end gap-px border-b border-slate-200"
+                role="img"
+                aria-label={`${monthly ? '월별' : '일자별'} 조회: ${points.map((p) => `${p.key} 프로필 ${p.profile} 기사 ${p.articles}`).join(', ')}`}
+            >
+                {points.map((p) => (
+                    <div key={p.key} className="flex h-full min-w-0 flex-1 flex-col justify-end" title={`${p.key} 프로필 ${p.profile} · 기사 ${p.articles}`}>
+                        <div className="w-full rounded-t-sm bg-sky-300 print-exact" style={{ height: `${(p.articles / max) * 100}%` }} />
+                        <div className="w-full bg-indigo-500 print-exact" style={{ height: `${(p.profile / max) * 100}%` }} />
+                    </div>
+                ))}
+            </div>
+            <div className="relative mt-1 h-4 text-[10px] text-slate-500 tabular-nums">
+                {points.map((p, i) =>
+                    ticks.has(i) ? (
+                        <span
+                            key={p.key}
+                            className="absolute"
+                            style={
+                                i === 0
+                                    ? { left: 0 }
+                                    : i === points.length - 1
+                                      ? { right: 0 }
+                                      : { left: `${((i + 0.5) / points.length) * 100}%`, transform: 'translateX(-50%)' }
+                            }
+                        >
+                            {label(p.key)}
+                        </span>
+                    ) : null
+                )}
+            </div>
+        </div>
+    );
+}
+
+/** 2쪽용 촘촘한 막대 목록: 한 줄에 이름 · 막대 · 숫자 · 비율 */
+function CompactBars({ rows, unit = '회', limit }: { rows: Array<{ key: string; name: string; sub?: string; value: number; share: number }>; unit?: string; limit?: number }) {
+    if (rows.length === 0) return <EmptyNote />;
+    const shown = limit ? rows.slice(0, limit) : rows;
+    return (
+        <ol className="space-y-1">
+            {shown.map((r) => (
+                <li key={r.key} className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2 text-xs">
+                    <span className="truncate text-slate-800" title={r.sub ? `${r.name} (${r.sub})` : r.name}>
+                        {r.name}
+                    </span>
+                    <span className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                        <span className="block h-full rounded-full bg-indigo-400 print-exact" style={{ width: `${Math.max(r.share * 100, r.value > 0 ? 1 : 0)}%` }} />
+                    </span>
+                    <span className="whitespace-nowrap text-right tabular-nums">
+                        <span className="font-semibold">{n(r.value)}</span>
+                        <span className="text-[10px] text-slate-500">{unit}</span>
+                        <span className="ml-1 inline-block w-11 text-right text-[11px] text-slate-500">{formatPercent(r.share)}</span>
+                    </span>
+                </li>
+            ))}
+        </ol>
+    );
+}
+
+/** 이름-값 두 줄 목록 (2쪽 프로필·카드 요약) */
+function MiniStats({ items }: { items: Array<[string, string]> }) {
+    return (
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-xs">
+            {items.map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-2 border-b border-slate-100 py-0.5">
+                    <dt className="text-slate-500">{label}</dt>
+                    <dd className="font-bold tabular-nums">{value}</dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
+
+/** 비율 한 줄 막대 (기기·처음/다시 방문) */
+function SplitBar({ rows, rename }: { rows: CombinedNamedRow[]; rename: Record<string, string> }) {
+    if (rows.length === 0) return <EmptyNote />;
+    const colors = ['bg-indigo-500', 'bg-sky-300', 'bg-amber-300', 'bg-slate-300'];
+    return (
+        <div>
+            <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
+                {rows.map((r, i) => (
+                    <div key={r.key} className={`${colors[i % colors.length]} print-exact`} style={{ width: `${r.share * 100}%` }} />
+                ))}
+            </div>
+            <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+                {rows.map((r, i) => (
+                    <li key={r.key} className="inline-flex items-center gap-1">
+                        <span className={`h-2 w-2 rounded-sm ${colors[i % colors.length]} print-exact`} aria-hidden="true" />
+                        <span className="text-slate-700">{rename[r.name] ?? r.name}</span>
+                        <span className="tabular-nums font-semibold">{formatPercent(r.share)}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 }
 
@@ -104,6 +238,34 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
             : `${data.range.startDate} ~ ${data.range.endDate}`;
     const searchImpressions = (profile.searchImpressions ?? 0) + articleTotals.searchImpressions;
     const searchClicks = (profile.searchClicks ?? 0) + articleTotals.searchClicks;
+
+    // 1쪽 '한눈에 보기' 문장 (데이터가 있는 것만)
+    const highlights: string[] = [];
+    const topArticle = [...articles].sort((a, b) => b.views - a.views)[0];
+    if (topArticle && topArticle.views > 0) {
+        highlights.push(`가장 많이 읽힌 기사는 「${topArticle.title}」입니다 (조회 ${n(topArticle.views)}회).`);
+    }
+    const channelTotal = data.totalChannels.reduce((s, c) => s + c.sessions, 0);
+    const topChannel = data.totalChannels[0];
+    if (topChannel && channelTotal > 0) {
+        highlights.push(
+            `프로필과 기사 방문의 유입 경로 1위는 ${CHANNEL_NAME[topChannel.channel] ?? topChannel.label}입니다 (${formatPercent(topChannel.sessions / channelTotal)}).`
+        );
+    }
+    const aiChannel = data.totalChannels.find((c) => c.channel === 'ai_service');
+    if (aiChannel && aiChannel.sessions > 0) {
+        highlights.push(`ChatGPT·Perplexity 같은 AI 서비스 답변에서 넘어온 방문이 ${n(aiChannel.sessions)}회 있었습니다.`);
+    }
+    const topQuery = data.searchQueries[0];
+    if (topQuery && topQuery.impressions > 0) {
+        highlights.push(`구글 검색에서 가장 많이 노출된 검색어는 ‘${topQuery.query}’입니다 (노출 ${n(topQuery.impressions)}회).`);
+    }
+    if (articleTotals.profileClicks > 0) {
+        highlights.push(`기사를 읽은 뒤 기업 프로필로 이동한 횟수는 ${n(articleTotals.profileClicks)}회입니다.`);
+    }
+    if (card) {
+        highlights.push(`진사이트 카드는 ${n(card.views)}회 방문됐고, 카드 안 링크가 ${n(card.clicks)}회 눌렸습니다.`);
+    }
 
     return (
         <div className="py-2 print:p-0">
@@ -138,152 +300,227 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                 </div>
             </div>
 
-            <article className="report-sheet mx-auto max-w-[210mm] space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-8">
-                <header className="border-b border-slate-200 pb-3">
-                    <ShareBrand />
-                    <h1 className="mt-2 text-lg font-bold leading-snug sm:text-xl">{org.name} · 진사이트 통합 성과 리포트</h1>
-                    <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
-                        기간 {rangeLabel} · 작성 {generated}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-600">
-                        기업 프로필과 진사이트 매거진 연결 기사 {articleTotals.count}건{card ? ', 진사이트 카드' : ''}의 방문·검색 성과를 모았습니다.
-                    </p>
-                </header>
+            <article className="report-sheet mx-auto max-w-[210mm] rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-8">
+                {/* ── 1쪽: 성과 요약 ── */}
+                <div className="space-y-3">
+                    <header className="border-b border-slate-200 pb-3">
+                        <ShareBrand />
+                        <h1 className="mt-2 text-lg font-bold leading-snug sm:text-xl">{org.name} · 진사이트 통합 성과 리포트</h1>
+                        <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
+                            기간 {rangeLabel} · 작성 {generated}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-600">
+                            기업 프로필과 진사이트 매거진 연결 기사 {articleTotals.count}건{card ? ', 진사이트 카드' : ''}의 방문·검색 성과를 모았습니다. 1쪽은 요약,
+                            2쪽은 유입·검색어·방문자 상세입니다.
+                        </p>
+                    </header>
 
-                <Kpis
-                    items={[
-                        { label: '기업 프로필 조회', value: n(profile.views) },
-                        { label: '연결 기사', value: `${n(articleTotals.count)}건` },
-                        { label: '기사 조회 합계', value: n(articleTotals.views) },
-                        { label: '구글 검색 노출', value: n(searchImpressions), sub: `검색 클릭 ${n(searchClicks)}회` },
-                        {
-                            label: '기사 → 프로필 이동',
-                            value: n(articleTotals.profileClicks),
-                            sub: `기사 조회 대비 ${formatPercent(articleTotals.views > 0 ? articleTotals.profileClicks / articleTotals.views : null)}`,
-                            accent: true,
-                        },
-                    ]}
-                />
+                    <Kpis
+                        items={[
+                            { label: '기업 프로필 조회', value: n(profile.views) },
+                            { label: '연결 기사', value: `${n(articleTotals.count)}건` },
+                            { label: '기사 조회 합계', value: n(articleTotals.views) },
+                            { label: '구글 검색 노출', value: n(searchImpressions), sub: `검색 클릭 ${n(searchClicks)}회` },
+                            {
+                                label: '기사 → 프로필 이동',
+                                value: n(articleTotals.profileClicks),
+                                sub: `기사 조회 대비 ${formatPercent(articleTotals.views > 0 ? articleTotals.profileClicks / articleTotals.views : null)}`,
+                                accent: true,
+                            },
+                        ]}
+                    />
 
-                <Section title="기사별 성과" note="발행 순. 검색 노출·클릭은 구글 검색 결과에 기사가 보인 횟수와 눌린 횟수입니다.">
-                    {articles.length === 0 ? (
-                        <EmptyNote />
-                    ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[560px] text-xs">
-                                <thead>
-                                    <tr className="border-b border-slate-200 text-left text-slate-500">
-                                        <th className="py-1.5 pr-2 font-semibold">발행일</th>
-                                        <th className="py-1.5 pr-2 font-semibold">기사</th>
-                                        <th className="py-1.5 pl-2 text-right font-semibold">조회</th>
-                                        <th className="py-1.5 pl-2 text-right font-semibold">검색 노출</th>
-                                        <th className="py-1.5 pl-2 text-right font-semibold">검색 클릭</th>
-                                        <th className="py-1.5 pl-2 text-right font-semibold">프로필 이동</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {articles.map((a) => (
-                                        <tr key={a.id} className="border-b border-slate-100 align-top">
-                                            <td className="whitespace-nowrap py-1.5 pr-2 tabular-nums text-slate-500">{a.publishedAt ?? '—'}</td>
-                                            <td className="py-1.5 pr-2">
-                                                <a href={a.url} target="_blank" rel="noreferrer" className="font-medium text-slate-800 hover:underline break-keep">
-                                                    {a.title}
-                                                </a>
-                                            </td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.views)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchImpressions)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchClicks)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums font-semibold text-indigo-700">{n(a.profileClicks)}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                                <tfoot>
-                                    <tr className="border-t-2 border-slate-300 font-bold">
-                                        <td className="py-1.5 pr-2" colSpan={2}>합계</td>
-                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.views)}</td>
-                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchImpressions)}</td>
-                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchClicks)}</td>
-                                        <td className="py-1.5 pl-2 text-right tabular-nums text-indigo-700">{n(articleTotals.profileClicks)}</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </div>
+                    {highlights.length > 0 && (
+                        <Section title="한눈에 보기">
+                            <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed text-slate-700 marker:text-indigo-400">
+                                {highlights.map((h) => (
+                                    <li key={h}>{h}</li>
+                                ))}
+                            </ul>
+                        </Section>
                     )}
-                </Section>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
-                    <Section title="기사 유입 경로" note="연결 기사 전체의 방문(세션) 합계">
-                        <ShareBarList rows={channelRows(data.articleChannels)} unit="회" />
+                    <Section
+                        title={data.trendMonthly ? '월별 조회 추이' : '일자별 조회 추이'}
+                        note="기업 프로필과 연결 기사의 페이지 조회 수 (Google Analytics 4)"
+                    >
+                        <TrendBars points={data.trend} monthly={data.trendMonthly} />
                     </Section>
-                    <Section title="기업 프로필 유입 경로" note="프로필 페이지 방문(세션)">
-                        <ShareBarList rows={channelRows(profile.channels)} unit="회" />
+
+                    <Section title="기사별 성과" note="발행 순. 검색 노출·클릭은 구글 검색 결과에 기사가 보인 횟수와 눌린 횟수입니다.">
+                        {articles.length === 0 ? (
+                            <EmptyNote />
+                        ) : (
+                            <div className="overflow-x-auto">
+                                <table className="w-full min-w-[560px] text-xs">
+                                    <thead>
+                                        <tr className="border-b border-slate-200 text-left text-slate-500">
+                                            <th className="py-1.5 pr-2 font-semibold">발행일</th>
+                                            <th className="py-1.5 pr-2 font-semibold">기사</th>
+                                            <th className="py-1.5 pl-2 text-right font-semibold">조회</th>
+                                            <th className="py-1.5 pl-2 text-right font-semibold">검색 노출</th>
+                                            <th className="py-1.5 pl-2 text-right font-semibold">검색 클릭</th>
+                                            <th className="py-1.5 pl-2 text-right font-semibold">프로필 이동</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {articles.map((a) => (
+                                            <tr key={a.id} className="border-b border-slate-100 align-top">
+                                                <td className="whitespace-nowrap py-1.5 pr-2 tabular-nums text-slate-500">{a.publishedAt ?? '—'}</td>
+                                                <td className="py-1.5 pr-2">
+                                                    <a href={a.url} target="_blank" rel="noreferrer" className="font-medium text-slate-800 hover:underline break-keep">
+                                                        {a.title}
+                                                    </a>
+                                                </td>
+                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.views)}</td>
+                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchImpressions)}</td>
+                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchClicks)}</td>
+                                                <td className="py-1.5 pl-2 text-right tabular-nums font-semibold text-indigo-700">{n(a.profileClicks)}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                    <tfoot>
+                                        <tr className="border-t-2 border-slate-300 font-bold">
+                                            <td className="py-1.5 pr-2" colSpan={2}>
+                                                합계
+                                            </td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.views)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchImpressions)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchClicks)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums text-indigo-700">{n(articleTotals.profileClicks)}</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        )}
                     </Section>
                 </div>
 
-                <Section title="기업 프로필" note={org.pageUrl.replace('https://', '')}>
-                    <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 print:grid-cols-4">
-                        {[
-                            ['조회', n(profile.views)],
-                            ['구글 검색 노출', n(profile.searchImpressions)],
-                            ['외부 링크 클릭', n(profile.outboundClicks)],
-                            ['프로필 → 기사 이동', n(profile.articleClicks)],
-                        ].map(([label, value]) => (
-                            <div key={label} className="rounded-lg bg-slate-50 px-3 py-2">
-                                <dt className="text-[11px] text-slate-500">{label}</dt>
-                                <dd className="font-bold tabular-nums">{value}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                    {profile.searchQueries.length > 0 && (
-                        <div className="mt-3">
-                            <h3 className="text-xs font-semibold text-slate-600">프로필이 노출된 구글 검색어 (상위 {profile.searchQueries.length}개)</h3>
-                            <ul className="mt-1 grid grid-cols-1 gap-x-4 text-xs sm:grid-cols-2 print:grid-cols-2">
-                                {profile.searchQueries.map((q) => (
-                                    <li key={q.query} className="flex justify-between gap-2 border-b border-slate-100 py-1">
-                                        <span className="truncate">{q.query}</span>
-                                        <span className="shrink-0 tabular-nums text-slate-500">노출 {n(q.impressions)} · 클릭 {n(q.clicks)}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                {/* ── 2쪽: 상세 분석 ── */}
+                <div className="report-page-2 mt-8 space-y-2.5 border-t-2 border-dashed border-slate-200 pt-6">
+                    <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
+                        <div className="flex items-center gap-2">
+                            <ShareBrand compact />
+                            <h2 className="text-sm font-bold">{org.name} · 상세 분석</h2>
                         </div>
-                    )}
-                    {profile.outboundLinks.length > 0 && (
-                        <div className="mt-3">
-                            <h3 className="text-xs font-semibold text-slate-600">프로필에서 나간 링크</h3>
-                            <ul className="mt-1 text-xs">
-                                {profile.outboundLinks.map((l) => (
-                                    <li key={l.url} className="flex justify-between gap-2 border-b border-slate-100 py-1">
-                                        <span className="truncate">{l.domain || l.url}</span>
-                                        <span className="shrink-0 tabular-nums text-slate-500">{n(l.clicks)}회</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                </Section>
+                        <p className="text-[11px] text-slate-500 tabular-nums">기간 {rangeLabel}</p>
+                    </header>
 
-                {card && (
-                    <Section title="진사이트 카드 (링크 페이지)" note={`${card.range.from} ~ ${card.range.to} · 진사이트 자체 서버 집계`}>
-                        <KpiGrid stats={card} variant="report" />
-                        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
-                            <div>
-                                <h3 className="mb-2 text-xs font-semibold text-slate-600">상위 링크 (클릭 순)</h3>
-                                <ShareBarList rows={linkRows(card)} unit="회" limit={5} />
-                            </div>
-                            <div>
-                                <h3 className="mb-2 text-xs font-semibold text-slate-600">유입 경로 (방문 순)</h3>
-                                <ShareBarList rows={sourceRows(card)} unit="회" limit={5} />
-                            </div>
-                        </div>
-                    </Section>
-                )}
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
+                        <Section title="기사 유입 경로" note="연결 기사 전체의 방문(세션)">
+                            <CompactBars rows={channelRows(data.articleChannels)} />
+                        </Section>
+                        <Section title="기업 프로필 유입 경로" note="프로필 페이지 방문(세션)">
+                            <CompactBars rows={channelRows(profile.channels)} />
+                        </Section>
+                    </div>
 
-                <p className="text-[10px] leading-relaxed text-slate-500">
-                    집계 기준: 조회·유입 경로·링크 이동은 Google Analytics 4, 검색 노출·클릭·검색어는 Google Search Console(최근 2일 제외,{' '}
-                    {data.gscRange.endDate}까지) 기준입니다. 기사 → 프로필 이동은 기사 본문에서 기업 프로필 링크를 누른 횟수입니다. AI 서비스 답변 안에서 읽힌
-                    횟수처럼 외부에서 측정할 수 없는 노출은 포함하지 않습니다. 개인을 알 수 있는 정보는 포함하지 않습니다.
-                </p>
-                <ShareFooter />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
+                        <Section title="들어온 곳 상위" note="네이버·구글·ChatGPT 등 실제 출처별 방문 (프로필+기사)">
+                            <CompactBars rows={namedRows(data.platforms, platformName)} limit={6} />
+                        </Section>
+                        <Section title="구글 검색어 상위" note={`노출 많은 순 (Search Console, ${data.gscRange.endDate}까지)`}>
+                            {data.searchQueries.length === 0 ? (
+                                <EmptyNote />
+                            ) : (
+                                <table className="w-full text-xs">
+                                    <thead>
+                                        <tr className="border-b border-slate-200 text-left text-slate-500">
+                                            <th className="py-0.5 pr-2 font-semibold">검색어</th>
+                                            <th className="py-1 pl-1 text-right font-semibold">노출</th>
+                                            <th className="py-1 pl-1 text-right font-semibold">클릭</th>
+                                            <th className="py-1 pl-1 text-right font-semibold">페이지</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {data.searchQueries.slice(0, 7).map((q) => (
+                                            <tr key={q.query} className="border-b border-slate-100 leading-tight">
+                                                <td className="max-w-0 truncate py-0.5 pr-2 w-full" title={q.query}>
+                                                    {q.query}
+                                                </td>
+                                                <td className="py-0.5 pl-1 text-right tabular-nums">{n(q.impressions)}</td>
+                                                <td className="py-0.5 pl-1 text-right tabular-nums">{n(q.clicks)}</td>
+                                                <td className="whitespace-nowrap py-0.5 pl-1 text-right text-slate-500">{QUERY_SOURCE_NAME[q.source]}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+                        </Section>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
+                        <Section title="방문 지역 상위" note="방문(세션) 기준, 프로필+기사. 위치는 접속 IP로 추정">
+                            <CompactBars rows={namedRows(data.cities, cityName)} limit={5} />
+                        </Section>
+                        <Section title="방문 기기 · 재방문" note="방문(세션) 비율, 프로필+기사">
+                            <div className="space-y-3">
+                                <div>
+                                    <h3 className="mb-1.5 text-xs font-semibold text-slate-600">기기</h3>
+                                    <SplitBar rows={data.devices} rename={DEVICE_NAME} />
+                                </div>
+                                <div>
+                                    <h3 className="mb-1.5 text-xs font-semibold text-slate-600">처음 방문 / 다시 방문</h3>
+                                    <SplitBar rows={data.newVsReturning} rename={VISITOR_TYPE_NAME} />
+                                </div>
+                            </div>
+                        </Section>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
+                        <Section title="기업 프로필" note={org.pageUrl.replace('https://', '')}>
+                            <MiniStats
+                                items={[
+                                    ['조회', n(profile.views)],
+                                    ['외부 링크 클릭', n(profile.outboundClicks)],
+                                    ['구글 검색 노출', n(profile.searchImpressions)],
+                                    ['구글 검색 클릭', n(profile.searchClicks)],
+                                    ['프로필 → 기사 이동', n(profile.articleClicks)],
+                                ]}
+                            />
+                            <h3 className="mb-1 mt-2 text-xs font-semibold text-slate-600">프로필에서 나간 링크 (클릭 순)</h3>
+                            <CompactBars
+                                rows={(() => {
+                                    const total = profile.outboundLinks.reduce((s2, l) => s2 + l.clicks, 0);
+                                    return profile.outboundLinks.map((l) => ({
+                                        key: l.url,
+                                        name: l.domain || l.url,
+                                        value: l.clicks,
+                                        share: total > 0 ? l.clicks / total : 0,
+                                    }));
+                                })()}
+                                limit={4}
+                            />
+                        </Section>
+                        {card ? (
+                            <Section title="진사이트 카드 (링크 페이지)" note={`${card.range.from} ~ ${card.range.to} · 진사이트 자체 서버 집계`}>
+                                <MiniStats
+                                    items={[
+                                        ['방문', `${n(card.views)} (순방문 ${n(card.uniqueViews)}명)`],
+                                        ['링크 클릭', n(card.clicks)],
+                                        ['외부 이동 비율', formatPercent(card.outboundRate)],
+                                        ['문의하기 클릭', n(card.inquiryClicks)],
+                                        ['영상 시청', n(card.videoPlays)],
+                                    ]}
+                                />
+                                <h3 className="mb-1 mt-2 text-xs font-semibold text-slate-600">상위 링크 (클릭 순)</h3>
+                                <CompactBars rows={linkRows(card)} limit={4} />
+                            </Section>
+                        ) : (
+                            <Section title="진사이트 카드 (링크 페이지)">
+                                <p className="py-4 text-center text-xs text-slate-400">이 기간에 집계된 카드 방문이 없습니다.</p>
+                            </Section>
+                        )}
+                    </div>
+
+                    <p className="text-[10px] leading-relaxed text-slate-500">
+                        집계 기준: 조회·유입 경로·지역·기기·링크 이동은 Google Analytics 4(진사이트 운영 주소 방문만), 검색 노출·클릭·검색어는 Google Search
+                        Console(최근 2일 제외, {data.gscRange.endDate}까지) 기준입니다. 기업 프로필 수치는 프로필 페이지만 세며(옛 주소 /insight-radar 포함), 기사
+                        수치와 겹치지 않습니다. 기사 → 프로필 이동은 기사 본문에서 기업 프로필 링크를 누른 횟수입니다. AI 서비스 답변 안에서 읽힌 횟수처럼
+                        외부에서 측정할 수 없는 노출은 포함하지 않습니다. 개인을 알 수 있는 정보는 포함하지 않습니다.
+                    </p>
+                    <ShareFooter />
+                </div>
             </article>
         </div>
     );

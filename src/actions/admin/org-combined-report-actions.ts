@@ -4,12 +4,20 @@
  * 조직 통합 리포트 (/admin/companies/[id]/analytics/report) 데이터.
  * 기업 프로필 통계 + 연결된 공개 기사 전체의 기사별 통계 + 진사이트 카드 방문 요약을 한 번에 모은다.
  * 프로필·기사 수치는 조직 애널리틱스 화면(getOrgAnalyticsSummary)과 같은 GA4·Search Console 조회를 쓴다.
+ * 연결 기사 전체의 추이·플랫폼·지역·기기·검색어는 기사 주소 정규식 하나로 묶어 한 번씩만 조회한다.
  */
 import { requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { getOrgAnalyticsSummary } from '@/actions/admin/analytics-actions';
-import { getTrafficSourceDetailed } from '@/lib/analytics/ga4-client';
-import { getPagePerformance } from '@/lib/analytics/gsc-client';
+import {
+    getArticlePageviews,
+    getPlatformTrafficBreakdown,
+    getTrafficSourceDetailed,
+    getVisitorAttributes,
+    getVisitorGeography,
+} from '@/lib/analytics/ga4-client';
+import { getPagePerformance, getSearchQueries } from '@/lib/analytics/gsc-client';
+import { articlePagesScope, profilePageScope } from '@/lib/analytics/page-scope';
 import { computeLinkPageStats, firstLinkPageStatsDate } from '@/lib/link-page-stats';
 import { toSharedStats, type SharedLinkStats } from '@/lib/stats-share';
 import type { CustomChannel } from '@/lib/analytics/types';
@@ -31,6 +39,27 @@ export interface CombinedChannelRow {
     channel: CustomChannel;
     label: string;
     sessions: number;
+}
+
+/** 추이 막대 한 칸 (일 또는 월) */
+export interface CombinedTrendPoint {
+    key: string; // YYYY-MM-DD 또는 YYYY-MM
+    profile: number;
+    articles: number;
+}
+
+export interface CombinedNamedRow {
+    key: string;
+    name: string;
+    sessions: number;
+    share: number; // 0~1
+}
+
+export interface CombinedQueryRow {
+    query: string;
+    impressions: number;
+    clicks: number;
+    source: 'profile' | 'articles' | 'both';
 }
 
 /** Search Console은 최근 2일 데이터가 비어 있어 끝을 이틀 당긴다 (조직 애널리틱스와 같은 규칙) */
@@ -58,6 +87,94 @@ function sumChannels(lists: Array<Array<{ channel: CustomChannel; channelLabel: 
     return [...map.values()].filter((r) => r.sessions > 0).sort((a, b) => b.sessions - a.sessions);
 }
 
+/** 이름별 세션 합산 → 비중 계산, 많은 순 */
+function sumNamed(rows: Array<{ key: string; name: string; sessions: number }>): CombinedNamedRow[] {
+    const map = new Map<string, { key: string; name: string; sessions: number }>();
+    for (const r of rows) {
+        if (!r.sessions) continue;
+        const cur = map.get(r.key) ?? { key: r.key, name: r.name, sessions: 0 };
+        cur.sessions += r.sessions;
+        map.set(r.key, cur);
+    }
+    const total = [...map.values()].reduce((s, r) => s + r.sessions, 0);
+    return [...map.values()]
+        .sort((a, b) => b.sessions - a.sessions)
+        .map((r) => ({ ...r, share: total > 0 ? r.sessions / total : 0 }));
+}
+
+const ymd = (gaDate: string) => `${gaDate.slice(0, 4)}-${gaDate.slice(4, 6)}-${gaDate.slice(6, 8)}`;
+
+/**
+ * 프로필·기사 조회 추이. 기간이 정해져 있으면 일 단위(빈 날 0), 누적이면 월 단위
+ * (첫 데이터 달 ~ 이번 달, 빈 달 0)
+ */
+function buildTrend(
+    profile: Array<{ date: string; views: number }>,
+    articles: Array<{ date: string; views: number }>,
+    range: { startDate: string; endDate: string },
+    monthly: boolean
+): CombinedTrendPoint[] {
+    const bucket = (gaDate: string) => (monthly ? ymd(gaDate).slice(0, 7) : ymd(gaDate));
+    const map = new Map<string, CombinedTrendPoint>();
+    const add = (rows: Array<{ date: string; views: number }>, field: 'profile' | 'articles') => {
+        for (const r of rows) {
+            if (!/^\d{8}$/.test(r.date)) continue;
+            const key = bucket(r.date);
+            const cur = map.get(key) ?? { key, profile: 0, articles: 0 };
+            cur[field] += r.views;
+            map.set(key, cur);
+        }
+    };
+    add(profile, 'profile');
+    add(articles, 'articles');
+
+    const keys: string[] = [];
+    if (monthly) {
+        const present = [...map.keys()].sort();
+        if (present.length === 0) return [];
+        let [y, m] = present[0].split('-').map(Number);
+        const [ey, em] = range.endDate.slice(0, 7).split('-').map(Number);
+        while (y < ey || (y === ey && m <= em)) {
+            keys.push(`${y}-${String(m).padStart(2, '0')}`);
+            m += 1;
+            if (m > 12) {
+                m = 1;
+                y += 1;
+            }
+        }
+    } else {
+        for (let t = Date.parse(range.startDate); t <= Date.parse(range.endDate); t += 86_400_000) {
+            keys.push(new Date(t).toISOString().slice(0, 10));
+        }
+    }
+    return keys.map((key) => map.get(key) ?? { key, profile: 0, articles: 0 });
+}
+
+/** 프로필·기사 검색어를 합쳐 노출 많은 순 상위 limit개 */
+function mergeQueries(
+    profile: Array<{ query: string; impressions: number; clicks: number }>,
+    articles: Array<{ query: string; impressions: number; clicks: number }>,
+    limit: number
+): CombinedQueryRow[] {
+    const map = new Map<string, CombinedQueryRow>();
+    const add = (rows: typeof profile, source: 'profile' | 'articles') => {
+        for (const r of rows) {
+            if (!r.query) continue;
+            const cur = map.get(r.query);
+            if (cur) {
+                cur.impressions += r.impressions;
+                cur.clicks += r.clicks;
+                if (cur.source !== source) cur.source = 'both';
+            } else {
+                map.set(r.query, { query: r.query, impressions: r.impressions, clicks: r.clicks, source });
+            }
+        }
+    };
+    add(profile, 'profile');
+    add(articles, 'articles');
+    return [...map.values()].sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks).slice(0, limit);
+}
+
 export async function getOrgCombinedReport(orgId: number, periodDays: CombinedReportPeriod) {
     await requireAdmin();
     const base = await getOrgAnalyticsSummary(orgId, periodDays);
@@ -65,7 +182,6 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
 
     const range = base.dateRange;
     const gscRange = gscRangeOf(periodDays, range.endDate);
-    const orgIdentifier = base.org.slug || String(base.org.id);
 
     // 외부에 내는 리포트라 공개 중인 기사만 (임시저장·삭제 기사 제외), 발행 순
     const posts = await prisma.magazinePost.findMany({
@@ -89,18 +205,11 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
     const gaById = new Map(
         ((base.linkedArticles ?? []) as Array<{ id: number; viewCount: number; inboundClicks?: number }>).map((a) => [a.id, a])
     );
+    const articleScope = articlePagesScope(posts.map((p) => p.slug));
 
-    const [articleExtras, profileSearch, cardStats] = await Promise.all([
-        Promise.all(
-            posts.map(async (p) => {
-                const [search, channels] = await Promise.all([
-                    getPagePerformance(p.slug, gscRange).catch(() => null),
-                    getTrafficSourceDetailed(p.slug, range).catch(() => []),
-                ]);
-                return { id: p.id, search, channels };
-            })
-        ),
-        getPagePerformance(orgIdentifier, gscRange).catch(() => null),
+    const [articleSearch, profileSearch, cardStats, articleAll] = await Promise.all([
+        Promise.all(posts.map(async (p) => ({ id: p.id, search: await getPagePerformance(p.slug, gscRange).catch(() => null) }))),
+        getPagePerformance(profilePageScope(base.org.slug, base.org.id), gscRange).catch(() => null),
         (async (): Promise<SharedLinkStats | null> => {
             let from = range.startDate;
             if (periodDays === 'all') {
@@ -113,12 +222,25 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
             const shared = toSharedStats(base.org.name, stats, { hours: new Array(24).fill(0), countedFrom: null });
             return shared.hasData ? shared : null;
         })().catch(() => null),
+        // 연결 기사 전체를 한 번에: 유입 채널·일자별 조회·세부 플랫폼·지역·기기·검색어
+        (async () => {
+            if (!articleScope) return null;
+            const [channels, daily, platforms, geography, attributes, queries] = await Promise.all([
+                getTrafficSourceDetailed(articleScope, range).catch(() => []),
+                getArticlePageviews(articleScope, range).catch(() => null),
+                getPlatformTrafficBreakdown(articleScope, range).catch(() => []),
+                getVisitorGeography(articleScope, range).catch(() => null),
+                getVisitorAttributes(articleScope, range).catch(() => null),
+                getSearchQueries(articleScope, gscRange, 30).catch(() => []),
+            ]);
+            return { channels, daily, platforms, geography, attributes, queries };
+        })(),
     ]);
-    const extraById = new Map(articleExtras.map((e) => [e.id, e]));
+    const searchById = new Map(articleSearch.map((e) => [e.id, e.search]));
 
     const articles: CombinedArticleRow[] = posts.map((p) => {
         const ga = gaById.get(p.id);
-        const extra = extraById.get(p.id);
+        const search = searchById.get(p.id);
         const path =
             p.category?.isLocal && p.region
                 ? `/magazine/local/${p.region.slug}/${p.slug}`
@@ -130,8 +252,8 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
             url: `https://www.zinsight.co.kr${path}`,
             views: ga?.viewCount ?? 0,
             profileClicks: ga?.inboundClicks ?? 0,
-            searchImpressions: extra?.search?.impressions ?? null,
-            searchClicks: extra?.search?.clicks ?? null,
+            searchImpressions: search?.impressions ?? null,
+            searchClicks: search?.clicks ?? null,
         };
     });
 
@@ -143,6 +265,30 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
         searchImpressions: sum((a) => a.searchImpressions),
         searchClicks: sum((a) => a.searchClicks),
     };
+
+    // 프로필 + 기사 합산 방문 특성
+    const platforms = sumNamed(
+        [...(base.platformBreakdown ?? []), ...(articleAll?.platforms ?? [])].map((p) => ({ key: p.key, name: p.label, sessions: p.sessions }))
+    );
+    const cities = sumNamed(
+        [...(base.geography ?? []), ...(articleAll?.geography ?? [])].map((g) => ({ key: g.city, name: g.city, sessions: g.sessions }))
+    );
+    const devices = sumNamed(
+        [...(base.visitorAttributes?.devices ?? []), ...(articleAll?.attributes?.devices ?? [])].map((d) => ({
+            key: d.device,
+            name: d.device,
+            sessions: d.sessions,
+        }))
+    );
+    const newVsReturning = sumNamed(
+        [...(base.visitorAttributes?.newVsReturning ?? []), ...(articleAll?.attributes?.newVsReturning ?? [])]
+            .filter((r) => r.type === 'new' || r.type === 'returning') // '(not set)' 제외
+            .map((r) => ({
+            key: r.type,
+            name: r.type,
+            sessions: r.sessions,
+        }))
+    );
 
     return {
         org: base.org,
@@ -156,12 +302,20 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
             searchImpressions: profileSearch?.impressions ?? null,
             searchClicks: profileSearch?.clicks ?? null,
             channels: sumChannels([base.trafficSources ?? []]),
-            searchQueries: (base.searchQueries ?? []).slice(0, 10),
             outboundLinks: (base.outboundLinkTable ?? []).filter((l) => l.clicks > 0).slice(0, 8),
         },
         articles,
         articleTotals,
-        articleChannels: sumChannels(articleExtras.map((e) => e.channels ?? [])),
+        articleChannels: sumChannels([articleAll?.channels ?? []]),
+        /** 프로필·기사 합산 유입 채널 (요약 문장용) */
+        totalChannels: sumChannels([base.trafficSources ?? [], articleAll?.channels ?? []]),
+        trend: buildTrend(base.pageviews ?? [], articleAll?.daily ?? [], range, periodDays === 'all'),
+        trendMonthly: periodDays === 'all',
+        platforms: platforms.slice(0, 8),
+        cities: cities.filter((c) => c.key !== '(not set)').slice(0, 6),
+        devices,
+        newVsReturning,
+        searchQueries: mergeQueries(base.searchQueries ?? [], articleAll?.queries ?? [], 12),
         card: cardStats,
     };
 }

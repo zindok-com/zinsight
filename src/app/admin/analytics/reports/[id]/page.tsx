@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ReportSnapshotViewer } from './ReportSnapshotViewer';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: '애널리틱스 리포트' };
 
 interface Props {
     params: Promise<{ id: string }>;

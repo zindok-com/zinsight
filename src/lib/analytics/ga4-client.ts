@@ -8,6 +8,7 @@ import type {
 } from './types';
 import { measured } from './types';
 import { loadGoogleCredentials } from './google-credentials';
+import { exactPathRegex, isExactPagePath } from './page-scope';
 
 function getPropertyId(): string {
     if (process.env.GA4_PROPERTY_ID) {
@@ -159,14 +160,18 @@ const EXCLUDE_LINK_PAGE = {
     },
 };
 
-/** 주소에 slug가 포함된 페이지(링크 페이지 제외) */
+/** 조회 범위 조건: '^/'로 시작하는 경로 정규식이면 그 규칙대로(기업 프로필·기사 묶음), 아니면 주소에 slug 포함(기사 하나) */
+function pagePathExpr(scope: string) {
+    return isExactPagePath(scope)
+        ? { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: exactPathRegex(scope) } } }
+        : { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'CONTAINS', value: scope } } };
+}
+
+/** 조회 범위에 드는 페이지(링크 페이지 제외) */
 function slugPathFilter(slug: string) {
     return {
         andGroup: {
-            expressions: [
-                { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'CONTAINS', value: slug } } },
-                EXCLUDE_LINK_PAGE,
-            ],
+            expressions: [pagePathExpr(slug), EXCLUDE_LINK_PAGE],
         },
     };
 }
@@ -241,15 +246,7 @@ export async function getArticleEventCounts(
 
         const slugStr = String(slugOrId).trim();
         if (slugStr) {
-            expressions.push(
-                {
-                    filter: {
-                        fieldName: 'pagePath',
-                        stringFilter: { matchType: 'CONTAINS', value: slugStr },
-                    },
-                },
-                EXCLUDE_LINK_PAGE,
-            );
+            expressions.push(pagePathExpr(slugStr), EXCLUDE_LINK_PAGE);
         }
 
         const [res] = await safeRunReport({
@@ -757,12 +754,7 @@ export async function getOutboundLinkClicksByUrl(
                                 stringFilter: { matchType: 'EXACT', value: 'outbound_link_click' },
                             },
                         },
-                        {
-                            filter: {
-                                fieldName: 'pagePath',
-                                stringFilter: { matchType: 'CONTAINS', value: slug },
-                            },
-                        },
+                        pagePathExpr(slug),
                         EXCLUDE_LINK_PAGE,
                     ],
                 },

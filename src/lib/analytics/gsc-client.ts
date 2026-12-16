@@ -1,5 +1,6 @@
 import { google } from 'googleapis';
 import { loadGoogleCredentials } from './google-credentials';
+import { exactUrlRegex, isExactPagePath } from './page-scope';
 
 // ── 서비스 계정 인증 ──────────────────────────────────────────────
 function getAuth() {
@@ -31,6 +32,19 @@ function extractSlug(urlOrSlug: string): string {
     return parts[parts.length - 1] || cleaned;
 }
 
+/**
+ * page 필터. '^/'로 시작하는 경로 정규식(기업 프로필·기사 묶음)은 그 규칙대로,
+ * 그 밖(기사 slug·URL)은 마지막 경로 조각을 포함하는 페이지
+ */
+function pageFilter(pageUrlOrSlug: string) {
+    const scope = (pageUrlOrSlug ?? '').trim();
+    if (isExactPagePath(scope)) {
+        return { dimension: 'page', operator: 'includingRegex', expression: exactUrlRegex(scope) };
+    }
+    const slug = extractSlug(scope);
+    return { dimension: 'page', operator: 'contains', expression: slug };
+}
+
 // ── 페이지 검색 성과 (노출/클릭/CTR/순위) ─────────────────────────
 export async function getPagePerformance(
     pageUrlOrSlug: string,
@@ -40,7 +54,7 @@ export async function getPagePerformance(
         const auth = getAuth();
         if (!auth) return null;
         const sc = google.searchconsole({ version: 'v1', auth });
-        const targetSlug = extractSlug(pageUrlOrSlug);
+        const targetFilter = pageFilter(pageUrlOrSlug);
 
         const res = await sc.searchanalytics.query({
             siteUrl: SITE_URL,
@@ -51,11 +65,7 @@ export async function getPagePerformance(
                 dimensionFilterGroups: [
                     {
                         filters: [
-                            {
-                                dimension: 'page',
-                                operator: 'contains',
-                                expression: targetSlug,
-                            },
+                            targetFilter,
                         ],
                     },
                 ],
@@ -100,7 +110,7 @@ export async function getSearchAppearanceBreakdown(
         const auth = getAuth();
         if (!auth) return null;
         const sc = google.searchconsole({ version: 'v1', auth });
-        const targetSlug = extractSlug(pageUrlOrSlug);
+        const targetFilter = pageFilter(pageUrlOrSlug);
 
         const res = await sc.searchanalytics.query({
             siteUrl: SITE_URL,
@@ -111,11 +121,7 @@ export async function getSearchAppearanceBreakdown(
                 dimensionFilterGroups: [
                     {
                         filters: [
-                            {
-                                dimension: 'page',
-                                operator: 'contains',
-                                expression: targetSlug,
-                            },
+                            targetFilter,
                         ],
                     },
                 ],
@@ -150,7 +156,7 @@ export async function getGenerativeAIPerformance(
         const auth = getAuth();
         if (!auth) return null;
         const sc = google.searchconsole({ version: 'v1', auth });
-        const targetSlug = extractSlug(pageUrlOrSlug);
+        const targetFilter = pageFilter(pageUrlOrSlug);
 
         // searchAppearance 차원에서 'AI_OVERVIEW' 또는 'GENERATIVE_AI' 타입 필터링
         const res = await sc.searchanalytics.query({
@@ -162,11 +168,7 @@ export async function getGenerativeAIPerformance(
                 dimensionFilterGroups: [
                     {
                         filters: [
-                            {
-                                dimension: 'page',
-                                operator: 'contains',
-                                expression: targetSlug,
-                            },
+                            targetFilter,
                         ],
                     },
                 ],
@@ -212,7 +214,7 @@ export async function getSearchQueries(
         const auth = getAuth();
         if (!auth) return [];
         const sc = google.searchconsole({ version: 'v1', auth });
-        const targetSlug = extractSlug(pageUrlOrSlug);
+        const targetFilter = pageFilter(pageUrlOrSlug);
 
         const res = await sc.searchanalytics.query({
             siteUrl: SITE_URL,
@@ -220,15 +222,11 @@ export async function getSearchQueries(
                 startDate: dateRange.startDate,
                 endDate: dateRange.endDate,
                 dimensions: ['query'],
-                dimensionFilterGroups: targetSlug
+                dimensionFilterGroups: targetFilter.expression
                     ? [
                           {
                               filters: [
-                                  {
-                                      dimension: 'page',
-                                      operator: 'contains',
-                                      expression: targetSlug,
-                                  },
+                                  targetFilter,
                               ],
                           },
                       ]

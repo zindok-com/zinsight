@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { saveAnalyticsReport } from '@/actions/admin/analytics-actions';
 
 interface Props {
@@ -22,37 +23,37 @@ export function ReportExportModal({
 }: Props) {
     const [reportType, setReportType] = useState<'simple' | 'detailed'>('simple');
     const [isSaving, setIsSaving] = useState(false);
-    const [saved, setSaved] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const router = useRouter();
 
     const periodDaysMap: Record<string, number> = { '7': 7, '30': 30, '90': 90, 'all': 0 };
     const periodLabel: Record<string, string> = { '7': '최근 7일', '30': '최근 30일', '90': '최근 90일', 'all': '전체 기간' };
     const periodDays = periodDaysMap[currentPeriod] ?? 30;
     const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 
-    const handlePrint = async () => {
-        if (!saved) {
-            setIsSaving(true);
-            try {
-                await saveAnalyticsReport({
-                    entityType,
-                    entityId,
-                    entityName,
-                    reportType,
-                    periodDays,
-                    dataSnapshot: analyticsData,
-                });
-                setSaved(true);
-            } catch (e) {
-                console.error('[ReportExportModal] 스냅샷 저장 실패:', e);
-            } finally {
-                setIsSaving(false);
-            }
+    // 스냅샷을 저장한 뒤 리포트 화면(인쇄용 정리된 문서)으로 이동. 인쇄·PDF 저장은 그 화면에서 한다
+    // (예전에는 애널리틱스 화면 자체를 인쇄하려다 인쇄 대상이 없어 빈 쪽이 나왔다)
+    const handleCreate = async () => {
+        setIsSaving(true);
+        setError(null);
+        try {
+            const report = await saveAnalyticsReport({
+                entityType,
+                entityId,
+                entityName,
+                reportType,
+                periodDays,
+                dataSnapshot: analyticsData,
+            });
+            router.push(`/admin/analytics/reports/${report.id}`);
+        } catch (e) {
+            console.error('[ReportExportModal] 스냅샷 저장 실패:', e);
+            setError('리포트를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+            setIsSaving(false);
         }
-        window.print();
     };
 
     return (
-        <>
             <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                 <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 space-y-5">
                     <div className="flex items-center justify-between">
@@ -83,16 +84,18 @@ export function ReportExportModal({
                             ))}
                         </div>
                         <p className="text-[11px] text-muted-foreground">
-                            간편형: 핵심 수치 요약 / 상세형: 차트·퍼널·방문자 속성 전체 포함
+                            간편형: 핵심 수치·검색 성과·유입 채널 / 상세형: 세부 플랫폼·검색어·링크 클릭·지역·기기까지
                         </p>
                     </div>
 
                     <div className="rounded-xl bg-muted/50 p-3 text-xs text-muted-foreground space-y-0.5">
                         <p>📅 기간: {periodLabel[currentPeriod] ?? currentPeriod}</p>
                         <p>🕒 기준일: {today}</p>
-                        <p>🤖 포함 지표: AEO Answer Index (AI 인용률 변화) · 세부 플랫폼 유입처 · 전환 퍼널</p>
-                        <p>✅ 생성 시 데이터가 스냅샷으로 저장됩니다. 이력 → 관리 &gt; 애널리틱스 리포트</p>
+                        <p>✅ 지금 화면의 수치가 스냅샷으로 저장되고, 리포트 화면에서 인쇄·PDF 저장을 할 수 있습니다.</p>
+                        <p>📂 다시 보기: 관제 · 애널리틱스 &gt; 애널리틱스 리포트</p>
                     </div>
+
+                    {error && <p className="text-xs text-red-600">{error}</p>}
 
                     <div className="flex gap-3">
                         <button
@@ -102,26 +105,14 @@ export function ReportExportModal({
                             취소
                         </button>
                         <button
-                            onClick={handlePrint}
+                            onClick={handleCreate}
                             disabled={isSaving}
                             className="flex-1 py-2.5 rounded-xl bg-foreground text-background text-sm font-medium hover:opacity-90 disabled:opacity-50"
                         >
-                            {isSaving ? '저장 중…' : '🖨 인쇄 / PDF 저장'}
+                            {isSaving ? '저장 중…' : '리포트 만들기'}
                         </button>
                     </div>
                 </div>
             </div>
-
-            <style jsx global>{`
-                @media print {
-                    body > *:not(#analytics-print-target) {
-                        display: none !important;
-                    }
-                    #analytics-print-target {
-                        display: block !important;
-                    }
-                }
-            `}</style>
-        </>
     );
 }

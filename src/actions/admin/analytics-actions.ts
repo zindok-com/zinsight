@@ -22,6 +22,7 @@ import {
     getGenerativeAIPerformance,
     getSearchQueries,
 } from '@/lib/analytics/gsc-client';
+import { profilePageScope } from '@/lib/analytics/page-scope';
 import {
     getOrRunAeoAuditForArticle,
     getOrRunAeoAuditForOrganization,
@@ -394,6 +395,8 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
     const dateRange = buildDateRange(periodDays);
     const orgIdentifier = org.slug || String(org.id);
     const pageUrl = `https://www.zinsight.co.kr/companies/${orgIdentifier}`;
+    // 프로필 페이지만 집계 (slug 포함 조건이면 같은 slug가 들어간 기사 수치가 섞임)
+    const profileScope = profilePageScope(org.slug, org.id);
 
     // F-02: 조직 등록 링크 수집 (company_url + backlinks JSON)
     const orgLinks: string[] = [];
@@ -420,35 +423,35 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
         searchQueries,
         aeoAudit,
     ] = await Promise.all([
-        getArticlePageviews(orgIdentifier, dateRange).catch((err) => {
+        getArticlePageviews(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getArticlePageviews failed:', err?.message, err?.stack);
             return null;
         }),
-        getArticleEventCounts(orgIdentifier, 'outbound_link_click', dateRange).catch((err) => {
+        getArticleEventCounts(profileScope, 'outbound_link_click', dateRange).catch((err) => {
             console.error('[analytics-org] outbound_link_click failed:', err?.message, err?.stack);
             return null;
         }),
-        getArticleEventCounts(orgIdentifier, 'magazine_article_click', dateRange).catch((err) => {
+        getArticleEventCounts(profileScope, 'magazine_article_click', dateRange).catch((err) => {
             console.error('[analytics-org] magazine_article_click failed:', err?.message, err?.stack);
             return null;
         }),
-        getVisitorGeography(orgIdentifier, dateRange).catch((err) => {
+        getVisitorGeography(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getVisitorGeography failed:', err?.message, err?.stack);
             return null;
         }),
-        getTrafficSourceDetailed(orgIdentifier, dateRange).catch((err) => {
+        getTrafficSourceDetailed(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getTrafficSourceDetailed failed:', err?.message, err?.stack);
             return [];
         }),
-        getPlatformTrafficBreakdown(orgIdentifier, dateRange).catch((err) => {
+        getPlatformTrafficBreakdown(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getPlatformTrafficBreakdown failed:', err?.message, err?.stack);
             return [];
         }),
-        getVisitorAttributes(orgIdentifier, dateRange).catch((err) => {
+        getVisitorAttributes(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getVisitorAttributes failed:', err?.message, err?.stack);
             return { devices: [], hours: [], newVsReturning: [], browsers: [] };
         }),
-        getOutboundLinkClicksByUrl(orgIdentifier, dateRange).catch((err) => {
+        getOutboundLinkClicksByUrl(profileScope, dateRange).catch((err) => {
             console.error('[analytics-org] getOutboundLinkClicksByUrl failed:', err?.message, err?.stack);
             return [];
         }),
@@ -471,7 +474,7 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
             console.error('[analytics-org] linkedArticles failed:', err);
             return [];
         }),
-        getSearchQueries(orgIdentifier, buildGscDateRange(periodDays)).catch((err) => {
+        getSearchQueries(profileScope, buildGscDateRange(periodDays)).catch((err) => {
             console.error('[analytics-org] getSearchQueries failed:', err);
             return [];
         }),
@@ -484,7 +487,8 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
     // F-02: 등록 링크와 GA4 클릭수 LEFT JOIN (null-safe)
     const safeOutboundLinkClicks = outboundLinkClicks ?? [];
     const linkClickMap = new Map(safeOutboundLinkClicks.map((r) => [r.url, r.clicks]));
-    const outboundLinkTable = orgLinks.map((url) => {
+    // 같은 주소가 대표 홈페이지·백링크에 겹쳐 있으면 한 줄로
+    const outboundLinkTable = [...new Set(orgLinks)].map((url) => {
         let domain = '';
         try { domain = new URL(url).hostname.replace(/^www\./, ''); } catch { domain = url; }
         return { url, domain, clicks: linkClickMap.get(url) ?? 0 };
@@ -552,6 +556,7 @@ export async function saveAnalyticsReport({
             periodDays,
             dataSnapshot,
         },
+        select: { id: true },
     });
 }
 
