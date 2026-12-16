@@ -17,6 +17,7 @@ import {
     getVisitorGeography,
 } from '@/lib/analytics/ga4-client';
 import { getPagePerformance, getSearchQueries } from '@/lib/analytics/gsc-client';
+import type { PagePerformance } from '@/lib/analytics/gsc-client';
 import { articlePagesScope, profilePageScope } from '@/lib/analytics/page-scope';
 import { computeLinkPageStats, firstLinkPageStatsDate } from '@/lib/link-page-stats';
 import { toSharedStats, type SharedLinkStats } from '@/lib/stats-share';
@@ -33,6 +34,18 @@ export interface CombinedArticleRow {
     profileClicks: number;
     searchImpressions: number | null;
     searchClicks: number | null;
+    /** 구글 검색 평균 순위 (노출 가중), 노출이 없으면 null */
+    searchPosition: number | null;
+}
+
+/** 검색 수치를 읽는 데 필요한 보조 수치 (리포트의 '수치 읽는 법') */
+export interface CombinedSearchNotes {
+    /** 구글 이미지 검색 노출 (웹 검색 노출과 따로 셈, 합계에 넣지 않음) */
+    imageImpressions: { profile: number; articles: number };
+    /** 검색어별로 확인되는 노출 / 웹 검색 노출 전체. 구글은 검색 횟수가 적은 검색어를 공개하지 않는다 */
+    queryCoverage: { withQuery: number; total: number };
+    /** GA4 기준 구글에서 들어온 방문(세션). Search Console 클릭과 비교용 */
+    googleVisits: { profile: number; articles: number };
 }
 
 export interface CombinedChannelRow {
@@ -207,9 +220,17 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
     );
     const articleScope = articlePagesScope(posts.map((p) => p.slug));
 
-    const [articleSearch, profileSearch, cardStats, articleAll] = await Promise.all([
-        Promise.all(posts.map(async (p) => ({ id: p.id, search: await getPagePerformance(p.slug, gscRange).catch(() => null) }))),
-        getPagePerformance(profilePageScope(base.org.slug, base.org.id), gscRange).catch(() => null),
+    const profileScope = profilePageScope(base.org.slug, base.org.id);
+    const noSearch = async (): Promise<PagePerformance | null> => null;
+    const [articleSearch, profileSearch, cardStats, articleAll, profileImage, articleImage, profileQueries] = await Promise.all([
+        // 기사마다 그 기사 주소만 (slug 포함 조건이면 slug가 겹치는 다른 기사 노출까지 더해진다)
+        Promise.all(
+            posts.map(async (p) => ({
+                id: p.id,
+                search: await getPagePerformance(articlePagesScope([p.slug]) ?? p.slug, gscRange).catch(() => null),
+            }))
+        ),
+        getPagePerformance(profileScope, gscRange).catch(() => null),
         (async (): Promise<SharedLinkStats | null> => {
             let from = range.startDate;
             if (periodDays === 'all') {
@@ -231,10 +252,14 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
                 getPlatformTrafficBreakdown(articleScope, range).catch(() => []),
                 getVisitorGeography(articleScope, range).catch(() => null),
                 getVisitorAttributes(articleScope, range).catch(() => null),
-                getSearchQueries(articleScope, gscRange, 30).catch(() => []),
+                // 공개 비율 계산을 위해 검색어 전체를 받는다 (표에는 상위만)
+                getSearchQueries(articleScope, gscRange, 1000).catch(() => []),
             ]);
             return { channels, daily, platforms, geography, attributes, queries };
         })(),
+        getPagePerformance(profileScope, gscRange, 'image').catch(() => null),
+        articleScope ? getPagePerformance(articleScope, gscRange, 'image').catch(() => null) : noSearch(),
+        getSearchQueries(profileScope, gscRange, 1000).catch(() => []),
     ]);
     const searchById = new Map(articleSearch.map((e) => [e.id, e.search]));
 
@@ -254,6 +279,7 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
             profileClicks: ga?.inboundClicks ?? 0,
             searchImpressions: search?.impressions ?? null,
             searchClicks: search?.clicks ?? null,
+            searchPosition: search && search.impressions > 0 ? search.position : null,
         };
     });
 
@@ -264,6 +290,16 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
         profileClicks: sum((a) => a.profileClicks),
         searchImpressions: sum((a) => a.searchImpressions),
         searchClicks: sum((a) => a.searchClicks),
+    };
+
+    const totalWebImpressions = (profileSearch?.impressions ?? 0) + articleTotals.searchImpressions;
+    const queryImpressions = [...profileQueries, ...(articleAll?.queries ?? [])].reduce((s, q) => s + q.impressions, 0);
+    const googleSessions = (list: Array<{ key: string; sessions: number }> | undefined) =>
+        (list ?? []).filter((p) => p.key === 'google').reduce((s, p) => s + p.sessions, 0);
+    const searchNotes: CombinedSearchNotes = {
+        imageImpressions: { profile: profileImage?.impressions ?? 0, articles: articleImage?.impressions ?? 0 },
+        queryCoverage: { withQuery: Math.min(queryImpressions, totalWebImpressions), total: totalWebImpressions },
+        googleVisits: { profile: googleSessions(base.platformBreakdown), articles: googleSessions(articleAll?.platforms) },
     };
 
     // 프로필 + 기사 합산 방문 특성
@@ -301,6 +337,7 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
             articleClicks: base.summary.articleClicksFromProfile,
             searchImpressions: profileSearch?.impressions ?? null,
             searchClicks: profileSearch?.clicks ?? null,
+            searchPosition: profileSearch && profileSearch.impressions > 0 ? profileSearch.position : null,
             channels: sumChannels([base.trafficSources ?? []]),
             outboundLinks: (base.outboundLinkTable ?? []).filter((l) => l.clicks > 0).slice(0, 8),
         },
@@ -315,7 +352,8 @@ export async function getOrgCombinedReport(orgId: number, periodDays: CombinedRe
         cities: cities.filter((c) => c.key !== '(not set)').slice(0, 6),
         devices,
         newVsReturning,
-        searchQueries: mergeQueries(base.searchQueries ?? [], articleAll?.queries ?? [], 12),
+        searchQueries: mergeQueries(profileQueries, articleAll?.queries ?? [], 12),
+        searchNotes,
         card: cardStats,
     };
 }

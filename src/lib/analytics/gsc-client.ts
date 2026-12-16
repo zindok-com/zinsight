@@ -49,6 +49,8 @@ function pageFilter(pageUrlOrSlug: string) {
 export async function getPagePerformance(
     pageUrlOrSlug: string,
     dateRange: DateRange,
+    /** 'web' = 구글 웹 검색(기본), 'image' = 구글 이미지 검색 */
+    searchType: 'web' | 'image' = 'web',
 ): Promise<PagePerformance | null> {
     try {
         const auth = getAuth();
@@ -62,6 +64,7 @@ export async function getPagePerformance(
                 startDate: dateRange.startDate,
                 endDate: dateRange.endDate,
                 dimensions: ['page'],
+                type: searchType,
                 dimensionFilterGroups: [
                     {
                         filters: [

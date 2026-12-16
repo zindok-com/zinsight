@@ -66,6 +66,11 @@ const VISITOR_TYPE_NAME: Record<string, string> = { new: '처음 방문', return
 const QUERY_SOURCE_NAME: Record<CombinedQueryRow['source'], string> = { profile: '프로필', articles: '기사', both: '둘 다' };
 
 const n = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('ko-KR'));
+/** 클릭률 (노출이 없으면 —) */
+const ctr = (clicks: number | null | undefined, impressions: number | null | undefined) =>
+    impressions ? formatPercent((clicks ?? 0) / impressions) : '—';
+/** 구글 검색 평균 순위 */
+const rank = (v: number | null | undefined) => (v == null ? '—' : `${v.toFixed(1)}위`);
 
 function parsePeriod(p?: string): CombinedReportPeriod {
     if (p === '7') return 7;
@@ -238,6 +243,23 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
             : `${data.range.startDate} ~ ${data.range.endDate}`;
     const searchImpressions = (profile.searchImpressions ?? 0) + articleTotals.searchImpressions;
     const searchClicks = (profile.searchClicks ?? 0) + articleTotals.searchClicks;
+    const notes = data.searchNotes;
+    // 노출 가중 평균 순위 (Search Console과 같은 방식)
+    const weightedPosition = (rows: Array<{ searchImpressions: number | null; searchPosition: number | null }>) => {
+        let imp = 0;
+        let acc = 0;
+        for (const r of rows) {
+            if (!r.searchImpressions || r.searchPosition == null) continue;
+            imp += r.searchImpressions;
+            acc += r.searchImpressions * r.searchPosition;
+        }
+        return imp > 0 ? acc / imp : null;
+    };
+    const articlePosition = weightedPosition(articles);
+    const totalPosition = weightedPosition([...articles, profile]);
+    const imageTotal = notes.imageImpressions.profile + notes.imageImpressions.articles;
+    const coverageRate = notes.queryCoverage.total > 0 ? notes.queryCoverage.withQuery / notes.queryCoverage.total : null;
+    const googleArticleVisits = notes.googleVisits.articles;
 
     // 1쪽 '한눈에 보기' 문장 (데이터가 있는 것만)
     const highlights: string[] = [];
@@ -320,7 +342,11 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                             { label: '기업 프로필 조회', value: n(profile.views) },
                             { label: '연결 기사', value: `${n(articleTotals.count)}건` },
                             { label: '기사 조회 합계', value: n(articleTotals.views) },
-                            { label: '구글 검색 노출', value: n(searchImpressions), sub: `검색 클릭 ${n(searchClicks)}회` },
+                            {
+                                label: '구글 검색 노출',
+                                value: n(searchImpressions),
+                                sub: `프로필 ${n(profile.searchImpressions)} · 기사 ${n(articleTotals.searchImpressions)} · 클릭 ${n(searchClicks)}`,
+                            },
                             {
                                 label: '기사 → 프로필 이동',
                                 value: n(articleTotals.profileClicks),
@@ -347,52 +373,78 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                         <TrendBars points={data.trend} monthly={data.trendMonthly} />
                     </Section>
 
-                    <Section title="기사별 성과" note="발행 순. 검색 노출·클릭은 구글 검색 결과에 기사가 보인 횟수와 눌린 횟수입니다.">
-                        {articles.length === 0 ? (
-                            <EmptyNote />
-                        ) : (
-                            <div className="overflow-x-auto">
-                                <table className="w-full min-w-[560px] text-xs">
-                                    <thead>
-                                        <tr className="border-b border-slate-200 text-left text-slate-500">
-                                            <th className="py-1.5 pr-2 font-semibold">발행일</th>
-                                            <th className="py-1.5 pr-2 font-semibold">기사</th>
-                                            <th className="py-1.5 pl-2 text-right font-semibold">조회</th>
-                                            <th className="py-1.5 pl-2 text-right font-semibold">검색 노출</th>
-                                            <th className="py-1.5 pl-2 text-right font-semibold">검색 클릭</th>
-                                            <th className="py-1.5 pl-2 text-right font-semibold">프로필 이동</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {articles.map((a) => (
-                                            <tr key={a.id} className="border-b border-slate-100 align-top">
-                                                <td className="whitespace-nowrap py-1.5 pr-2 tabular-nums text-slate-500">{a.publishedAt ?? '—'}</td>
-                                                <td className="py-1.5 pr-2">
-                                                    <a href={a.url} target="_blank" rel="noreferrer" className="font-medium text-slate-800 hover:underline break-keep">
-                                                        {a.title}
-                                                    </a>
-                                                </td>
-                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.views)}</td>
-                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchImpressions)}</td>
-                                                <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchClicks)}</td>
-                                                <td className="py-1.5 pl-2 text-right tabular-nums font-semibold text-indigo-700">{n(a.profileClicks)}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                    <tfoot>
-                                        <tr className="border-t-2 border-slate-300 font-bold">
-                                            <td className="py-1.5 pr-2" colSpan={2}>
-                                                합계
+                    <Section
+                        title="페이지별 성과"
+                        note="조회는 모든 경로로 페이지를 연 횟수(GA4), 검색 노출·클릭·순위는 구글 웹 검색 결과 기준(Search Console)입니다. 기사는 발행 순."
+                    >
+                        <div className="overflow-x-auto">
+                            <table className="w-full min-w-[600px] text-xs">
+                                <thead>
+                                    <tr className="border-b border-slate-200 text-left text-slate-500">
+                                        <th className="py-1.5 pr-2 font-semibold">발행일</th>
+                                        <th className="py-1.5 pr-2 font-semibold">페이지</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">조회</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">검색 노출</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">검색 클릭</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">클릭률</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">평균 순위</th>
+                                        <th className="py-1.5 pl-2 text-right font-semibold">프로필 이동</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr className="border-b border-slate-200 bg-slate-50 align-top">
+                                        <td className="py-1.5 pr-2 text-slate-400">—</td>
+                                        <td className="py-1.5 pr-2 font-semibold text-slate-800">기업 프로필</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(profile.views)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(profile.searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(profile.searchClicks)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{ctr(profile.searchClicks, profile.searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{rank(profile.searchPosition)}</td>
+                                        <td className="py-1.5 pl-2 text-right text-slate-400">—</td>
+                                    </tr>
+                                    {articles.map((a) => (
+                                        <tr key={a.id} className="border-b border-slate-100 align-top">
+                                            <td className="whitespace-nowrap py-1.5 pr-2 tabular-nums text-slate-500">{a.publishedAt ?? '—'}</td>
+                                            <td className="py-1.5 pr-2">
+                                                <a href={a.url} target="_blank" rel="noreferrer" className="font-medium text-slate-800 hover:underline break-keep">
+                                                    {a.title}
+                                                </a>
                                             </td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.views)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchImpressions)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchClicks)}</td>
-                                            <td className="py-1.5 pl-2 text-right tabular-nums text-indigo-700">{n(articleTotals.profileClicks)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.views)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchImpressions)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{n(a.searchClicks)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{ctr(a.searchClicks, a.searchImpressions)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums">{rank(a.searchPosition)}</td>
+                                            <td className="py-1.5 pl-2 text-right tabular-nums font-semibold text-indigo-700">{n(a.profileClicks)}</td>
                                         </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-                        )}
+                                    ))}
+                                </tbody>
+                                <tfoot>
+                                    <tr className="border-t-2 border-slate-300 font-semibold">
+                                        <td className="py-1.5 pr-2" colSpan={2}>
+                                            기사 합계 ({n(articleTotals.count)}건)
+                                        </td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.views)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(articleTotals.searchClicks)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{ctr(articleTotals.searchClicks, articleTotals.searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{rank(articlePosition)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums text-indigo-700">{n(articleTotals.profileClicks)}</td>
+                                    </tr>
+                                    <tr className="font-bold">
+                                        <td className="py-1.5 pr-2" colSpan={2}>
+                                            전체 (프로필 + 기사)
+                                        </td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n((profile.views ?? 0) + articleTotals.views)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{n(searchClicks)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{ctr(searchClicks, searchImpressions)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums">{rank(totalPosition)}</td>
+                                        <td className="py-1.5 pl-2 text-right tabular-nums text-indigo-700">{n(articleTotals.profileClicks)}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
                     </Section>
                 </div>
 
@@ -417,11 +469,22 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
                         <Section title="들어온 곳 상위" note="네이버·구글·ChatGPT 등 실제 출처별 방문 (프로필+기사)">
-                            <CompactBars rows={namedRows(data.platforms, platformName)} limit={6} />
+                            <CompactBars rows={namedRows(data.platforms, platformName)} limit={5} />
                         </Section>
-                        <Section title="구글 검색어 상위" note={`노출 많은 순 (Search Console, ${data.gscRange.endDate}까지)`}>
+                        <Section
+                            title="구글 검색어 상위"
+                            note={
+                                coverageRate != null && notes.queryCoverage.withQuery > 0
+                                    ? `노출 많은 순. 검색어가 공개된 노출 ${n(notes.queryCoverage.withQuery)}/${n(notes.queryCoverage.total)}회 (${formatPercent(coverageRate)})`
+                                    : '노출 많은 순 (Search Console)'
+                            }
+                        >
                             {data.searchQueries.length === 0 ? (
-                                <EmptyNote />
+                                <p className="py-3 text-xs leading-relaxed text-slate-500">
+                                    {notes.queryCoverage.total > 0
+                                        ? `구글 검색 노출 ${n(notes.queryCoverage.total)}회가 있었지만, 구글은 검색한 사람이 적은 검색어를 개인정보 보호를 위해 공개하지 않아 확인되는 검색어가 없습니다.`
+                                        : '이 기간에 구글 검색 노출이 없습니다.'}
+                                </p>
                             ) : (
                                 <table className="w-full text-xs">
                                     <thead>
@@ -433,7 +496,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {data.searchQueries.slice(0, 7).map((q) => (
+                                        {data.searchQueries.slice(0, 6).map((q) => (
                                             <tr key={q.query} className="border-b border-slate-100 leading-tight">
                                                 <td className="max-w-0 truncate py-0.5 pr-2 w-full" title={q.query}>
                                                     {q.query}
@@ -473,8 +536,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                 items={[
                                     ['조회', n(profile.views)],
                                     ['외부 링크 클릭', n(profile.outboundClicks)],
-                                    ['구글 검색 노출', n(profile.searchImpressions)],
-                                    ['구글 검색 클릭', n(profile.searchClicks)],
+                                    ['구글 검색 노출 · 클릭', `${n(profile.searchImpressions)} · ${n(profile.searchClicks)}`],
                                     ['프로필 → 기사 이동', n(profile.articleClicks)],
                                 ]}
                             />
@@ -489,7 +551,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                         share: total > 0 ? l.clicks / total : 0,
                                     }));
                                 })()}
-                                limit={4}
+                                limit={3}
                             />
                         </Section>
                         {card ? (
@@ -499,12 +561,11 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                         ['방문', `${n(card.views)} (순방문 ${n(card.uniqueViews)}명)`],
                                         ['링크 클릭', n(card.clicks)],
                                         ['외부 이동 비율', formatPercent(card.outboundRate)],
-                                        ['문의하기 클릭', n(card.inquiryClicks)],
-                                        ['영상 시청', n(card.videoPlays)],
+                                        ['문의하기 클릭 · 영상 시청', `${n(card.inquiryClicks)} · ${n(card.videoPlays)}`],
                                     ]}
                                 />
                                 <h3 className="mb-1 mt-2 text-xs font-semibold text-slate-600">상위 링크 (클릭 순)</h3>
-                                <CompactBars rows={linkRows(card)} limit={4} />
+                                <CompactBars rows={linkRows(card)} limit={3} />
                             </Section>
                         ) : (
                             <Section title="진사이트 카드 (링크 페이지)">
@@ -513,12 +574,28 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                         )}
                     </div>
 
-                    <p className="text-[10px] leading-relaxed text-slate-500">
-                        집계 기준: 조회·유입 경로·지역·기기·링크 이동은 Google Analytics 4(진사이트 운영 주소 방문만), 검색 노출·클릭·검색어는 Google Search
-                        Console(최근 2일 제외, {data.gscRange.endDate}까지) 기준입니다. 기업 프로필 수치는 프로필 페이지만 세며(옛 주소 /insight-radar 포함), 기사
-                        수치와 겹치지 않습니다. 기사 → 프로필 이동은 기사 본문에서 기업 프로필 링크를 누른 횟수입니다. AI 서비스 답변 안에서 읽힌 횟수처럼
-                        외부에서 측정할 수 없는 노출은 포함하지 않습니다. 개인을 알 수 있는 정보는 포함하지 않습니다.
-                    </p>
+                    <section className="rounded-lg bg-slate-50 px-3 py-2 text-[10px] leading-relaxed text-slate-600">
+                        <h3 className="mb-0.5 text-[11px] font-bold text-slate-700">수치 읽는 법 · 조회와 검색 노출이 다른 이유</h3>
+                        <ul className="list-disc space-y-0.5 pl-3.5">
+                            <li>
+                                <b>검색 노출</b>은 구글 검색 결과에 보인 횟수(누르지 않아도 1회), <b>조회</b>는 네이버·직접 방문·SNS 등 모든 경로로 페이지를 연
+                                횟수라 서로 다릅니다. 기사 조회 {n(articleTotals.views)}회 중 구글을 거쳐 온 방문은 {n(googleArticleVisits)}회입니다.
+                            </li>
+                            <li>
+                                검색 클릭(Search Console {n(searchClicks)}회)과 구글 유입 방문(GA4 {n(googleArticleVisits + notes.googleVisits.profile)}회)은 집계
+                                도구가 달라 다릅니다 (이미지·디스커버 유입, 분석 쿠키 거부 등).
+                            </li>
+                            <li>
+                                구글 이미지 검색 노출 {n(imageTotal)}회(프로필 {n(notes.imageImpressions.profile)}·기사 {n(notes.imageImpressions.articles)})는 웹
+                                검색 노출에 넣지 않았습니다. 검색 수치는 구글 집계가 늦어 {data.gscRange.endDate}까지, 조회는 {data.range.endDate}까지입니다.
+                            </li>
+                            <li>
+                                프로필은 프로필 주소(옛 /insight-radar 포함), 기사는 각 기사 주소만 세어 겹치지 않습니다. 조회·유입·지역·기기·링크 이동은 Google
+                                Analytics 4, 검색 수치는 Google Search Console 기준이며, AI 답변 안에서 읽힌 횟수는 측정할 수 없어 빠집니다. 개인 정보는
+                                포함하지 않습니다.
+                            </li>
+                        </ul>
+                    </section>
                     <ShareFooter />
                 </div>
             </article>
