@@ -6,7 +6,7 @@ import { CreateOrganizationButton } from './create-organization-button';
 import { InviteLinkPanel } from './InviteLinkPanel';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ClipboardList } from 'lucide-react';
+import { ClipboardList, Download } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,6 +56,19 @@ export default async function CompaniesPage() {
           </Button>
           <CreateOrganizationButton regions={regions} />
           <ImportButton />
+          {/* AEO 검증(aeo-check)용 전체 조직 데이터. CSV 앞 8열은 aeo-check data/orgs.csv와 같은 순서 */}
+          <Button variant="outline" asChild>
+            <a href="/admin/companies/aeo-export?format=csv" download className="flex items-center gap-2" title="조직 요약 (aeo-check orgs.csv 형식)">
+              <Download className="w-4 h-4" />
+              AEO용 CSV
+            </a>
+          </Button>
+          <Button variant="outline" asChild>
+            <a href="/admin/companies/aeo-export?format=json" download className="flex items-center gap-2" title="조직 상세: 프로필·공식 채널·공개 기사">
+              <Download className="w-4 h-4" />
+              AEO용 JSON
+            </a>
+          </Button>
         </div>
       </div>
 

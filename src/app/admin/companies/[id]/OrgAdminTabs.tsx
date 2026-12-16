@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BarChart3, Edit, Inbox, Link2 } from 'lucide-react';
+import { BarChart3, Download, Edit, Inbox, Link2 } from 'lucide-react';
 
 export type OrgAdminTab = 'edit' | 'analytics' | 'link-analytics' | 'leads';
 
@@ -41,6 +41,17 @@ export function OrgAdminTabs({ orgId, active, unreadLeads }: { orgId: number | s
                     </Link>
                 );
             })}
+            {/* AEO 검증(aeo-check)용 이 조직 데이터: 프로필 사실·공식 채널·공개 기사 */}
+            <a
+                href={`/admin/companies/aeo-export?format=json&id=${orgId}`}
+                download
+                title="AEO 검증용 조직 데이터 (JSON): 프로필·공식 채널·공개 기사"
+                className="ml-auto h-10 px-1 text-sm text-muted-foreground hover:text-foreground flex items-center gap-1.5 whitespace-nowrap"
+            >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">AEO 데이터</span>
+                <span className="sm:hidden">AEO</span>
+            </a>
         </div>
     );
 }
