@@ -2,6 +2,7 @@
 
 import { requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
+import { getMagazinePostPath } from '@/lib/site';
 import {
     getGSCConnectionStatus,
     getIndexedPages,
@@ -143,10 +144,7 @@ export async function getGoogleIndexingReport(periodDays: number | 'all' = 30) {
 
     // 3. 기사별 색인 여부 매칭
     const articleIndexReport = posts.map((post) => {
-        const isLocal = post.category?.isLocal;
-        const localPath = `/magazine/local/${post.region?.slug || 'unknown'}/${post.slug}`;
-        const nonLocalPath = `/magazine/tech-marketing/${post.slug}`;
-        const targetPath = isLocal ? localPath : nonLocalPath;
+        const targetPath = getMagazinePostPath(post);
 
         const gscData = indexedUrlMap.get(targetPath) || indexedUrlMap.get(post.slug);
 

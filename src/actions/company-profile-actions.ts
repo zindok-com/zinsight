@@ -6,6 +6,7 @@ import { type RadarSort } from '@/lib/radar';
 import { normalizeExtraMaterials } from '@/lib/org-materials';
 import { resolveOrgChannels } from '@/lib/org-channels';
 import { ACTIVE_CHANNELS } from '@/lib/org-channel-store';
+import { getMagazinePostPath } from '@/lib/site';
 
 // ─────────────────────────────────────────────
 // 타입 정의
@@ -303,11 +304,8 @@ export async function getRadarCompanyDetail(companyIdOrSlug: number | string) {
     // 자체 매거진 포스트 기사 (MagazinePostOrganization)
     const magazineArticles = company.magazinePosts.map((mp: any) => {
         const post = mp.magazinePost;
-        const regionSlug = post.region?.slug || '';
-        const isLocal = post.category?.isLocal || false;
-        const link = isLocal
-            ? `/magazine/local/${regionSlug}/${post.slug}`
-            : `/magazine/tech-marketing/${post.slug}`;
+        // 지역 카테고리라도 지역이 없으면 tech-marketing 주소에서 열린다 (기사 페이지·sitemap과 같은 규칙)
+        const link = getMagazinePostPath(post);
 
         let parsedLead = '';
         try {
