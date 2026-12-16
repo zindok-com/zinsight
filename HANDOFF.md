@@ -1,11 +1,16 @@
 # HANDOFF — zinsight
-갱신: 2026-12-03 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-16 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
-사이트 메타데이터 최종 형식 적용 + 프로필 제목·지역 표기 조정 — 커밋 완료, push는 사용자 승인 대기(두 번 모두 한 번에).
-매거진 리드·클로징, 프로필 메타 1차(1744d15)는 push 완료, 배포 후 운영 확인 남음.
+CMS 리포트 기능 점검·수정 + 조직 통합 리포트 2쪽 확장 — 커밋 완료(2e63dd3), push는 사용자 승인 대기.
+운영 패스키: Vercel Production 환경변수 WEBAUTHN_RP_ID 누락이 원인 → 사용자가 추가·재배포 후 확인 필요.
 
 ## 현재 상태
+- 완료·커밋(push 전): CMS 리포트 점검 (2e63dd3)
+  - 프로필 GA4·GSC 조회를 'slug 포함' → 프로필 경로 정확 일치(src/lib/analytics/page-scope.ts profilePageScope: /companies·옛 /insight-radar, slug·숫자 ID). 진독은 누적 프로필 조회 335→146, 검색 노출 499→86으로 바로잡힘(기사 수치가 섞여 있었음)
+  - 리포트 생성 모달: 빈 쪽 인쇄 → 스냅샷 저장 후 /admin/analytics/reports/{id}로 이동. 뷰어 필드 이름 오류(플랫폼 label·sharePct, 지역 sessions) 수정, 인쇄 시 사이드바 숨김
+  - 통합 리포트 1쪽 요약·2쪽 상세. 기사 묶음은 articlePagesScope 정규식 한 번 조회. 인쇄 모의 측정 1쪽 906px·2쪽 975px(A4 가용 약 1032px)
+- 완료·push: 통합 리포트 첫 버전(d05aff7), 진사이트 카드 제목 '{조직명} | 진사이트'(95a8b09), 메타데이터 3차(8e382f3)
 - 완료·커밋(push 전): 프로필 제목·지역 표기 조정 (058e492 뒤 작업 커밋)
   - 프로필 제목 "{조직명}({별칭}) 기업 프로필"(pickTitleAlias: 법인 표기만 다른 별칭 제외, 조직명 20자 초과 시 생략). 지역·핵심키워드 뺌
   - 자동 설명 지역은 짧은 이름, 대학=교육기관·교육/공공/협회/재단=기관
@@ -27,7 +32,9 @@
 - 완료·push: 미리보기와 공개 기사 본문 공용 렌더러 통일 (0acfc8b)
 
 ## 다음 할 일 (우선순위 순)
-0. 메타 커밋 push(사용자 승인 후). 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
+0. 2e63dd3 push(사용자 승인 후) → 운영에서 통합 리포트 실제 인쇄(PDF) 2쪽 확인. 운영 패스키: 사용자가 WEBAUTHN_RP_ID 추가·재배포하면 POST /api/auth/passkey/login/options 200 확인
+0-1. 후속 후보: 조직 애널리틱스 AEO 문구에 조직 이름 빠짐(AeoAnswerIndexSection audit.targetName 빈 값), slug를 바꾼 조직의 옛 slug 경로 조회는 프로필 수치에서 빠짐(예: daelim-uc)
+0-2. 메타 관련: 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 운영 /companies 제목의 지역 순서(공개 조직 수 순) 확인. 후속 후보: foundingDate를 ISO 8601로(지금 "2024. 4. 1" 형식, Rich Results 경고), postalCode 없음 경고, subjectOf 기사 image·author 없음 경고, OG 이미지가 전 조직 공통 아이콘
 1. cfb07d9·82e03b1·0acfc8b 배포 후 운영 확인: 리드 새 모양, 클로징 기본(점선) 그대로인지
 2. 편집기에서 '클로징 강조' 켜고 실제 저장 → 공개 화면 반영 확인 (저장 경로는 아직 미테스트)
 3. (확인 필요) 연관 조직 없는 기사는 공개 페이지 xl에서 본문이 1104px까지 넓어짐(코드상 계산, 화면 미확인)
@@ -50,7 +57,8 @@
 ## 주의 · 막힌 점
 - dev 서버 실행 중 next typegen·pnpm build 금지
 - dev 서버는 새 Tailwind 임의값 클래스를 못 잡을 때가 있음 → dev 서버 재시작
-- 이 PC: python은 스토어 스텁, 파일 일괄 수정은 node 사용. 소스는 CRLF. tsx 미설치
+- 이 PC: python은 스토어 스텁, 파일 일괄 수정은 node 사용. 소스는 CRLF. tsx 미설치(.ts 임시 실행은 node --experimental-strip-types)
+- GA4 조회는 운영 호스트만 센다(withProductionHost) → 개발 서버 화면 수치 = 운영 방문 수치
 - 개발 DB 임시 조회·수정: node --env-file=.env --env-file-if-exists=.env.local 로 mariadb 드라이버(@prisma/adapter-mariadb 의존성) 직접 사용
 - 리드 있는 공개 기사만 개발 DB에 있음(test1 id 30은 리드 없음이지만 공개 404)
 - 편집 화면에 '자동 임시 보관본' 알림이 뜰 수 있음(열람만 해도 생김)
@@ -59,6 +67,9 @@
 - 이 PC에 gh CLI 없음
 
 ## 핵심 파일
+- src/lib/analytics/page-scope.ts — GA4·GSC 조회 범위(프로필 정확 경로, 기사 묶음 정규식)
+- src/actions/admin/org-combined-report-actions.ts · src/app/admin/companies/[id]/analytics/report/page.tsx — 조직 통합 리포트
+- src/components/admin/analytics/ReportExportModal.tsx · src/app/admin/analytics/reports/[id]/ReportSnapshotViewer.tsx — 스냅샷 리포트
 - src/components/magazine/ArticleBody.tsx — 공용 본문 렌더러(리드·클로징 스타일, closingHighlight)
 - src/components/public/magazine/MagazinePostDetail.tsx — 공개 기사 화면
 - src/components/admin/magazine/MagazineFullPreview.tsx — 관리자 미리보기
