@@ -46,7 +46,7 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 - handoff 커밋은 따로 push하지 않고 작업 커밋과 함께 push (Vercel 빌드 절약)
 
 ## 주의 · 막힌 점
-- 운영 DB 직접 조회 불가: ssh 별칭 ncp-db가 운영 DB 터널(MariaDB 10.11)이지만 운영 접속 계정이 zinsight env에 없음. env 파일 내용 확인은 권한 규칙으로 막힘 → 운영 값은 운영 CMS 내보내기나 공개 페이지·GA4·GSC로 확인
+- 운영 DB 조회(12-17~): ssh -N ncp-db 터널(로컬 23306) + .env.local의 PROD_READONLY_DATABASE_URL(조회 전용 계정). 이 값의 호스트는 터널이 아니라서 접속할 때 호스트만 127.0.0.1:23306으로 바꿔 씀. env 파일 내용 읽기는 권한 규칙으로 막힘
 - 개발 DB(zinsight-db 터널, MariaDB 10.6)는 예전 운영 사본으로 보임(추정): 조직 번호가 운영과 같음. 단 daelim-college처럼 사본 이후 생긴 조직은 없음
 - 조직 235번은 8월에 '대림대학교'(daelim-uc)였다가 부트캠프 사업단(daelim-university-bootcamp)으로 바뀐 조직. 측정 대상 daelim-college와 다름
 - dev 서버 실행 중 next typegen·pnpm build 금지 (멈춘 뒤 build, 끝나면 preview_start zinsight-dev)
