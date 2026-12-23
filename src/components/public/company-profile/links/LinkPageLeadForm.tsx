@@ -12,6 +12,8 @@ interface LinkPageLeadFormProps {
     orgName: string;
     /** 하단 바에서 단독 버튼인지(강조) 문의하기 옆 보조 버튼인지 */
     primary: boolean;
+    /** 카드 테마용 버튼 모양 (없으면 기본 디자인) */
+    triggerClassName?: string;
 }
 
 const inputClass =
@@ -21,7 +23,7 @@ const inputClass =
  * 링크 페이지 '연락처 남기기': 하단 시트(dialog)로 이름·연락처·메모를 받아 접수.
  * 접수 내용은 진사이트 관리자 화면의 '받은 연락처'에서 확인하고 해당 기관에 전달.
  */
-export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormProps) {
+export function LinkPageLeadForm({ slug, orgName, primary, triggerClassName }: LinkPageLeadFormProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const formRef = useRef<HTMLFormElement>(null);
     const uid = useId();
@@ -100,9 +102,10 @@ export function LinkPageLeadForm({ slug, orgName, primary }: LinkPageLeadFormPro
                 data-link-label="연락처 남기기"
                 data-link-kind="cta"
                 className={
-                    primary
+                    triggerClassName ??
+                    (primary
                         ? 'flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-zi-blue text-[15px] font-bold text-white transition-colors hover:bg-zi-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zi-blue'
-                        : 'mx-auto flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold text-zi-text-sub underline-offset-4 transition-colors hover:text-zi-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue rounded-lg'
+                        : 'mx-auto flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold text-zi-text-sub underline-offset-4 transition-colors hover:text-zi-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue rounded-lg')
                 }
             >
                 <NotebookPen className={primary ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />

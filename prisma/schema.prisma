@@ -31,6 +31,10 @@ model Organization {
   contact_email    String?  @db.VarChar(255) // 공개 문의 이메일
   contact_phone    String?  @db.VarChar(50) // 공개 문의 전화
   tagline          String?  @db.VarChar(60) // 목록용 한 줄 소개 (40자 이내 권장)
+  card_theme       String   @default("default") @db.VarChar(20) // 진사이트 카드 테마 (src/lib/card-theme.ts)
+  card_color       String?  @db.VarChar(7) // 카드 대표색 #RRGGBB (비우면 테마 기본색)
+  card_color_sub   String?  @db.VarChar(7) // 카드 보조색
+  card_logo_url    String?  @db.VarChar(512) // 테마 배경 위에 얹을 투명 로고
   is_featured      Boolean  @default(false)
   region_id        Int      @map("region_id")
   created_at       DateTime @default(now())

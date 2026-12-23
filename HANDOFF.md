@@ -1,11 +1,16 @@
 # HANDOFF — zinsight
-갱신: 2026-12-16 18:30 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-24 02:11 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하고, AEO 측정 폴더(workspace/aeo-check)와 데이터를 주고받는 기반을 만든다.
 
 ## 현재 상태
-- 모두 push 완료(최신 0f49889). 미커밋 작업 없음
+- 커밋(push 전): 진사이트 카드 디자인 테마 — 관제 화면(night)·컬러 블록(block)·타임라인(timeline) + 기본
+  - companies에 card_theme·card_color·card_color_sub·card_logo_url 추가(마이그레이션 20261224100000, 개발 DB 적용됨, 운영은 Vercel 빌드 때 적용)
+  - 관리자 조직 편집 > '진사이트 카드 테마'에서 선택·미리보기·저장. 미리보기 주소 /companies/{slug}/links/preview는 관리자만(운영 빌드에서 404 확인)
+  - 모든 조직은 기본 테마로 시작. 개발 DB만 ittech·epeav·narrivo에 테마·로고를 넣어 둠
+  - next.config.js CSP frame-src에 'self' 추가(관리자 미리보기 iframe용)
+- 완료·push: 지역 없는 지역 카테고리 기사의 프로필 링크 깨짐 수정 (99d334f)
 - 완료·push: AEO 검증용 조직 데이터 내보내기 (eb7b9ae)
   - GET /admin/companies/aeo-export?format=csv|json[&id=] — 관리자 전용, DB 조회만
   - CSV 앞 8열 = aeo-check data/orgs.csv 순서, JSON = 프로필 사실·공식 채널·공개 기사(문의 이메일·전화·통계 제외)
@@ -25,6 +30,7 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
   - orgs.csv 등록일·첫 기사일: zindok 08-14·05-20, crewvation 09-07·09-07, daelim-college 11-16(추정)·11-16
 
 ## 다음 할 일 (우선순위 순)
+0. 카드 테마 push 후 운영 관리자에서 아이티테크=관제 화면(#18113E·#15ACE1), 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
 1. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
 2. 운영 CMS 'AEO용 CSV'로 daelim-college 등록일 확정 → aeo-check orgs.csv의 '(추정)' 지우고 COLLAB.md 답 갱신
 3. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
@@ -58,6 +64,7 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 - aeo-check 폴더는 고객 자료라 이 저장소에 복사하지 않음(위치만 안내)
 
 ## 핵심 파일
+- src/lib/card-theme.ts · src/components/public/company-profile/links/ThemedLinkPage.tsx · card-themes.module.css — 카드 테마(색·명암비 자동 보정, 배치, 스타일)
 - src/lib/analytics/page-scope.ts — GA4·GSC 조회 범위(프로필 정확 경로, 기사 정규식)
 - src/lib/analytics/gsc-client.ts — getPagePerformance(searchType, rowLimit 1000), getSearchQueries
 - src/actions/admin/org-combined-report-actions.ts · src/app/admin/companies/[id]/analytics/report/page.tsx — 조직 통합 리포트

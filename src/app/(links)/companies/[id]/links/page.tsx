@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ChevronRight, ExternalLink, Mail, Phone } from 'lucide-react';
-import { getOrgLinkPage, type LinkPageInquiry, type LinkPageLink } from '@/lib/org-link-page';
-import { linkPageKindOf, type LinkPageLinkKind } from '@/lib/org-links';
-import { CHANNEL_TYPES } from '@/lib/org-channels';
+import { ChevronRight } from 'lucide-react';
+import { getOrgLinkPage } from '@/lib/org-link-page';
 import { formatRadarDate, getOrgInitial } from '@/lib/radar';
 import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
 import { LinkPageTracker } from '@/components/public/company-profile/links/LinkPageTracker';
 import { LinkPageVideo } from '@/components/public/company-profile/links/LinkPageVideo';
 import { LinkPageLeadForm } from '@/components/public/company-profile/links/LinkPageLeadForm';
+import { ThemedLinkPage } from '@/components/public/company-profile/links/ThemedLinkPage';
+import { iconLabel, InquiryIcon, inquiryLabel, isExternal, linkTrackAttrs, trackAttrs } from '@/components/public/company-profile/links/link-page-parts';
 import { siteConfig } from '@/config/site';
 
 // 링크 페이지는 사이트 공통 헤더·푸터 없이 단독 화면으로 렌더링 (명함 QR·SNS 프로필 링크용)
@@ -38,10 +38,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const cardClass =
     'flex min-h-[76px] items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-zi-line transition-colors hover:bg-zi-tint active:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue';
 
-function isExternal(url: string): boolean {
-    return /^https?:\/\//i.test(url);
-}
-
 function Thumb({ src, fallback }: { src: string | null; fallback?: React.ReactNode }) {
     return (
         <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-zi-tint">
@@ -55,19 +51,11 @@ function Thumb({ src, fallback }: { src: string | null; fallback?: React.ReactNo
     );
 }
 
-// 통계 수집 속성 (kind는 통계용 종류: external | internal | cta | social)
-function trackAttrs(link: { key: string; label: string; kind: LinkPageLinkKind }) {
-    return { 'data-link-key': link.key, 'data-link-label': link.label, 'data-link-kind': link.kind };
-}
-
-function linkTrackAttrs(link: LinkPageLink) {
-    return trackAttrs({ key: link.key, label: link.label, kind: linkPageKindOf(link) });
-}
-
 export default async function OrgLinksPage({ params }: PageProps) {
     const { id } = await params;
     const data = await getOrgLinkPage(decodeURIComponent(id));
     if (!data) notFound();
+    if (data.cardTheme.theme !== 'default') return <ThemedLinkPage data={data} />;
 
     const profilePath = `/companies/${encodeURIComponent(data.slug)}`;
     const iconLinks = data.links.filter((l) => l.display === 'icon');
@@ -244,21 +232,4 @@ export default async function OrgLinksPage({ params }: PageProps) {
             <LinkPageTracker slug={data.slug} orgId={data.id} />
         </div>
     );
-}
-
-// 통계에 남는 문의 라벨 (수단별로 구분)
-function inquiryLabel(inquiry: LinkPageInquiry): string {
-    return inquiry.type === 'tel' ? '문의하기 (전화)' : inquiry.type === 'mail' ? '문의하기 (메일)' : '문의하기 (문의 페이지)';
-}
-
-function InquiryIcon({ type, className = 'h-4 w-4' }: { type: LinkPageInquiry['type']; className?: string }) {
-    if (type === 'tel') return <Phone className={className} aria-hidden="true" />;
-    if (type === 'mail') return <Mail className={className} aria-hidden="true" />;
-    return <ExternalLink className={className} aria-hidden="true" />;
-}
-
-function iconLabel(link: LinkPageLink): string {
-    // 아이콘만 보이므로 종류 이름을 함께 읽어 줌 (문구가 종류 이름과 같으면 한 번만)
-    const typeLabel = link.channelType === 'other' || link.channelType === 'homepage' ? null : CHANNEL_TYPES[link.channelType].label;
-    return typeLabel && link.label !== typeLabel ? `${typeLabel}: ${link.label}` : link.label;
 }

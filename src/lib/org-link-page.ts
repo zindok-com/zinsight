@@ -6,6 +6,7 @@ import { buildListTagline } from '@/lib/radar';
 import { deriveDefaultOrgLinks, type OrgLinkDisplay } from '@/lib/org-links';
 import { CHANNEL_TYPES, channelTypeOf, detectChannelType, resolveOrgChannels, type ChannelType } from '@/lib/org-channels';
 import { ACTIVE_CHANNELS } from '@/lib/org-channel-store';
+import { toCardTheme, type CardThemeSettings } from '@/lib/card-theme';
 
 export interface LinkPageLink {
     /** 클릭 집계 키: 공식 채널은 ch:{id}. 채널 이전 전 조직은 link:{id} 또는 기본 링크 auto:{n} */
@@ -44,6 +45,7 @@ export interface LinkPageData {
     videoPosterUrl: string | null;
     articles: LinkPageArticle[];
     links: LinkPageLink[];
+    cardTheme: CardThemeSettings;
 }
 
 /** 링크 페이지 데이터. 관리자 등록 링크가 없으면 기존 외부 링크·홈페이지·소개자료로 기본 목록 구성 */
@@ -67,6 +69,10 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             contact_phone: true,
             video_url: true,
             video_poster_url: true,
+            card_theme: true,
+            card_color: true,
+            card_color_sub: true,
+            card_logo_url: true,
             links: { where: { is_visible: true }, orderBy: [{ sort_order: 'asc' }, { id: 'asc' }] },
             channels: ACTIVE_CHANNELS,
             cardItems: { select: { channel_id: true, display: true, subtitle: true, thumbnail_url: true, sort_order: true, is_visible: true } },
@@ -126,6 +132,12 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             date: p.publishedAt ?? p.createdAt,
         })),
         links,
+        cardTheme: {
+            theme: toCardTheme(org.card_theme),
+            color: org.card_color,
+            colorSub: org.card_color_sub,
+            logoUrl: safeHttpUrl(org.card_logo_url) ?? null,
+        },
     };
 });
 

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
 import { OrgLinksManager } from './OrgLinksManager';
+import { CardThemeEditor } from './CardThemeEditor';
 import { prepareChannels, resolveOrgChannels, type ChannelRow } from '@/lib/org-channels';
 import { siteConfig } from '@/config/site';
 import { OfficialChannelsEditor, channelInputsOf, channelRowsFrom, type ChannelEditorRow } from './OfficialChannelsEditor';
@@ -715,6 +716,8 @@ export function CompanyEditClient({ company: initialCompany, regions }: Props) {
                     />
 
                     <OrgLinksManager organizationId={company.id} slug={company.slug || ''} reloadKey={cardReloadKey} />
+
+                    <CardThemeEditor organizationId={company.id} slug={company.slug || ''} />
 
 
                     {/* 사업 요약 및 키워드 카드 */}

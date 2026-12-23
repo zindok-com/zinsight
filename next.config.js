@@ -15,7 +15,7 @@ const contentSecurityPolicy = [
     "font-src 'self' data: https://fonts.gstatic.com",
     // GA4 수집 주소(analytics.google.com, www.google.com/g/collect 포함), 브라우저 직접 업로드(NCP), Vercel 분석
     `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://news.google.com https://vitals.vercel-insights.com https://kr.object.ncloudstorage.com https://*.kr.object.ncloudstorage.com https://vercel.live wss://ws-us3.pusher.com`,
-    "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://news.google.com https://vercel.live",
+    "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://news.google.com https://vercel.live",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
