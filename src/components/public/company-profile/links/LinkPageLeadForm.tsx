@@ -4,6 +4,7 @@ import { useId, useRef, useState, useTransition } from 'react';
 import { CheckCircle2, NotebookPen, X } from 'lucide-react';
 import { submitLinkPageLead } from '@/actions/link-page-lead-actions';
 import { siteConfig } from '@/config/site';
+import { DEFAULT_LEAD_LABEL } from '@/lib/card-theme';
 import { LEAD_MEMO_MAX, LEAD_NAME_MAX, LEAD_PHONE_MAX, LEAD_EMAIL_MAX, normalizeLeadInput, validateLeadInput, type LeadField } from '@/lib/link-page-lead';
 import { getLinkPageSource, isInternalTraffic } from '@/components/public/company-profile/links/LinkPageTracker';
 
@@ -12,6 +13,8 @@ interface LinkPageLeadFormProps {
     orgName: string;
     /** 하단 바에서 단독 버튼인지(강조) 문의하기 옆 보조 버튼인지 */
     primary: boolean;
+    /** 회사별 버튼 문구 (없으면 '연락처 남기기'). 접수 창 제목·동의 문구·통계 이름은 그대로 둔다 */
+    label?: string | null;
     /** 카드 테마용 버튼 모양 (없으면 기본 디자인) */
     triggerClassName?: string;
 }
@@ -23,7 +26,7 @@ const inputClass =
  * 링크 페이지 '연락처 남기기': 하단 시트(dialog)로 이름·연락처·메모를 받아 접수.
  * 접수 내용은 진사이트 관리자 화면의 '받은 연락처'에서 확인하고 해당 기관에 전달.
  */
-export function LinkPageLeadForm({ slug, orgName, primary, triggerClassName }: LinkPageLeadFormProps) {
+export function LinkPageLeadForm({ slug, orgName, primary, label, triggerClassName }: LinkPageLeadFormProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const formRef = useRef<HTMLFormElement>(null);
     const uid = useId();
@@ -32,6 +35,8 @@ export function LinkPageLeadForm({ slug, orgName, primary, triggerClassName }: L
     const [done, setDone] = useState(false);
     const [memoLength, setMemoLength] = useState(0);
     const [pending, startTransition] = useTransition();
+
+    const text = label || DEFAULT_LEAD_LABEL;
 
     const open = () => {
         setDone(false);
@@ -109,7 +114,7 @@ export function LinkPageLeadForm({ slug, orgName, primary, triggerClassName }: L
                 }
             >
                 <NotebookPen className={primary ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
-                {primary ? '연락처 남기기' : '연락처 남기기 →'}
+                {primary ? text : `${text} →`}
             </button>
 
             <dialog

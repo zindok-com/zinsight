@@ -16,6 +16,17 @@ export interface CardThemeSettings {
     color: string | null;
     colorSub: string | null;
     logoUrl: string | null;
+    /** 연락처 접수 버튼 문구. 비우면 DEFAULT_LEAD_LABEL. 테마와 상관없이 모든 카드에 적용 */
+    leadLabel: string | null;
+}
+
+export const DEFAULT_LEAD_LABEL = '연락처 남기기';
+export const LEAD_LABEL_MAX = 20;
+
+/** 버튼 문구 정리: 공백 정돈, 길이 제한. 비었거나 기본 문구면 null */
+export function normalizeLeadLabel(v: unknown): string | null {
+    const text = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, LEAD_LABEL_MAX).trim() : '';
+    return text && text !== DEFAULT_LEAD_LABEL ? text : null;
 }
 
 type Rgb = [number, number, number];

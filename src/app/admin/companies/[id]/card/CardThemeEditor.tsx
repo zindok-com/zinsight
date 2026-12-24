@@ -9,11 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
 import { getOrganizationCardTheme, saveOrganizationCardTheme } from '@/actions/admin/org-card-theme-actions';
 import { useUnsavedGuard } from '@/hooks/use-unsaved-guard';
-import { CARD_THEMES, CARD_THEME_INFO, normalizeHex, type CardThemeSettings } from '@/lib/card-theme';
+import { CARD_THEMES, CARD_THEME_INFO, DEFAULT_LEAD_LABEL, LEAD_LABEL_MAX, normalizeHex, normalizeLeadLabel, type CardThemeSettings } from '@/lib/card-theme';
 
-const EMPTY: CardThemeSettings = { theme: 'default', color: null, colorSub: null, logoUrl: null };
+const EMPTY: CardThemeSettings = { theme: 'default', color: null, colorSub: null, logoUrl: null, leadLabel: null };
 
-/** 진사이트 카드 디자인 테마: 테마·대표색·보조색·투명 로고를 고르고 저장 전에 미리 본다 */
+/** 진사이트 카드 디자인 테마: 테마·대표색·보조색·투명 로고·연락처 버튼 문구를 고르고 저장 전에 미리 본다 */
 export function CardThemeEditor({ organizationId, slug, previewKey }: { organizationId: number; slug: string; previewKey: number }) {
     const [value, setValue] = useState<CardThemeSettings>(EMPTY);
     const [saved, setSaved] = useState<CardThemeSettings>(EMPTY);
@@ -39,7 +39,7 @@ export function CardThemeEditor({ organizationId, slug, previewKey }: { organiza
     const patch = (next: Partial<CardThemeSettings>) => setValue((prev) => ({ ...prev, ...next }));
     const info = CARD_THEME_INFO[value.theme];
     const themed = value.theme !== 'default';
-    const dirty = (['theme', 'color', 'colorSub', 'logoUrl'] as const).some((k) => value[k] !== saved[k]);
+    const dirty = (['theme', 'color', 'colorSub', 'logoUrl', 'leadLabel'] as const).some((k) => value[k] !== saved[k]);
     useUnsavedGuard(dirty);
     const invalid = themed && [value.color, value.colorSub].some((c) => c && !normalizeHex(c));
 
@@ -61,6 +61,8 @@ export function CardThemeEditor({ organizationId, slug, previewKey }: { organiza
     if (color) query.set('color', color);
     if (colorSub) query.set('sub', colorSub);
     if (value.logoUrl) query.set('logo', value.logoUrl);
+    const leadLabel = normalizeLeadLabel(value.leadLabel);
+    if (leadLabel) query.set('lead', leadLabel);
 
     return (
         <Card>
@@ -99,6 +101,24 @@ export function CardThemeEditor({ organizationId, slug, previewKey }: { organiza
                                     </span>
                                 </button>
                             ))}
+                        </div>
+
+                        <div className="max-w-md">
+                            <label htmlFor="card-lead-label" className="mb-1 block text-xs font-semibold text-slate-600">
+                                연락처 버튼 문구 (선택)
+                            </label>
+                            <Input
+                                id="card-lead-label"
+                                value={value.leadLabel ?? ''}
+                                onChange={(e) => patch({ leadLabel: e.target.value || null })}
+                                placeholder={`비우면 '${DEFAULT_LEAD_LABEL}'`}
+                                maxLength={LEAD_LABEL_MAX}
+                                aria-describedby="card-lead-label-help"
+                                className="h-9"
+                            />
+                            <p id="card-lead-label-help" className="mt-1 text-xs text-slate-500">
+                                남기면 무엇을 받는지 알 수 있게 적습니다. 예: 도입 상담 받기 ({LEAD_LABEL_MAX}자까지, 모든 테마에 적용)
+                            </p>
                         </div>
 
                         {themed && (

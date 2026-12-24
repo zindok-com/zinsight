@@ -35,6 +35,7 @@ model Organization {
   card_color       String?  @db.VarChar(7) // 카드 대표색 #RRGGBB (비우면 테마 기본색)
   card_color_sub   String?  @db.VarChar(7) // 카드 보조색
   card_logo_url    String?  @db.VarChar(512) // 테마 배경 위에 얹을 투명 로고
+  card_lead_label  String?  @db.VarChar(20) // 카드 연락처 버튼 문구 (비우면 '연락처 남기기')
   is_featured      Boolean  @default(false)
   region_id        Int      @map("region_id")
   created_at       DateTime @default(now())

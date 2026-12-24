@@ -237,7 +237,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                 문의하기
                             </a>
                         )}
-                        <LinkPageLeadForm slug={data.slug} orgName={data.name} primary={!inquiry} />
+                        <LinkPageLeadForm slug={data.slug} orgName={data.name} primary={!inquiry} label={data.cardTheme.leadLabel} />
                     </div>
                 </div>
             </main>

@@ -78,6 +78,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             card_color: true,
             card_color_sub: true,
             card_logo_url: true,
+            card_lead_label: true,
             links: { where: { is_visible: true }, orderBy: [{ sort_order: 'asc' }, { id: 'asc' }] },
             channels: ACTIVE_CHANNELS,
             cardItems: { select: { channel_id: true, display: true, subtitle: true, thumbnail_url: true, sort_order: true, is_visible: true } },
@@ -144,6 +145,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             color: org.card_color,
             colorSub: org.card_color_sub,
             logoUrl: safeHttpUrl(org.card_logo_url) ?? null,
+            leadLabel: org.card_lead_label,
         },
     };
 });

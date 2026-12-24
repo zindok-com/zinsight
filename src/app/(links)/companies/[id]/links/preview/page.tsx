@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isAdminRequest } from '@/lib/admin-auth';
 import { getOrgLinkPage } from '@/lib/org-link-page';
-import { normalizeHex, toCardTheme } from '@/lib/card-theme';
+import { normalizeHex, normalizeLeadLabel, toCardTheme } from '@/lib/card-theme';
 import { safeHttpUrl } from '@/lib/utils';
 import { ThemedLinkPage } from '@/components/public/company-profile/links/ThemedLinkPage';
 
@@ -31,6 +31,7 @@ export default async function CardThemePreviewPage({ params, searchParams }: Pag
                     color: normalizeHex(query.color),
                     colorSub: normalizeHex(query.sub),
                     logoUrl: safeHttpUrl(typeof query.logo === 'string' ? query.logo : null) ?? null,
+                    leadLabel: normalizeLeadLabel(query.lead),
                 },
             }}
         />

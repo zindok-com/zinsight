@@ -49,6 +49,7 @@ export function ThemedLinkPage({ data, preview = false }: { data: LinkPageData; 
                         slug={data.slug}
                         orgName={data.name}
                         primary={!data.inquiry}
+                        label={data.cardTheme.leadLabel}
                         triggerClassName={data.inquiry ? s.leadLink : s.cta}
                     />
                 </div>
