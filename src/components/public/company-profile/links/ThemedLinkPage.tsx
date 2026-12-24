@@ -45,7 +45,12 @@ export function ThemedLinkPage({ data, preview = false }: { data: LinkPageData; 
                             문의하기
                         </a>
                     )}
-                    <LinkPageLeadForm slug={data.slug} orgName={data.name} primary={!data.inquiry} triggerClassName={data.inquiry ? s.leadLink : s.cta} />
+                    <LinkPageLeadForm
+                        slug={data.slug}
+                        orgName={data.name}
+                        primary={!data.inquiry}
+                        triggerClassName={data.inquiry ? s.leadLink : s.cta}
+                    />
                 </div>
             </main>
             {!preview && <LinkPageTracker slug={data.slug} orgId={data.id} />}
@@ -155,7 +160,7 @@ function CardLinkRow({ link }: { link: LinkPageLink }) {
     );
 }
 
-/** 관제 화면: 최신 기사 사진에 카메라 감지 모서리 */
+/** 관제 화면: 최신 기사 사진에 카메라 감지 모서리. 고객 링크를 프로필보다 위에 둔다 */
 function NightCard({ data, video }: BodyProps) {
     const { icons, cards, buttons } = groupLinks(data.links);
     const [lead, ...rest] = data.articles;
@@ -187,12 +192,6 @@ function NightCard({ data, video }: BodyProps) {
                     <CardLinkRow key={l.key} link={l} />
                 ))}
                 <ul className={s.buttons}>
-                    <li>
-                        <a href={profileHref(data)} {...profileAttrs}>
-                            {PROFILE_LABEL}
-                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        </a>
-                    </li>
                     {buttons.map((l) => (
                         <li key={l.key}>
                             <a href={l.url} {...externalAttrs(l.url)} {...linkTrackAttrs(l)}>
@@ -201,6 +200,12 @@ function NightCard({ data, video }: BodyProps) {
                             </a>
                         </li>
                     ))}
+                    <li>
+                        <a href={profileHref(data)} {...profileAttrs}>
+                            {PROFILE_LABEL}
+                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        </a>
+                    </li>
                 </ul>
             </div>
         </>
@@ -268,19 +273,10 @@ function displayHost(url: string): string | null {
     }
 }
 
-/** 타임라인: 로고에서 시작한 선 위에 프로필 → 기사 → 링크 */
+/** 타임라인: 로고에서 시작한 선 위에 기사 → 고객 링크 → 프로필 */
 function TimelineCard({ data, vars, video }: BodyProps) {
     const { icons, cards, buttons } = groupLinks(data.links);
     const items: Array<{ key: string; node: ReactNode }> = [
-        {
-            key: 'profile',
-            node: (
-                <a href={profileHref(data)} {...profileAttrs}>
-                    <span className={s.title}>{PROFILE_LABEL}</span>
-                    <span className={s.meta}>개요 · 제품·서비스 · 주요 활동</span>
-                </a>
-            ),
-        },
         ...data.articles.map((a) => ({
             key: `article:${a.id}`,
             node: (
@@ -301,6 +297,15 @@ function TimelineCard({ data, vars, video }: BodyProps) {
                 </a>
             ),
         })),
+        {
+            key: 'profile',
+            node: (
+                <a href={profileHref(data)} {...profileAttrs}>
+                    <span className={s.title}>{PROFILE_LABEL}</span>
+                    <span className={s.meta}>개요 · 제품·서비스 · 주요 활동</span>
+                </a>
+            ),
+        },
     ];
     return (
         <>

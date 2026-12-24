@@ -39,7 +39,7 @@
 .night .logoTile { padding: 6px; }
 .night .head h1 { font-size: 26px; }
 .night .head p, .night .social { grid-column: 1 / -1; }
-.night .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; color: #dbe1ef; }
+.night .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 15px; color: #dbe1ef; }
 .night .social a { border-radius: 6px; background: #ffffff1f; }
 .night .social a:hover { background: #ffffff33; }
 .night .body { padding-top: 16px; }
@@ -72,7 +72,8 @@
 .block .logo { max-width: 250px; height: 60px; }
 .block .logo.logoTile { width: 60px; height: 60px; padding: 6px; }
 .block .head h1 { margin-top: 14px; font-size: 26px; }
-.block .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 6px; font-size: 17px; font-weight: 700; line-height: 1.45; }
+/* 19px 굵은 글씨: 대표색 위 흰 글씨 기준을 3:1로 쓰는 조건 (card-theme.ts) */
+.block .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; margin-top: 6px; font-size: 19px; font-weight: 700; line-height: 1.45; }
 .block .lead { display: block; }
 .block .frame { display: block; overflow: hidden; }
 .block .lead .photo { width: 100%; aspect-ratio: 2 / 1; }
