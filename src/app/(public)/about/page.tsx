@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ExternalLink, Newspaper, Radar } from 'lucide-react';
 import { isPagePublished, siteConfig } from '@/config/site';
 import { getPublishedPostPaths } from '@/actions/public/magazine-actions';
+import { AiCitationCases } from '@/components/public/about/AiCitationCases';
 import {
     buildBreadcrumbId,
     buildSiteOrganizationJsonLd,
@@ -21,7 +22,7 @@ export const revalidate = 3600;
 
 const PATH = '/about';
 const PAGE_URL = `${SITE_BASE_URL}${PATH}`;
-const { brand, company, about, contact } = siteConfig;
+const { brand, company, identity, about, contact } = siteConfig;
 const published = isPagePublished('about');
 
 const title = `${brand.name} 소개`;
@@ -103,21 +104,55 @@ export default async function AboutPage() {
         <div className="bg-zi-surface">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
-            {/* 정체성 */}
-            <section className="mx-auto max-w-zi-container px-4 sm:px-6 pt-10 pb-10 sm:pt-20 sm:pb-16 text-center">
-                <h1 className="mb-4 font-h1 text-[26px] sm:text-[34px] lg:text-h1 leading-tight text-zi-primary break-keep">{title}</h1>
-                <p className="mx-auto max-w-3xl text-[17px] sm:text-[20px] font-semibold leading-relaxed text-zi-text break-keep">{about.identity}</p>
+            {/* 정체성·슬로건 (문구: src/config/site.ts identity·about.identity) */}
+            <section className="bg-zi-navy py-14 text-center sm:py-24">
+                <div className="mx-auto max-w-zi-container px-4 sm:px-6">
+                    <p className="mb-4 inline-flex rounded-full border border-zi-on-navy-label/35 bg-zi-on-navy-label/[0.12] px-3.5 py-1 text-[13px] sm:text-[15px] font-semibold text-zi-on-navy-label break-keep">{identity.tagline}</p>
+                    <h1 className="mb-5 font-h1 text-[26px] sm:text-[34px] lg:text-h1 font-bold leading-tight text-white break-keep">
+                        <span className="sr-only">{title} · </span>
+                        {identity.slogan}
+                    </h1>
+                    <p className="mx-auto max-w-3xl text-body-md sm:text-body-lg text-zi-on-navy break-keep">
+                        {about.identity} {identity.heroDescription}
+                    </p>
+                    <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                        <Link
+                            href="/magazine"
+                            className="inline-flex min-h-11 items-center justify-center rounded-zi-btn bg-zi-brand px-8 py-3 text-ui-label text-white transition-colors hover:bg-zi-brand-hover"
+                        >
+                            매거진 읽기
+                        </Link>
+                        <Link
+                            href="/companies"
+                            className="inline-flex min-h-11 items-center justify-center rounded-zi-btn border border-white/50 px-8 py-3 text-ui-label text-white transition-colors hover:bg-white/10"
+                        >
+                            기업 프로필 둘러보기
+                        </Link>
+                        {/* AI 노출 진단 버튼 슬롯: 상품 확정 후 설정에서 켬 */}
+                        {about.aiDiagnosis.enabled && about.aiDiagnosis.href && (
+                            <Link
+                                href={about.aiDiagnosis.href}
+                                className="inline-flex min-h-11 items-center justify-center rounded-zi-btn border border-zi-on-navy-label/60 px-8 py-3 text-ui-label text-zi-on-navy-label transition-colors hover:bg-white/10"
+                            >
+                                {about.aiDiagnosis.label}
+                            </Link>
+                        )}
+                    </div>
+                </div>
             </section>
 
+            {/* AI 인용 사례 (aiCitations, 공개 동의된 사례만) — 없으면 '이렇게 작동합니다' 3단계 */}
+            <AiCitationCases cases={siteConfig.aiCitations} />
+
             {/* 매거진·기업 프로필 */}
-            <section aria-labelledby="about-what" className="border-t border-zi-divider bg-white py-12 sm:py-16">
+            <section aria-labelledby="about-what" className="py-12 sm:py-16">
                 <div className="mx-auto max-w-zi-container px-4 sm:px-6">
                     <h2 id="about-what" className={sectionTitle}>
                         {brand.name}가 하는 일
                     </h2>
                     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
                         {SECTIONS.map(({ icon: Icon, ...item }) => (
-                            <li key={item.name} className="flex flex-col rounded-zi-card border border-zi-divider bg-zi-surface p-5 sm:p-6">
+                            <li key={item.name} className="flex flex-col rounded-zi-card border border-zi-divider bg-white p-5 sm:p-6">
                                 <h3 className="mb-2 flex items-center gap-2 text-[17px] font-bold text-zi-text">
                                     <Icon className="h-5 w-5 text-zi-primary" aria-hidden="true" />
                                     {item.name}

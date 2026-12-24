@@ -14,7 +14,7 @@ export default async function HeadlinesPage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">지면 대표 기사 설정</h1>
-                <p className="text-muted-foreground">홈 화면 캐러셀, 포털 메인/사이드바 및 각 지면별 대표 피처드 기사를 노출 위치에 맞춰 편리하게 설정합니다.</p>
+                <p className="text-muted-foreground">홈 화면 톱·주요 기사, 포털 메인/사이드바 및 각 지면별 대표 피처드 기사를 노출 위치에 맞춰 편리하게 설정합니다.</p>
             </div>
 
             <Card>

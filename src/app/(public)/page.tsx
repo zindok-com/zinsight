@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getRadarCompanies } from '@/actions/company-profile-actions';
-import { getHeadlineMagazinePosts } from '@/actions/public/magazine-actions';
-import { MagazineCarousel } from '@/components/public/home/MagazineCarousel';
-import { AiCitationCases } from '@/components/public/home/AiCitationCases';
+import { getHomeFrontPosts, getRegions } from '@/actions/public/magazine-actions';
+import { HomeFrontPage } from '@/components/public/home/HomeFrontPage';
 import { buildSiteOrganizationJsonLd, serializeJsonLd, SITE_BASE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_ORGANIZATION_ID, SITE_WEBSITE_ID } from '@/lib/site';
 import { siteConfig } from '@/config/site';
 
@@ -29,11 +27,11 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicHomePage() {
-    const { identity, home } = siteConfig;
     // 홈 페이지에 필요한 데이터를 병렬로 조회
-    const [{ companies: featuredCompanies }, headlinePosts] = await Promise.all([
-        getRadarCompanies({}, 1, 3),
-        getHeadlineMagazinePosts(),
+    const [{ companies }, { top, latest }, regions] = await Promise.all([
+        getRadarCompanies({}, 1, 8),
+        getHomeFrontPosts(),
+        getRegions(),
     ]);
 
     // WebSite + Organization + Navigation JSON-LD 구조화 데이터
@@ -75,110 +73,12 @@ export default async function PublicHomePage() {
 
     return (
         <>
-            <div className="min-h-screen bg-white text-zi-text">
             {/* JSON-LD 구조화 데이터 */}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
             />
-            {/* ─────────────────────────────── */}
-            {/* Hero 섹션 */}
-            {/* ─────────────────────────────── */}
-            <section className="relative overflow-hidden bg-zi-navy pb-16 pt-10 sm:pb-32 sm:pt-20">
-                <div className="relative z-10 mx-auto max-w-zi-container px-4 sm:px-6 text-center">
-                    {/* 헤드라인: 보조 문구·슬로건·설명은 src/config/site.ts identity */}
-                    <p className="mb-3 sm:mb-4 inline-flex rounded-full border border-zi-on-navy-label/35 bg-zi-on-navy-label/[0.12] px-3.5 py-1 text-[13px] sm:text-[15px] font-semibold tracking-wide text-zi-on-navy-label break-keep">{identity.tagline}</p>
-                    <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 leading-tight text-white mb-5 sm:mb-8 break-keep">
-                        {identity.slogan}
-                    </h1>
-                    <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-zi-on-navy max-w-3xl mx-auto mb-8 sm:mb-12 break-keep">
-                        {identity.heroDescription}
-                    </p>
-
-                    {/* 통합 검색바 (기업 프로필 이동 버튼으로 사용되던 부분 주석 처리) */}
-                    {/* 
-                    <div className="mx-auto mb-12 max-w-2xl relative">
-                        <Link href="/companies" className="group relative block">
-                            <div className="flex h-16 w-full items-center rounded-zi-btn border border-zi-outline-variant bg-zi-surface pl-14 pr-6 transition-all shadow-sm group-hover:shadow-md group-hover:border-zi-primary-container">
-                                <svg
-                                    className="absolute left-4 h-6 w-6 text-zi-outline"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={2}
-                                >
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
-                                <span className="text-body-md font-body-md text-zi-on-surface-variant">
-                                    산업, 기업 또는 최신 트렌드를 검색하세요
-                                </span>
-                            </div>
-                        </Link>
-                    </div>
-                    */}
-
-                    {/* CTA 버튼 */}
-                    <div className="flex flex-col justify-center gap-3 sm:flex-row mt-2 px-2 sm:px-0">
-                        <Link
-                            href="/companies"
-                            className="inline-flex items-center justify-center rounded-zi-btn bg-zi-brand px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 shadow-sm hover:bg-zi-brand-hover gap-2"
-                        >
-                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3" />
-                            </svg>
-                            기업 프로필 둘러보기
-                        </Link>
-                        <Link
-                            href="/magazine"
-                            className="inline-flex items-center justify-center rounded-zi-btn border border-white/50 bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-white transition-all active:scale-95 hover:bg-white/10 gap-2"
-                        >
-                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                            </svg>
-                            진사이트 매거진 읽기
-                        </Link>
-                        {/* AI 노출 진단 버튼 슬롯: 상품 확정 후 설정에서 켬 */}
-                        {home.aiDiagnosis.enabled && home.aiDiagnosis.href && (
-                            <Link
-                                href={home.aiDiagnosis.href}
-                                className="inline-flex items-center justify-center rounded-zi-btn border border-zi-on-navy-label/60 bg-transparent px-8 py-3.5 text-ui-label font-ui-label text-zi-on-navy-label transition-all active:scale-95 hover:bg-white/10"
-                            >
-                                {home.aiDiagnosis.label}
-                            </Link>
-                        )}
-                    </div>
-                </div>
-            </section>
-
-            {/* ─────────────────────────────── */}
-            {/* AI 인용 사례 (aiCitations, 공개 동의된 사례만) — 없으면 '이렇게 작동합니다' 3단계 */}
-            {/* ─────────────────────────────── */}
-            <AiCitationCases cases={siteConfig.aiCitations} />
-
-            {/* ─────────────────────────────── */}
-            {/* 매거진 프리뷰 섹션 */}
-            {/* ─────────────────────────────── */}
-            <section className="border-t border-zi-line bg-zi-tint py-12 sm:py-24">
-                <div className="mx-auto max-w-zi-container px-4 sm:px-6">
-                    {/* 매거진 헤더 */}
-                    <div className="mb-8 sm:mb-16 text-center">
-                        <h2 className="font-serif mb-3 text-[24px] sm:text-zi-display font-semibold italic text-zi-primary">
-                            진사이트 매거진
-                        </h2>
-                        <p className="text-zi-body-md text-zi-text-sub">
-                            {identity.magazineIntro}
-                        </p>
-                    </div>
-
-                    {/* 매거진 캐러셀 */}
-                    <div className="mt-8">
-                        <MagazineCarousel posts={headlinePosts} />
-                    </div>
-                </div>
-            </section>
-        </div>
-    </>
+            <HomeFrontPage top={top} latest={latest} regions={regions} companies={companies} />
+        </>
     );
 }
-

@@ -4,8 +4,10 @@ import { prisma } from '@/lib/db';
 import { getMagazinePostPath, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
 import { sponsoredBadgeLabel } from '@/config/site';
 
-/** 메인 슬라이드 기사 수 */
-const HOME_SLIDE_COUNT = 12;
+/** 메인 톱기사 1편 + 주요 기사 4편 */
+const HOME_TOP_COUNT = 5;
+/** 메인 최신 기사 수 */
+const HOME_LATEST_COUNT = 8;
 
 export async function getPublicMagazinePosts(keyword?: string, options: { excludeNews?: boolean } = {}) {
     const where: any = { 
@@ -44,53 +46,60 @@ export async function getPublicMagazinePosts(keyword?: string, options: { exclud
 }
 
 /**
- * 메인 매거진 슬라이드: 최신 발행 기사 12편 자동, 관리자 '홈 노출'(isInHomeSection) 체크 기사는 맨 앞에 고정.
- * 진사이트 소식 분류는 제외
+ * 메인 지면 기사. 진사이트 소식 분류는 제외
+ * - top: 톱기사·주요 기사. 관리자 '홈 노출'(isInHomeSection) 체크 기사 먼저, 그다음 최신순
+ * - latest: top에 없는 기사를 최신순으로
  */
-export async function getHeadlineMagazinePosts() {
-    const rows = await prisma.magazinePost.findMany({
-        where: { 
-            status: 'PUBLISHED',
-            deletedAt: null,
-            category: { slug: { not: ZINSIGHT_NEWS_CATEGORY } }
-        },
-        include: {
-            category: true,
-            organizations: {
-                include: {
-                    organization: true
-                }
-            },
-            author: true,
-            region: true
-        },
-        orderBy: [
-            { isInHomeSection: 'desc' },
-            { publishedAt: 'desc' },
-            { createdAt: 'desc' }
-        ],
-        take: HOME_SLIDE_COUNT
-    });
-    const posts = rows; // 정렬: 고정(홈 노출) 먼저, 그다음 최신순
+export async function getHomeFrontPosts() {
+    const where = {
+        status: 'PUBLISHED',
+        deletedAt: null,
+        category: { slug: { not: ZINSIGHT_NEWS_CATEGORY } },
+    };
+    const select = {
+        id: true,
+        title: true,
+        summary: true,
+        slug: true,
+        thumbnailUrl: true,
+        isPaid: true,
+        authorName: true,
+        publishedAt: true,
+        createdAt: true,
+        category: { select: { name: true, slug: true, isLocal: true } },
+        region: { select: { name: true, slug: true } },
+        author: { select: { name: true } },
+    };
 
-    return posts.map(post => ({
+    const topRows = await prisma.magazinePost.findMany({
+        where,
+        select,
+        orderBy: [{ isInHomeSection: 'desc' }, { publishedAt: 'desc' }, { createdAt: 'desc' }],
+        take: HOME_TOP_COUNT,
+    });
+    const latestRows = await prisma.magazinePost.findMany({
+        where: { ...where, id: { notIn: topRows.map((post) => post.id) } },
+        select,
+        orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+        take: HOME_LATEST_COUNT,
+    });
+
+    const toFrontPost = (post: (typeof topRows)[number]) => ({
         id: post.id,
         title: post.title,
-        summary: post.summary,
-        slug: post.slug,
+        // 요약의 강조 표시(**글자**, **{글자}**)는 지면에서 글자만 남김
+        summary: post.summary?.replace(/\*\*\{?(.*?)\}?\*\*/g, '$1') ?? null,
         href: getMagazinePostPath(post),
-        industryName: post.category?.name ?? '',
-        /** 후원 기사 배지 ('협찬'·'협력 기관'), 아니면 null */
-        sponsoredBadge: post.isPaid ? sponsoredBadgeLabel(post.category?.slug) : null,
         thumbnailUrl: post.thumbnailUrl,
-        authorName: post.authorName,
-        author: post.author ? {
-            name: post.author.name,
-            slug: post.author.slug,
-        } : null,
-        publishedAt: post.publishedAt,
-        createdAt: post.createdAt
-    }));
+        categoryName: post.category.name,
+        regionName: post.region?.name ?? null,
+        /** 후원 기사 배지 ('협찬'·'협력 기관'), 아니면 null */
+        sponsoredBadge: post.isPaid ? sponsoredBadgeLabel(post.category.slug) : null,
+        authorName: post.author?.name || post.authorName || '진사이트 편집부',
+        date: post.publishedAt ?? post.createdAt,
+    });
+
+    return { top: topRows.map(toFrontPost), latest: latestRows.map(toFrontPost) };
 }
 
 /** slug별 공개 기사 주소 (/about 걸어온 길 링크용). 없거나 비공개인 slug는 빠짐 */

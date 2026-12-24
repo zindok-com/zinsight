@@ -6,7 +6,7 @@ import type { AiCitationCase } from '@/config/site';
 import { RevealOnView } from './RevealOnView';
 
 /**
- * 메인 'AI가 진사이트를 인용한 사례' 블록 (데이터: src/config/site.ts aiCitations).
+ * 소개 페이지 'AI가 진사이트를 인용한 사례' 블록 (데이터: src/config/site.ts aiCitations).
  * 공개 동의(consented)가 true이고 필수 값이 있는 사례만 노출. 0건이면 '이렇게 작동합니다' 3단계로 대체
  */
 export function AiCitationCases({ cases }: { cases: AiCitationCase[] }) {
