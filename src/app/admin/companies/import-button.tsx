@@ -92,9 +92,9 @@ export function ImportButton() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2">
+        <Button variant="outline" className="gap-2">
           <Upload className="h-4 w-4" />
-          Import Data
+          JSON 가져오기
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px]">

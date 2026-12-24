@@ -142,7 +142,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                             : 'border-transparent text-slate-500 hover:text-slate-700'
                     }`}
                 >
-                    홈 화면 매거진 섹션
+                    홈 화면 톱·주요 기사
                 </button>
                 <button
                     onClick={() => setActiveTab('portal')}
@@ -178,7 +178,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                             </div>
                         </div>
                         <Badge className="bg-indigo-600 text-white text-sm py-1 px-3">
-                            지정됨: {activeHomeSectionPosts.length}건
+                            {activeHomeSectionPosts.length}건 지정
                         </Badge>
                     </div>
 

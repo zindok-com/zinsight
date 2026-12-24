@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: '애널리틱스 리포트 이력' };
 
 const ENTITY_LABEL: Record<string, string> = {
-    article: '📰 기사',
-    organization: '🏢 조직',
+    article: '기사',
+    organization: '조직',
 };
 
 const REPORT_TYPE_LABEL: Record<string, string> = {
@@ -26,10 +26,10 @@ export default async function AnalyticsReportsPage() {
     const reports = await getAnalyticsReports({ limit: 100 });
 
     return (
-        <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold">📋 애널리틱스 리포트 이력</h1>
+                    <h1 className="text-3xl font-bold tracking-tight">애널리틱스 리포트 이력</h1>
                     <p className="text-sm text-muted-foreground mt-1">
                         리포트 생성 시점의 데이터 스냅샷이 저장됩니다. 이후 수치가 변경되어도 당시 버전을 확인할 수 있습니다.
                     </p>
@@ -41,8 +41,8 @@ export default async function AnalyticsReportsPage() {
                     아직 생성된 리포트가 없습니다. 기사 또는 조직 애널리틱스 화면에서 리포트를 생성해 주세요.
                 </div>
             ) : (
-                <div className="border rounded-xl overflow-hidden">
-                    <table className="w-full text-sm">
+                <div className="border rounded-xl overflow-x-auto bg-card">
+                    <table className="w-full min-w-[680px] text-sm">
                         <thead className="bg-muted/50">
                             <tr>
                                 <th className="text-left px-4 py-3 font-medium text-muted-foreground">유형</th>
@@ -77,6 +77,7 @@ export default async function AnalyticsReportsPage() {
                                             day: '2-digit',
                                             hour: '2-digit',
                                             minute: '2-digit',
+                                            timeZone: 'Asia/Seoul',
                                         })}
                                     </td>
                                     <td className="px-4 py-3 text-right">

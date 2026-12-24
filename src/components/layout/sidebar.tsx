@@ -60,6 +60,9 @@ const SETTINGS_ITEMS: NavItem[] = [
     { name: 'QR 연결 관리', href: '/admin/settings/qr-links', icon: QrCode },
 ];
 
+/** 현재 주소가 메뉴 주소와 같거나 그 하위인지 */
+const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
+
 export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCount?: number }) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -77,6 +80,8 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
         { name: '지역(지자체) 관리', href: '/admin/magazine/regions', icon: Building2 },
         { name: '미디어 보관함', href: '/admin/storage', icon: Image },
     ];
+
+    const allItems = [...DASHBOARD_ITEMS, ...CONTROL_ITEMS, ...CONTENT_ITEMS, ...dataItems, ...SETTINGS_ITEMS];
 
     // 모바일 메뉴가 열려 있을 때 배경 스크롤 잠금 및 Esc로 닫기
     useEffect(() => {
@@ -101,11 +106,12 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
                     ? pathname === itemBaseHref && (searchParams.get('tab') ?? 'overview') === itemTab
                     : pathname === itemBaseHref || (
                     itemBaseHref !== '/admin' &&
-                    pathname.startsWith(itemBaseHref) &&
-                    !items.some(other => {
+                    isUnder(pathname, itemBaseHref) &&
+                    // 다른 묶음에 있는 하위 메뉴(예: 지역 관리)까지 비교해야 두 메뉴가 함께 켜지지 않는다
+                    !allItems.some(other => {
                         const otherBase = other.href.split('?')[0];
                         return otherBase !== itemBaseHref &&
-                            pathname.startsWith(otherBase) &&
+                            isUnder(pathname, otherBase) &&
                             otherBase.length > itemBaseHref.length;
                     })
                 );
@@ -165,7 +171,7 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
                     <Link href="/" className="hover:text-slate-300 transition-colors block">
                         <span className="block text-2xl font-bold tracking-tight">진사이트</span>
                     </Link>
-                    <p className="text-xs text-slate-400 mt-1">Admin Dashboard</p>
+                    <p className="text-xs text-slate-400 mt-1">관리자</p>
                 </div>
 
                 <nav className="flex-1 p-4 space-y-5 overflow-y-auto">

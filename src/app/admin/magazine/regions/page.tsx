@@ -107,7 +107,7 @@ export default function RegionsPage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">지자체(지역) 지면 관리</h1>
-                <p className="text-muted-foreground mt-1">로컬 비즈니스 허브에서 분기할 전국 지자체(B2G) 지역 목록을 개설하고 관리합니다.</p>
+                <p className="text-muted-foreground mt-1">매거진 지역 지면으로 쓸 지자체를 등록하고 관리합니다.</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -156,7 +156,7 @@ export default function RegionsPage() {
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
                             <div>
                                 <CardTitle className="text-lg">개설된 지자체 목록</CardTitle>
-                                <CardDescription>현재 생성되어 서비스 중인 전국 지자체 정보 목록입니다.</CardDescription>
+                                <CardDescription>등록된 지자체 목록입니다.</CardDescription>
                             </div>
                             <Button variant="outline" size="icon" onClick={loadRegions} disabled={loading}>
                                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
