@@ -32,19 +32,18 @@
 - 완료·확인: 운영 패스키 — Vercel WEBAUTHN_RP_ID 추가·재배포 후 등록·로그인 정상(사용자 확인)
 - 완료(aeo-check 쪽, 커밋 없음 — aeo-check는 git 아님): COLLAB.md 요청 게시판 1·2번 처리
   - 3번 표에 2026-11-02~12-03 SEO·AEO 배포 17줄 기록(12월은 push 시각 확인, 11월은 커밋일 추정)
-  - orgs.csv 등록일·첫 기사일: zindok 08-14·05-20, crewvation 09-07·09-07, daelim-college 11-16(추정)·11-16
+  - orgs.csv 등록일·첫 기사일: zindok 08-14·05-20, crewvation 09-07·09-07, daelim-college 11-16·11-16(운영 DB로 확정)
 
 ## 다음 할 일 (우선순위 순)
 0. (사용자) 운영에서 확인: 조직 관리 > 프로필 편집·카드 편집 탭(로그인 필요해 에이전트가 못 봄), 실제 휴대폰에서 카드 애니메이션
    운영 관리자 카드 편집 > 디자인에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
 1. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
-2. 운영 CMS 'AEO용 CSV'로 daelim-college 등록일 확정 → aeo-check orgs.csv의 '(추정)' 지우고 COLLAB.md 답 갱신
-3. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
-4. 후속 후보: 기사 개별 애널리틱스 GSC는 아직 slug 포함 조건(analytics-actions getPagePerformance(post.slug)), slug를 바꾼 조직의 옛 slug 경로(예: daelim-uc)는 프로필 수치에서 빠짐
-5. 메타 후속 후보: foundingDate ISO 8601(지금 "2024. 4. 1" 형식), postalCode 없음 경고, subjectOf 기사 image·author 없음, OG 이미지 전 조직 공통 아이콘
-6. 운영 확인 남은 것: 클로징 강조 켜고 실제 저장 → 공개 반영, 연관 조직 없는 기사 xl 본문 폭(1104px 추정), 301(/magazine/tech-marketing, /insight-radar)
-7. 색 체계 후속: '이렇게 작동합니다' 48px 아이콘 칩, wip/color
-8. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
+2. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
+3. 후속 후보: 기사 개별 애널리틱스 GSC는 아직 slug 포함 조건(analytics-actions getPagePerformance(post.slug)), slug를 바꾼 조직의 옛 slug 경로(예: daelim-uc)는 프로필 수치에서 빠짐
+4. 메타 후속 후보: foundingDate ISO 8601(지금 "2024. 4. 1" 형식), postalCode 없음 경고, subjectOf 기사 image·author 없음, OG 이미지 전 조직 공통 아이콘
+5. 운영 확인 남은 것: 클로징 강조 켜고 실제 저장 → 공개 반영, 연관 조직 없는 기사 xl 본문 폭(1104px 추정), 301(/magazine/tech-marketing, /insight-radar)
+6. 색 체계 후속: '이렇게 작동합니다' 48px 아이콘 칩, wip/color
+7. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
 - 카드 기사는 최신 2건 유지, 3건 이상이면 '모두 보기' 링크 (사용자 12-24)
