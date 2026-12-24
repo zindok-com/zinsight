@@ -7,10 +7,11 @@ export const dynamic = 'force-dynamic';
 
 interface PageProps {
     params: Promise<{ id: string }>;
+    searchParams: Promise<{ section?: string }>;
 }
 
-export default async function CompanyDetailPage({ params }: PageProps) {
-    const { id: paramId } = await params;
+export default async function CompanyDetailPage({ params, searchParams }: PageProps) {
+    const [{ id: paramId }, { section }] = await Promise.all([params, searchParams]);
     const id = Number(paramId);
 
     if (isNaN(id)) {
@@ -45,7 +46,6 @@ export default async function CompanyDetailPage({ params }: PageProps) {
                 },
                 _count: {
                     select: {
-                        magazinePosts: true,
                         linkPageLeads: { where: { read_at: null } },
                     },
                 },
@@ -65,6 +65,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
             <CompanyEditClient
                 company={company}
                 regions={regions}
+                initialSection={section}
             />
         </div>
     );

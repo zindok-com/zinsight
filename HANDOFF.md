@@ -1,20 +1,23 @@
 # HANDOFF — zinsight
-갱신: 2026-12-24 02:11 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-24 12:23 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하고, AEO 측정 폴더(workspace/aeo-check)와 데이터를 주고받는 기반을 만든다.
 
 ## 현재 상태
-- 커밋(push 전): 진사이트 카드 디자인 테마 — 관제 화면(night)·컬러 블록(block)·타임라인(timeline) + 기본
+- 커밋(push 전): 조직 관리 화면 구조 정리 — 탭 5개(프로필 편집·카드 편집·프로필 통계·카드 통계·받은 연락처), 공통 머리글 OrgAdminHeader
+  - 프로필 편집은 섹션 4개(기본 정보·소개·영상/채널·문의/기사, 주소 ?section=), 입력값 하나·저장 한 번. 카드 링크·디자인은 /admin/companies/{id}/card로 분리
+  - 저장하지 않고 이동하면 확인창(use-unsaved-guard, 브라우저 뒤로 가기는 못 막음), 형식이 틀려 비워진 칸은 저장 때 알림
+- 완료·push: 진사이트 카드 디자인 테마 (04e9874) — 관제 화면(night)·컬러 블록(block)·타임라인(timeline) + 기본
   - companies에 card_theme·card_color·card_color_sub·card_logo_url 추가(마이그레이션 20261224100000, 개발 DB 적용됨, 운영은 Vercel 빌드 때 적용)
-  - 관리자 조직 편집 > '진사이트 카드 테마'에서 선택·미리보기·저장. 미리보기 주소 /companies/{slug}/links/preview는 관리자만(운영 빌드에서 404 확인)
-  - 모든 조직은 기본 테마로 시작. 개발 DB만 ittech·epeav·narrivo에 테마·로고를 넣어 둠
+  - 관리자 조직 관리 > 카드 편집 > 디자인에서 선택·미리보기·저장. 미리보기 주소 /companies/{slug}/links/preview는 관리자만(운영 빌드에서 404 확인)
+  - 운영은 아이티테크에 관제 화면 적용됨(12-24 확인), 이피브·나리보는 미확인. 개발 DB만 ittech·epeav·narrivo에 테마·로고를 넣어 둠
   - next.config.js CSP frame-src에 'self' 추가(관리자 미리보기 iframe용)
 - 완료·push: 지역 없는 지역 카테고리 기사의 프로필 링크 깨짐 수정 (99d334f)
 - 완료·push: AEO 검증용 조직 데이터 내보내기 (eb7b9ae)
   - GET /admin/companies/aeo-export?format=csv|json[&id=] — 관리자 전용, DB 조회만
   - CSV 앞 8열 = aeo-check data/orgs.csv 순서, JSON = 프로필 사실·공식 채널·공개 기사(문의 이메일·전화·통계 제외)
-  - 버튼: 조직 관리 목록 'AEO용 CSV·JSON', 조직 탭 줄 오른쪽 'AEO 데이터'(그 조직 JSON)
+  - 버튼: 조직 관리 목록 'AEO용 CSV·JSON', 조직 관리 화면 머리글 'AEO 데이터'(그 조직 JSON)
 - 완료·push: 조직·기사 애널리틱스의 AEO 콘텐츠 준비도 지수 섹션 제거 (e39cf9c) — 자체 점수라 성과 지표로 못 씀. AeoAnswerIndexSection 삭제, 화면 열 때 돌던 감사 실행 제거. aeo-actions는 공개 AEO 리드 배너가 써서 유지
 - 완료·push: AGENTS.md 5절 aeo-check 협업 규칙 (0f49889)
 - 완료·push: 통합 리포트 검색 수치 정확도·상세도 (878b243, bd4ffff)
@@ -30,16 +33,16 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
   - orgs.csv 등록일·첫 기사일: zindok 08-14·05-20, crewvation 09-07·09-07, daelim-college 11-16(추정)·11-16
 
 ## 다음 할 일 (우선순위 순)
-0. 카드 테마 push 후 운영 관리자에서 아이티테크=관제 화면(#18113E·#15ACE1), 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
+0. 관제 화면 테마: 휴대폰 첫 화면에서 두 번째 기사가 하단 버튼에 가려짐 → 사진·여백 축소, 기사 3건 이상이면 "모두 보기" 링크(제안함, 사용자 답 대기). 카드 기사는 최신 2건 고정(org-link-page.ts)
+   운영 관리자에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
 1. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
 2. 운영 CMS 'AEO용 CSV'로 daelim-college 등록일 확정 → aeo-check orgs.csv의 '(추정)' 지우고 COLLAB.md 답 갱신
 3. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
 4. 후속 후보: 기사 개별 애널리틱스 GSC는 아직 slug 포함 조건(analytics-actions getPagePerformance(post.slug)), slug를 바꾼 조직의 옛 slug 경로(예: daelim-uc)는 프로필 수치에서 빠짐
 5. 메타 후속 후보: foundingDate ISO 8601(지금 "2024. 4. 1" 형식), postalCode 없음 경고, subjectOf 기사 image·author 없음, OG 이미지 전 조직 공통 아이콘
 6. 운영 확인 남은 것: 클로징 강조 켜고 실제 저장 → 공개 반영, 연관 조직 없는 기사 xl 본문 폭(1104px 추정), 301(/magazine/tech-marketing, /insight-radar)
-7. 관리자 편집 화면 모바일 가로 넘침 27px(상단 '애널리틱스' 링크 줄, 기존 문제)
-8. 색 체계 후속: '이렇게 작동합니다' 48px 아이콘 칩, wip/color
-9. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
+7. 색 체계 후속: '이렇게 작동합니다' 48px 아이콘 칩, wip/color
+8. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
 - CMS에 AEO 측정 기능(질문·기록·판정 화면)은 아직 만들지 않음 — 이유: 질문 세트·판정 기준이 v0.1로 계속 바뀜. 기준 확정·여러 사람 입력·진단 상품 판매·여러 PC 사용 중 하나가 생기면 aeo-check docs/schema.md 초안으로 개발 (12-16 논의)
@@ -69,7 +72,8 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 - src/lib/analytics/gsc-client.ts — getPagePerformance(searchType, rowLimit 1000), getSearchQueries
 - src/actions/admin/org-combined-report-actions.ts · src/app/admin/companies/[id]/analytics/report/page.tsx — 조직 통합 리포트
 - src/app/admin/companies/aeo-export/route.ts — AEO 검증용 조직 데이터 내보내기
-- src/app/admin/companies/[id]/OrgAdminTabs.tsx — 조직 탭 줄('AEO 데이터' 버튼)
+- src/app/admin/companies/[id]/OrgAdminHeader.tsx · OrgAdminTabs.tsx — 조직 관리 공통 머리글·탭
+- src/app/admin/companies/[id]/CompanyEditClient.tsx · _edit/ — 프로필 편집(org-form.ts가 입력값·저장값), card/ — 카드 편집
 - src/components/admin/analytics/ReportExportModal.tsx · src/app/admin/analytics/reports/[id]/ReportSnapshotViewer.tsx — 스냅샷 리포트
 - src/components/magazine/ArticleBody.tsx — 공용 본문 렌더러
 - .agents/AGENTS.md — 에이전트 규칙(5절 aeo-check 협업)

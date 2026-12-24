@@ -8,13 +8,15 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
 import { getOrganizationCardTheme, saveOrganizationCardTheme } from '@/actions/admin/org-card-theme-actions';
+import { useUnsavedGuard } from '@/hooks/use-unsaved-guard';
 import { CARD_THEMES, CARD_THEME_INFO, normalizeHex, type CardThemeSettings } from '@/lib/card-theme';
 
 const EMPTY: CardThemeSettings = { theme: 'default', color: null, colorSub: null, logoUrl: null };
 
 /** 진사이트 카드 디자인 테마: 테마·대표색·보조색·투명 로고를 고르고 저장 전에 미리 본다 */
-export function CardThemeEditor({ organizationId, slug }: { organizationId: number; slug: string }) {
+export function CardThemeEditor({ organizationId, slug, previewKey }: { organizationId: number; slug: string; previewKey: number }) {
     const [value, setValue] = useState<CardThemeSettings>(EMPTY);
+    const [saved, setSaved] = useState<CardThemeSettings>(EMPTY);
     const [loading, setLoading] = useState(true);
     const [pickingLogo, setPickingLogo] = useState(false);
     const [isSaving, startSaving] = useTransition();
@@ -23,8 +25,10 @@ export function CardThemeEditor({ organizationId, slug }: { organizationId: numb
         let active = true;
         void getOrganizationCardTheme(organizationId).then((res) => {
             if (!active) return;
-            if (res.success) setValue(res.data);
-            else toast.error(res.error);
+            if (res.success) {
+                setValue(res.data);
+                setSaved(res.data);
+            } else toast.error(res.error);
             setLoading(false);
         });
         return () => {
@@ -35,6 +39,8 @@ export function CardThemeEditor({ organizationId, slug }: { organizationId: numb
     const patch = (next: Partial<CardThemeSettings>) => setValue((prev) => ({ ...prev, ...next }));
     const info = CARD_THEME_INFO[value.theme];
     const themed = value.theme !== 'default';
+    const dirty = (['theme', 'color', 'colorSub', 'logoUrl'] as const).some((k) => value[k] !== saved[k]);
+    useUnsavedGuard(dirty);
     const invalid = themed && [value.color, value.colorSub].some((c) => c && !normalizeHex(c));
 
     const save = () =>
@@ -42,6 +48,7 @@ export function CardThemeEditor({ organizationId, slug }: { organizationId: numb
             const res = await saveOrganizationCardTheme(organizationId, value);
             if (res.success) {
                 setValue(res.data);
+                setSaved(res.data);
                 toast.success('카드 테마를 저장했습니다.');
             } else {
                 toast.error(res.error);
@@ -125,6 +132,7 @@ export function CardThemeEditor({ organizationId, slug }: { organizationId: numb
                                     </div>
                                 </div>
                                 <iframe
+                                    key={previewKey}
                                     title="카드 테마 미리보기"
                                     src={`/companies/${encodeURIComponent(slug || String(organizationId))}/links/preview?${query}`}
                                     className="h-[600px] w-full rounded-xl border"
@@ -133,8 +141,9 @@ export function CardThemeEditor({ organizationId, slug }: { organizationId: numb
                         )}
 
                         <div className="flex items-center justify-end gap-3">
+                            {dirty && !invalid && <p className="text-xs font-semibold text-amber-700">저장하지 않은 변경사항이 있습니다.</p>}
                             {invalid && <p className="text-xs text-red-600">색은 #1A2B3C 형식으로 적어 주세요.</p>}
-                            <Button type="button" size="sm" onClick={save} disabled={isSaving || invalid} className="gap-1">
+                            <Button type="button" size="sm" onClick={save} disabled={isSaving || invalid || !dirty} className="gap-1">
                                 {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                                 카드 테마 저장
                             </Button>

@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { toast } from 'sonner';
-import { ArrowDown, ArrowUp, Eye, EyeOff, ExternalLink, FolderOpen, Link2, Loader2, Save } from 'lucide-react';
+import { ArrowDown, ArrowUp, Eye, EyeOff, FolderOpen, Link2, Loader2, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +16,7 @@ import {
     type AdminCardRow,
     type AdminLinkClickSummary,
 } from '@/actions/admin/org-link-actions';
+import { useUnsavedGuard } from '@/hooks/use-unsaved-guard';
 import { ORG_LINK_DISPLAYS, ORG_LINK_DISPLAY_LABEL, type OrgLinkDisplay } from '@/lib/org-links';
 import { CHANNEL_TYPES } from '@/lib/org-channels';
 
@@ -34,21 +36,26 @@ function shortUrl(url: string): string {
 
 /**
  * 진사이트 카드(/companies/[slug]/links) 링크 관리.
- * 링크 주소·문구는 프로필 편집의 '공식 채널'에서만 바꾸고, 여기서는 순서·노출·형태만 정한다.
- * 새로 추가한 공식 채널은 기본 형태로 카드 맨 뒤에 자동으로 붙는다. reloadKey가 바뀌면(프로필 저장 후) 다시 불러온다
+ * 링크 주소·문구는 프로필 편집 > 채널·문의의 '공식 채널'에서만 바꾸고, 여기서는 순서·노출·형태만 정한다.
+ * 새로 추가한 공식 채널은 기본 형태로 카드 맨 뒤에 자동으로 붙는다
  */
-export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organizationId: number; slug: string; reloadKey?: number }) {
+export function OrgLinksManager({ organizationId, onSaved }: { organizationId: number; onSaved?: () => void }) {
     const [rows, setRows] = useState<AdminCardRow[]>([]);
+    const [savedRows, setSavedRows] = useState('[]');
     const [mode, setMode] = useState<'channels' | 'legacy'>('channels');
     const [clickSummary, setClickSummary] = useState<AdminLinkClickSummary[]>([]);
     const [loading, setLoading] = useState(true);
     const [thumbTarget, setThumbTarget] = useState<number | null>(null);
     const [isSaving, startSaving] = useTransition();
 
+    const dirty = JSON.stringify(rows) !== savedRows;
+    useUnsavedGuard(dirty);
+
     const load = async () => {
         const res = await getOrganizationLinks(organizationId);
         if (res.success) {
             setRows(res.data.rows);
+            setSavedRows(JSON.stringify(res.data.rows));
             setMode(res.data.mode);
             setClickSummary(res.data.clickSummary);
         } else {
@@ -60,7 +67,7 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
     useEffect(() => {
         void load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [organizationId, reloadKey]);
+    }, [organizationId]);
 
     const update = (channelId: number | null, patch: Partial<AdminCardRow>) =>
         setRows((prev) => prev.map((r) => (r.channelId === channelId ? { ...r, ...patch } : r)));
@@ -85,6 +92,7 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
             if (res.success) {
                 toast.success('카드 링크 설정을 저장했습니다.');
                 await load();
+                onSaved?.();
             } else {
                 toast.error(res.error);
             }
@@ -92,7 +100,7 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
     };
 
     const autoClicks = clickSummary.filter((c) => !/^(link|auto|ch):/.test(c.key));
-    const previewHref = slug ? `/companies/${slug}/links` : `/companies/${organizationId}/links`;
+    const channelsHref = `/admin/companies/${organizationId}?section=contact`;
     const editable = mode === 'channels';
 
     return (
@@ -105,25 +113,12 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
                             진사이트 카드 링크
                         </CardTitle>
                         <CardDescription>
-                            주소·문구는 위 &apos;공식 채널&apos;에서 바꿉니다. 여기서는 카드에 보일 순서·노출·형태만 정합니다. 프로필 카드와 최근 매거진 기사 2개는 자동으로 들어갑니다.
+                            카드에 보일 순서·노출·형태를 정합니다. 주소·문구는 프로필 편집의 공식 채널에서 바꿉니다. 프로필 카드와 최근 매거진 기사 2개는 자동으로 들어갑니다.
                         </CardDescription>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                        <a
-                            href={`/admin/companies/${organizationId}/link-analytics`}
-                            className="inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium hover:bg-muted"
-                        >
-                            통계 보기
-                        </a>
-                        <a
-                            href={previewHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium hover:bg-muted"
-                        >
-                            미리보기 <ExternalLink className="h-3 w-3" />
-                        </a>
-                    </div>
+                    <Button asChild variant="outline" size="sm" className="text-xs">
+                        <Link href={channelsHref}>공식 채널 편집</Link>
+                    </Button>
                 </div>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -135,11 +130,11 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
                     <>
                         {!editable && (
                             <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                                아직 공식 채널이 저장되지 않아 기존 홈페이지·외부 링크·소개자료로 카드를 보여 주고 있습니다. 위 공식 채널을 확인하고 [저장]을 누르면 여기서 순서·노출·형태를 정할 수 있습니다.
+                                아직 공식 채널이 저장되지 않아 기존 홈페이지·외부 링크·소개자료로 카드를 보여 주고 있습니다. 프로필 편집의 채널·문의에서 내용을 확인하고 저장하면 여기서 순서·노출·형태를 정할 수 있습니다.
                             </p>
                         )}
 
-                        {rows.length === 0 && <p className="text-sm text-muted-foreground">공식 채널이 없습니다. 위 &apos;공식 채널&apos;에서 추가해 주세요.</p>}
+                        {rows.length === 0 && <p className="text-sm text-muted-foreground">공식 채널이 없습니다. [공식 채널 편집]에서 추가해 주세요.</p>}
 
                         <ol className="space-y-2">
                             {rows.map((row, index) => (
@@ -247,10 +242,11 @@ export function OrgLinksManager({ organizationId, slug, reloadKey = 0 }: { organ
                         </ol>
 
                         {editable && rows.length > 0 && (
-                            <div className="flex justify-end">
-                                <Button type="button" size="sm" onClick={save} disabled={isSaving} className="gap-1">
+                            <div className="flex items-center justify-end gap-3">
+                                {dirty && <p className="text-xs font-semibold text-amber-700">저장하지 않은 변경사항이 있습니다.</p>}
+                                <Button type="button" size="sm" onClick={save} disabled={isSaving || !dirty} className="gap-1">
                                     {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-                                    카드 설정 저장
+                                    카드 링크 저장
                                 </Button>
                             </div>
                         )}

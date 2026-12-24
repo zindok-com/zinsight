@@ -3,14 +3,24 @@
 import Link from 'next/link';
 import { ExternalLink, Edit3, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { getMagazinePostPath } from '@/lib/site';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
+export interface LinkedArticle {
+    id: number;
+    title: string;
+    slug: string;
+    status: string;
+    createdAt: Date | string;
+    category: { name: string; isLocal: boolean } | null;
+    region: { slug: string } | null;
+}
+
 // 조직에 연결된 진사이트 매거진 기사 목록 (외부 수집 기사는 저작권 문제로 쓰지 않음)
-export function CompanyArticlesPanel({ company }: { company: any }) {
-    const posts = company.magazinePosts ?? [];
+export function CompanyArticlesPanel({ articles: posts }: { articles: LinkedArticle[] }) {
     return (
-        <div className="lg:col-span-5 space-y-6">
+        <div className="space-y-6">
             {posts.length > 0 ? (
             <Card className="border-amber-200/80 bg-amber-50/20 dark:bg-amber-950/20">
                 <CardHeader className="p-4 pb-2">
@@ -27,13 +37,8 @@ export function CompanyArticlesPanel({ company }: { company: any }) {
                         매거진 에디터에서 이 조직을 연결한 기사입니다. 발행된 기사가 공개 프로필에 나타납니다.
                     </CardDescription>
                 </CardHeader>
-                <CardContent className="p-4 pt-2 space-y-2">
-                    {posts.map((mpo: any) => {
-                        const post = mpo.magazinePost;
-                        const postPublicHref = post.category?.isLocal
-                            ? `/magazine/local/${post.region?.slug || 'anyang'}/${post.slug}`
-                            : `/magazine/tech-marketing/${post.slug}`;
-
+                <CardContent className="p-4 pt-2 grid gap-2 md:grid-cols-2">
+                    {posts.map((post) => {
                         return (
                             <div
                                 key={post.id}
@@ -44,12 +49,11 @@ export function CompanyArticlesPanel({ company }: { company: any }) {
                                         <Badge variant="outline" className="text-[10px] bg-amber-100/60 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border-amber-300">
                                             {post.category?.name || '매거진'}
                                         </Badge>
-                                        <span className="text-[10px] text-muted-foreground">
-                                            {new Date(post.createdAt).toLocaleDateString('ko-KR')}
-                                        </span>
+                                        {post.status !== 'PUBLISHED' && <Badge variant="secondary" className="text-[10px]">비공개</Badge>}
+                                        <span className="text-[10px] text-muted-foreground">{new Date(post.createdAt).toLocaleDateString('ko-KR')}</span>
                                     </div>
                                     <a
-                                        href={postPublicHref}
+                                        href={getMagazinePostPath(post)}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="font-medium text-slate-900 dark:text-slate-100 hover:text-amber-600 line-clamp-2 leading-snug flex items-center gap-1"

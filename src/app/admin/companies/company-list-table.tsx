@@ -244,7 +244,7 @@ export function CompanyListTable({ companies }: { companies: any[] }) {
                         type="button"
                         onClick={() => router.push(`/admin/companies/${company.id}/analytics`)}
                         className="p-1.5 rounded-md hover:bg-emerald-50 text-emerald-600 hover:text-emerald-800 transition-colors"
-                        title="프로필 애널리틱스"
+                        title="프로필 통계"
                       >
                         <BarChart3 className="h-4 w-4" />
                       </button>

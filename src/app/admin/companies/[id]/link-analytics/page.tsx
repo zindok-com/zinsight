@@ -1,13 +1,12 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, MessageSquare, NotebookPen } from 'lucide-react';
+import { MessageSquare, NotebookPen } from 'lucide-react';
 import { getLinkPageStats, type LinkPageStatsRange } from '@/actions/admin/link-page-stats-actions';
 import { VIDEO_WATCH_SINCE } from '@/lib/link-page-stats';
 import { LINK_PAGE_LINK_KIND_LABEL, type LinkPageLinkKind } from '@/lib/org-links';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { OrgAdminTabs } from '../OrgAdminTabs';
+import { OrgAdminHeader } from '../OrgAdminHeader';
 import { LinkDailyChart, LinkStatsCsvButton } from './LinkStatsClient';
 import { getShareLink } from '@/actions/admin/stats-share-actions';
 import { StatsSharePanel } from './StatsSharePanel';
@@ -61,7 +60,6 @@ export default async function LinkAnalyticsPage({ params, searchParams }: PagePr
     const [stats, shareLink] = await Promise.all([getLinkPageStats(Number(id), range), getShareLink(Number(id))]);
     if (!stats) notFound();
 
-    const linkPageUrl = `/companies/${encodeURIComponent(stats.org.slug)}/links`;
     const periodHref = (p: string) => `/admin/companies/${id}/link-analytics?period=${p}`;
     const periodClass = (active: boolean) =>
         `inline-flex h-10 sm:h-8 items-center rounded-md border px-3 text-xs font-semibold ${
@@ -70,31 +68,13 @@ export default async function LinkAnalyticsPage({ params, searchParams }: PagePr
 
     return (
         <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card border rounded-xl p-4 shadow-sm">
-                <div className="flex items-center gap-3">
-                    <Link href="/admin/companies">
-                        <Button variant="outline" size="icon" className="h-9 w-9" aria-label="조직 목록으로">
-                            <ArrowLeft className="h-4 w-4" />
-                        </Button>
-                    </Link>
-                    <div>
-                        <h1 className="text-xl font-bold tracking-tight">{stats.org.name}</h1>
-                        <p className="text-xs text-muted-foreground mt-0.5">링크 페이지 통계 · 자체 서버 집계 기준 (봇·미리보기 제외)</p>
-                    </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <LinkStatsCsvButton stats={stats} />
-                    <a href={linkPageUrl} target="_blank" rel="noreferrer" className="inline-flex items-center">
-                        <Button variant="outline" size="sm" className="gap-1.5 text-xs text-blue-600 border-blue-200 hover:bg-blue-50 dark:hover:bg-blue-950">
-                            <ExternalLink className="h-3.5 w-3.5" />
-                            링크 페이지 보기
-                        </Button>
-                    </a>
-                </div>
-            </div>
-
-            {/* 탭 네비게이션 */}
-            <OrgAdminTabs orgId={id} active="link-analytics" unreadLeads={stats.unreadLeads} />
+            <OrgAdminHeader
+                org={stats.org}
+                active="link-analytics"
+                unreadLeads={stats.unreadLeads}
+                description="진사이트 카드 통계 · 자체 서버 집계 기준 (봇·미리보기 제외)"
+                actions={<LinkStatsCsvButton stats={stats} />}
+            />
 
             {/* 참가사용 외부 공유 링크 (로그인 없는 읽기 전용 통계) */}
             <StatsSharePanel orgId={stats.org.id} initial={shareLink} />
