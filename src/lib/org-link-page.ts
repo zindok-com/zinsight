@@ -43,10 +43,15 @@ export interface LinkPageData {
     /** 소개 영상 (자체 파일 또는 유튜브). 없으면 영상 섹션을 렌더링하지 않음 */
     videoUrl: string | null;
     videoPosterUrl: string | null;
+    /** 최신 기사 2건 */
     articles: LinkPageArticle[];
+    /** 공개 기사 전체 수 (카드에 못 보인 기사가 있으면 '모두 보기'를 붙임) */
+    articleCount: number;
     links: LinkPageLink[];
     cardTheme: CardThemeSettings;
 }
+
+const PUBLISHED_POST = { magazinePost: { status: 'PUBLISHED', deletedAt: null } };
 
 /** 링크 페이지 데이터. 관리자 등록 링크가 없으면 기존 외부 링크·홈페이지·소개자료로 기본 목록 구성 */
 export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageData | null> => {
@@ -76,8 +81,9 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             links: { where: { is_visible: true }, orderBy: [{ sort_order: 'asc' }, { id: 'asc' }] },
             channels: ACTIVE_CHANNELS,
             cardItems: { select: { channel_id: true, display: true, subtitle: true, thumbnail_url: true, sort_order: true, is_visible: true } },
+            _count: { select: { magazinePosts: { where: PUBLISHED_POST } } },
             magazinePosts: {
-                where: { magazinePost: { status: 'PUBLISHED', deletedAt: null } },
+                where: PUBLISHED_POST,
                 orderBy: { magazinePost: { publishedAt: 'desc' } },
                 take: 2,
                 select: {
@@ -131,6 +137,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             thumbnailUrl: p.thumbnailUrl,
             date: p.publishedAt ?? p.createdAt,
         })),
+        articleCount: org._count.magazinePosts,
         links,
         cardTheme: {
             theme: toCardTheme(org.card_theme),

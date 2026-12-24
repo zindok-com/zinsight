@@ -164,6 +164,6 @@ export function linkPageKindOf(link: { url: string; display: OrgLinkDisplay }): 
     return host === 'zinsight.co.kr' || host.endsWith('.zinsight.co.kr') ? 'internal' : 'external';
 }
 
-// 클릭 집계 키: profile | inquiry(문의 주 동작) | inquiry_alt(보조 메일·문의 페이지) | lead(연락처 남기기 열기) | home | article:{id}
+// 클릭 집계 키: profile | inquiry(문의 주 동작) | inquiry_alt(보조 메일·문의 페이지) | lead(연락처 남기기 열기) | home | articles(기사 모두 보기) | article:{id}
 // | ch:{공식 채널 id} | (이전 전) link:{id} | auto:{n} | sns:{platform}
-export const LINK_KEY_PATTERN = /^(profile|inquiry|inquiry_alt|lead|home|(article|link|auto|ch):\d{1,10}|sns:[a-z-]{1,20})$/;
+export const LINK_KEY_PATTERN = /^(profile|inquiry|inquiry_alt|lead|home|articles|(article|link|auto|ch):\d{1,10}|sns:[a-z-]{1,20})$/;

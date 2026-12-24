@@ -16,6 +16,8 @@
 .row .photo, .iconTile { width: 84px; height: 84px; flex: none; }
 .row .title { font-size: 16px; }
 .iconTile { display: flex; align-items: center; justify-content: center; background: #fff; }
+.more { display: inline-flex; min-height: 44px; margin-top: 8px; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .buttons { display: grid; gap: 10px; margin-top: 28px; }
 .buttons a { display: flex; align-items: center; min-height: 54px; padding: 8px 18px; font-weight: 700; }
 .social { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -31,24 +33,32 @@
 
 /* 관제 화면 */
 .night { --focus: var(--card-accent); background: var(--card-bg); color: #f3f5fb; }
-.night .head { padding: 36px 20px 26px; background: linear-gradient(160deg, var(--card-head) 40%, var(--card-head-end)); }
-.night .logo { width: 84px; height: 84px; }
-.night .head h1 { margin: 18px 0 10px; font-size: 30px; }
-.night .head p { font-size: 15px; color: #dbe1ef; }
-.night .social { margin-top: 18px; }
+/* 휴대폰 첫 화면에 기사 2건이 하단 버튼에 가리지 않고 보이도록 머리와 사진을 낮게 */
+.night .head { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 12px 14px; padding: 22px 20px 18px; background: linear-gradient(160deg, var(--card-head) 40%, var(--card-head-end)); }
+.night .logo { width: 60px; height: 60px; }
+.night .logoTile { padding: 6px; }
+.night .head h1 { font-size: 26px; }
+.night .head p, .night .social { grid-column: 1 / -1; }
+.night .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; color: #dbe1ef; }
 .night .social a { border-radius: 6px; background: #ffffff1f; }
 .night .social a:hover { background: #ffffff33; }
-.night .body { padding-top: 22px; }
+.night .body { padding-top: 16px; }
+.night .row { margin-top: 16px; }
+.night .row .photo, .night .iconTile { width: 72px; height: 72px; }
+.night .more { color: var(--card-accent); }
 .night .meta { color: var(--card-accent); }
 .night .lead { display: block; }
 .night .detect {
-    display: block; padding: 8px; margin-bottom: 12px;
+    position: relative; display: block; padding: 8px; margin-bottom: 8px;
+}
+.night .detect::before {
+    content: ""; position: absolute; inset: 0;
     --c: linear-gradient(var(--card-accent), var(--card-accent));
     background: var(--c) 0 0 / 26px 3px, var(--c) 0 0 / 3px 26px, var(--c) 100% 0 / 26px 3px, var(--c) 100% 0 / 3px 26px,
         var(--c) 0 100% / 26px 3px, var(--c) 0 100% / 3px 26px, var(--c) 100% 100% / 26px 3px, var(--c) 100% 100% / 3px 26px;
     background-repeat: no-repeat;
 }
-.night .detect .photo { width: 100%; aspect-ratio: 5 / 3; }
+.night .detect .photo { width: 100%; aspect-ratio: 2 / 1; }
 .night .buttons a { justify-content: space-between; gap: 12px; border-radius: 6px; background: var(--card-surface); }
 .night .buttons a:hover { box-shadow: inset 0 0 0 2px var(--card-accent); }
 .night .foot, .night .leadLink { color: #c3cadd; }
@@ -58,15 +68,19 @@
 /* 컬러 블록 */
 .block { --focus: var(--card-strong); background: var(--card-soft); color: #1a1a1a; }
 .block .card { background: #fff; }
-.block .head { padding: 44px 20px 26px; background: var(--card-main); color: var(--card-on-main); }
+.block .head { padding: 22px 20px 16px; background: var(--card-main); color: var(--card-on-main); }
 .block .logo { max-width: 250px; height: 60px; }
-.block .logo.logoTile { width: 92px; height: 92px; }
-.block .head h1 { margin-top: 20px; font-size: 26px; }
-.block .head p { margin-top: 8px; font-size: 19px; font-weight: 700; line-height: 1.45; }
+.block .logo.logoTile { width: 60px; height: 60px; padding: 6px; }
+.block .head h1 { margin-top: 14px; font-size: 26px; }
+.block .head p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 6px; font-size: 17px; font-weight: 700; line-height: 1.45; }
 .block .lead { display: block; }
-.block .lead .photo { width: 100%; aspect-ratio: 5 / 4; }
-.block .lead .text { padding: 16px 20px 0; }
-.block .lead .title { font-size: 21px; }
+.block .frame { display: block; overflow: hidden; }
+.block .lead .photo { width: 100%; aspect-ratio: 2 / 1; }
+.block .row { margin-top: 16px; }
+.block .row .photo, .block .iconTile { width: 72px; height: 72px; }
+.block .more { color: var(--card-strong); }
+.block .lead .text { padding: 14px 20px 0; }
+.block .lead .title { font-size: 19px; }
 .block .meta { color: var(--card-strong); font-weight: 600; }
 .block .iconTile { background: var(--card-soft); }
 .block .buttons a, .block .social a { justify-content: center; text-align: center; border: 1.5px solid var(--card-strong); border-radius: 99px; color: var(--card-strong); }
@@ -100,8 +114,42 @@
 .timeline .line li:last-child::after { content: ""; position: absolute; left: 12px; top: 0; height: 8px; width: 4px; background: var(--node); }
 .timeline .line li::before { content: ""; position: absolute; z-index: 1; left: 5px; top: 4px; width: 18px; height: 18px; border: 4px solid var(--node); border-radius: 50%; background: #fff; }
 .timeline .line li a { display: block; min-height: 44px; }
+.timeline .line li .more { display: inline-flex; min-height: 28px; margin-top: 0; font-size: 16px; }
 .timeline .line li a:hover .title { text-decoration: underline; text-underline-offset: 4px; }
 .timeline .meta, .timeline .foot, .timeline .leadLink { color: #5e5e5e; }
 .timeline .line .photo { width: 100%; margin-top: 12px; border-radius: 14px; aspect-ratio: 16 / 9; }
 .timeline .bar { border-top: 1px solid #ececec; background: #fff; }
 .timeline .cta { border-radius: 12px; background: linear-gradient(90deg, var(--card-from), var(--card-cta-to)); color: var(--card-on-cta); }
+
+/* 움직임: 열 때 한 번만, 짧게. 글·링크는 움직임이 없어도 그대로 보인다 (동작 줄이기 설정이면 전부 끔) */
+@media (prefers-reduced-motion: no-preference) {
+    .head > *, .body > *:not(.videoSlot):not(.line), .lead, .timeline .line li > a { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .head > :nth-child(2) { animation-delay: 0.05s; }
+    .head > :nth-child(n + 3) { animation-delay: 0.1s; }
+    .block > main > .lead, .body > :first-child { animation-delay: 0.14s; }
+    .body > :nth-child(2) { animation-delay: 0.2s; }
+    .body > :nth-child(3) { animation-delay: 0.26s; }
+    .body > :nth-child(n + 4) { animation-delay: 0.32s; }
+
+    /* 관제 화면: 카메라 모서리가 사진에 맞춰 들어온다 */
+    .night .detect::before { animation: lock 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards; }
+    /* 컬러 블록: 큰 사진이 제자리로 가라앉는다 */
+    .block .frame .photo { animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+    /* 타임라인: 선이 위에서 아래로 이어지고 점이 켜진다 */
+    .timeline .line li > a { animation-delay: calc(0.18s + var(--i) * 0.09s); }
+    .timeline .line li::after { transform-origin: top; animation: draw 0.35s ease-out calc(0.15s + var(--i) * 0.09s) backwards; }
+    .timeline .line li::before { animation: pop 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) calc(0.15s + var(--i) * 0.09s) backwards; }
+
+    /* 누를 때·올렸을 때 반응 */
+    .buttons a, .social a, .cta, .row, .lead { transition: transform 0.15s ease-out, background-color 0.2s, box-shadow 0.2s, color 0.2s; }
+    .buttons a:active, .social a:active, .cta:active, .row:active, .lead:active { transform: scale(0.98); }
+    .buttons svg, .more svg { transition: transform 0.2s ease-out; }
+    @media (hover: hover) {
+        .buttons a:hover svg, .more:hover svg { transform: translateX(4px); }
+    }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lock { from { opacity: 0; transform: scale(1.08); } }
+@keyframes settle { from { transform: scale(1.06); } }
+@keyframes draw { from { transform: scaleY(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }

@@ -9,7 +9,7 @@ import { BrandIcon } from './BrandIcon';
 import { LinkPageLeadForm } from './LinkPageLeadForm';
 import { LinkPageTracker } from './LinkPageTracker';
 import { LinkPageVideo } from './LinkPageVideo';
-import { externalAttrs, iconLabel, InquiryIcon, inquiryLabel, linkTrackAttrs, trackAttrs } from './link-page-parts';
+import { externalAttrs, iconLabel, InquiryIcon, inquiryLabel, linkTrackAttrs, moreArticlesLink, trackAttrs } from './link-page-parts';
 import s from './card-themes.module.css';
 
 const PROFILE_LABEL = '진사이트 프로필 전체 보기';
@@ -127,6 +127,16 @@ function ArticleRow({ article }: { article: LinkPageArticle }) {
     );
 }
 
+function MoreArticles({ data }: { data: LinkPageData }) {
+    const more = moreArticlesLink(data);
+    return more ? (
+        <a {...more.attrs} className={s.more}>
+            {more.label}
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+    ) : null;
+}
+
 function CardLinkRow({ link }: { link: LinkPageLink }) {
     return (
         <a href={link.url} {...externalAttrs(link.url)} {...linkTrackAttrs(link)} className={s.row}>
@@ -172,6 +182,7 @@ function NightCard({ data, video }: BodyProps) {
                 {rest.map((a) => (
                     <ArticleRow key={a.id} article={a} />
                 ))}
+                <MoreArticles data={data} />
                 {cards.map((l) => (
                     <CardLinkRow key={l.key} link={l} />
                 ))}
@@ -217,7 +228,9 @@ function BlockCard({ data, video }: BodyProps) {
             </header>
             {lead?.thumbnailUrl && (
                 <a href={lead.path} {...articleAttrs(lead)} className={s.lead}>
-                    <Photo src={lead.thumbnailUrl} />
+                    <span className={s.frame}>
+                        <Photo src={lead.thumbnailUrl} />
+                    </span>
                     <ArticleText article={lead} />
                 </a>
             )}
@@ -227,6 +240,7 @@ function BlockCard({ data, video }: BodyProps) {
                 {rest.map((a) => (
                     <ArticleRow key={a.id} article={a} />
                 ))}
+                <MoreArticles data={data} />
                 {cards.map((l) => (
                     <CardLinkRow key={l.key} link={l} />
                 ))}
@@ -276,6 +290,7 @@ function TimelineCard({ data, vars, video }: BodyProps) {
                 </a>
             ),
         })),
+        ...(moreArticlesLink(data) ? [{ key: 'articles', node: <MoreArticles data={data} /> }] : []),
         ...[...cards, ...buttons].map((l) => ({
             key: l.key,
             node: (
@@ -299,7 +314,7 @@ function TimelineCard({ data, vars, video }: BodyProps) {
                 {video && <div className={s.videoSlot}>{video}</div>}
                 <ol className={s.line}>
                     {items.map((item, i) => (
-                        <li key={item.key} style={{ '--node': timelineNodeColor(vars, i, items.length) } as CSSProperties}>
+                        <li key={item.key} style={{ '--node': timelineNodeColor(vars, i, items.length), '--i': Math.min(i, 6) } as CSSProperties}>
                             {item.node}
                         </li>
                     ))}

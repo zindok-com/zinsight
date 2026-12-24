@@ -8,7 +8,7 @@ import { LinkPageTracker } from '@/components/public/company-profile/links/LinkP
 import { LinkPageVideo } from '@/components/public/company-profile/links/LinkPageVideo';
 import { LinkPageLeadForm } from '@/components/public/company-profile/links/LinkPageLeadForm';
 import { ThemedLinkPage } from '@/components/public/company-profile/links/ThemedLinkPage';
-import { iconLabel, InquiryIcon, inquiryLabel, isExternal, linkTrackAttrs, trackAttrs } from '@/components/public/company-profile/links/link-page-parts';
+import { iconLabel, InquiryIcon, inquiryLabel, isExternal, linkTrackAttrs, moreArticlesLink, trackAttrs } from '@/components/public/company-profile/links/link-page-parts';
 import { siteConfig } from '@/config/site';
 
 // 링크 페이지는 사이트 공통 헤더·푸터 없이 단독 화면으로 렌더링 (명함 QR·SNS 프로필 링크용)
@@ -62,6 +62,7 @@ export default async function OrgLinksPage({ params }: PageProps) {
     const cardLinks = data.links.filter((l) => l.display === 'card');
     const buttonLinks = data.links.filter((l) => l.display === 'button');
     const inquiry = data.inquiry;
+    const more = moreArticlesLink(data);
 
     return (
         <div className="min-h-screen bg-zi-tint">
@@ -149,6 +150,17 @@ export default async function OrgLinksPage({ params }: PageProps) {
                                 </li>
                             );
                         })}
+                        {more && (
+                            <li className="-my-1.5">
+                                <a
+                                    {...more.attrs}
+                                    className="flex min-h-11 items-center justify-center gap-1 rounded-lg text-sm font-semibold text-zi-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
+                                >
+                                    {more.label}
+                                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </a>
+                            </li>
+                        )}
                         {cardLinks.map((link) => (
                             <li key={link.key}>
                                 <a

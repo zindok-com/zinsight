@@ -176,7 +176,7 @@ function sendGaEvent({
         });
     } else if (kind === 'cta') {
         window.gtag('event', 'cta_inquiry_click', { ...common, organization_id: orgId, organization_slug: slug, cta_placement: 'link_page' });
-    } else if (key === 'profile') {
+    } else if (key === 'profile' || key === 'articles') {
         window.gtag('event', 'radar_profile_click', { ...common, organization_identifier: slug });
     } else if (key.startsWith('article:')) {
         const articleSlug = new URL(href || location.href).pathname.split('/').filter(Boolean).pop() ?? '';

@@ -1,5 +1,5 @@
 import { ExternalLink, Mail, Phone } from 'lucide-react';
-import type { LinkPageInquiry, LinkPageLink } from '@/lib/org-link-page';
+import type { LinkPageData, LinkPageInquiry, LinkPageLink } from '@/lib/org-link-page';
 import { linkPageKindOf, type LinkPageLinkKind } from '@/lib/org-links';
 import { CHANNEL_TYPES } from '@/lib/org-channels';
 
@@ -25,6 +25,16 @@ export function linkTrackAttrs(link: LinkPageLink) {
 // 통계에 남는 문의 라벨 (수단별로 구분)
 export function inquiryLabel(inquiry: LinkPageInquiry): string {
     return inquiry.type === 'tel' ? '문의하기 (전화)' : inquiry.type === 'mail' ? '문의하기 (메일)' : '문의하기 (문의 페이지)';
+}
+
+/** 카드에 못 보인 기사가 있을 때만 '기사 N건 모두 보기' (프로필의 주요 활동으로 이동) */
+export function moreArticlesLink(data: Pick<LinkPageData, 'slug' | 'articles' | 'articleCount'>) {
+    if (data.articleCount <= data.articles.length) return null;
+    const label = `기사 ${data.articleCount.toLocaleString()}건 모두 보기`;
+    return {
+        label,
+        attrs: { href: `/companies/${encodeURIComponent(data.slug)}#activity`, ...trackAttrs({ key: 'articles', label: '기사 모두 보기', kind: 'internal' }) },
+    };
 }
 
 export function InquiryIcon({ type, className = 'h-4 w-4' }: { type: LinkPageInquiry['type']; className?: string }) {

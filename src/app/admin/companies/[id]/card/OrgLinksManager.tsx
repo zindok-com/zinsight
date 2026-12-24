@@ -26,6 +26,7 @@ function autoKeyLabel(item: AdminLinkClickSummary): string {
     if (item.key === 'inquiry') return '문의하기 (자동)';
     if (item.key === 'lead') return '연락처 남기기 (자동)';
     if (item.key === 'home') return '하단 진사이트 표기';
+    if (item.key === 'articles') return '기사 모두 보기 (자동)';
     if (item.key.startsWith('article:')) return `기사: ${item.label}`;
     return item.label;
 }
@@ -113,7 +114,7 @@ export function OrgLinksManager({ organizationId, onSaved }: { organizationId: n
                             진사이트 카드 링크
                         </CardTitle>
                         <CardDescription>
-                            카드에 보일 순서·노출·형태를 정합니다. 주소·문구는 프로필 편집의 공식 채널에서 바꿉니다. 프로필 카드와 최근 매거진 기사 2개는 자동으로 들어갑니다.
+                            카드에 보일 순서·노출·형태를 정합니다. 주소·문구는 프로필 편집의 공식 채널에서 바꿉니다. 프로필 카드와 최근 매거진 기사 2개는 자동으로 들어가고, 기사가 더 있으면 '모두 보기'가 붙습니다.
                         </CardDescription>
                     </div>
                     <Button asChild variant="outline" size="sm" className="text-xs">
