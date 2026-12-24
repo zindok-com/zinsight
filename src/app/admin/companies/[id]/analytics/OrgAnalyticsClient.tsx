@@ -176,7 +176,7 @@ export function OrgAnalyticsClient({ data, orgId, currentPeriod }: Props) {
                         <ResponsiveContainer width="100%" height={220}>
                             <LineChart data={pvChartData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                                <XAxis dataKey="date" tick={{ fontSize: 11 }} />
+                                <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(d: string) => d.slice(5).replace('-', '.')} minTickGap={16} />
                                 <YAxis tick={{ fontSize: 11 }} />
                                 <Tooltip />
                                 <Line type="monotone" dataKey="조회수" stroke="#4f46e5" strokeWidth={2} dot={false} />

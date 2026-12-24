@@ -84,8 +84,19 @@ export function MagazineListTable({
         }
     };
 
-    const handleBulkStatusUpdate = (status: string) => {
+    const handleBulkStatusUpdate = async (status: string) => {
         if (selectedIds.length === 0) return;
+
+        // 공개 중인 기사를 내리는 변경은 사이트에서 바로 사라지므로 한 번 더 확인
+        const unpublishing = status === 'PUBLISHED'
+            ? 0
+            : posts.filter((p) => selectedIds.includes(p.id) && p.status === 'PUBLISHED').length;
+        if (unpublishing > 0 && !(await confirm({
+            title: '공개 중인 기사 내리기',
+            description: `선택한 기사 중 ${unpublishing}건이 공개 중입니다. 변경하면 사이트에서 바로 보이지 않습니다.`,
+            confirmText: '변경',
+            variant: 'destructive',
+        }))) return;
 
         startTransition(async () => {
             const res = await updateMultipleMagazinePostsStatus(selectedIds, status);
@@ -327,8 +338,8 @@ export function MagazineListTable({
                                 <TableHead>카테고리</TableHead>
                                 <TableHead>제목</TableHead>
                                 <TableHead>상태</TableHead>
-                                <TableHead>발행자</TableHead>
-                                <TableHead className="whitespace-nowrap">등록일</TableHead>
+                                <TableHead className="hidden 2xl:table-cell">발행자</TableHead>
+                                <TableHead className="hidden 2xl:table-cell whitespace-nowrap">등록일</TableHead>
                                 <TableHead className="whitespace-nowrap">발행일</TableHead>
                                 <TableHead className="text-right">관리</TableHead>
                             </TableRow>
@@ -351,10 +362,10 @@ export function MagazineListTable({
                                         <img
                                             src={post.thumbnailUrl}
                                             alt={post.title}
-                                            className="w-12 h-12 object-cover rounded shadow-sm"
+                                            className="h-10 w-16 max-w-none object-cover object-top rounded border border-slate-200"
                                         />
                                     ) : (
-                                        <div className="w-12 h-12 bg-slate-100 rounded flex items-center justify-center text-xs text-slate-400">
+                                        <div className="h-10 w-16 bg-slate-100 rounded flex items-center justify-center text-[10px] text-slate-400">
                                             이미지 없음
                                         </div>
                                     )}
@@ -362,42 +373,43 @@ export function MagazineListTable({
                                 <TableCell>
                                     <Badge 
                                         variant="outline" 
-                                        className={
-                                            !post.category?.isLocal ? 'bg-purple-50 text-purple-700 border-purple-200' :
-                                             post.category?.isLocal ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                                            'bg-blue-50 text-blue-700 border-blue-200'
-                                        }
+                                        className={`whitespace-nowrap ${
+                                            post.category?.isLocal
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                : 'bg-purple-50 text-purple-700 border-purple-200'
+                                        }`}
                                     >
                                         {post.region?.name ? `${post.region.name} ` : ''}{post.category?.name || '미분류'}
                                     </Badge>
                                 </TableCell>
-                                <TableCell className="font-medium max-w-xs">
-                                    <div className="truncate">{post.title}</div>
+                                <TableCell className="font-medium min-w-[180px]">
+                                    <div className="line-clamp-2">{post.title}</div>
                                 </TableCell>
                                 <TableCell>
                                     <Badge
                                         variant={post.status === 'PUBLISHED' ? 'default' : post.status === 'HIDDEN' ? 'destructive' : 'secondary'}
                                         className={
                                              post.status === 'PUBLISHED'
-                                                 ? 'bg-green-100 text-green-700 hover:bg-green-100/80 border-green-200'
+                                                 ? 'whitespace-nowrap bg-green-100 text-green-700 hover:bg-green-100/80 border-green-200'
                                                  : post.status === 'HIDDEN'
-                                                     ? 'bg-red-100 text-red-700 hover:bg-red-100/80 border-red-200'
-                                                     : 'bg-amber-100 text-amber-700 hover:bg-amber-100/80 border-amber-200'
+                                                     ? 'whitespace-nowrap bg-red-100 text-red-700 hover:bg-red-100/80 border-red-200'
+                                                     : 'whitespace-nowrap bg-amber-100 text-amber-700 hover:bg-amber-100/80 border-amber-200'
                                          }
                                      >
                                          {post.status === 'PUBLISHED' ? '발행됨' : post.status === 'HIDDEN' ? '숨김' : '초안'}
                                      </Badge>
                                  </TableCell>
-                                 <TableCell>
-                                      <Badge variant="outline" className="bg-slate-50 text-slate-700 border-slate-200 text-[10px] font-medium">
+                                 <TableCell className="hidden 2xl:table-cell">
+                                      <Badge variant="outline" className="whitespace-nowrap bg-slate-50 text-slate-700 border-slate-200 text-[10px] font-medium">
                                           {post.authorName || '진사이트 편집부'}
                                       </Badge>
                                   </TableCell>
-                                 <TableCell className="text-slate-500 text-xs font-medium whitespace-nowrap">
+                                 <TableCell className="hidden 2xl:table-cell text-slate-500 text-xs font-medium whitespace-nowrap">
                                      {post.createdAt ? new Date(post.createdAt).toLocaleDateString('ko-KR', {
                                          year: '2-digit',
                                          month: '2-digit',
-                                         day: '2-digit'
+                                         day: '2-digit',
+                                         timeZone: 'Asia/Seoul'
                                      }) : '-'}
                                  </TableCell>
                                  <TableCell className="text-xs font-medium whitespace-nowrap">
@@ -406,7 +418,8 @@ export function MagazineListTable({
                                              {new Date(post.publishedAt).toLocaleDateString('ko-KR', {
                                                  year: '2-digit',
                                                  month: '2-digit',
-                                                 day: '2-digit'
+                                                 day: '2-digit',
+                                                 timeZone: 'Asia/Seoul'
                                              })}
                                          </span>
                                      ) : (
@@ -416,7 +429,7 @@ export function MagazineListTable({
                                      )}
                                  </TableCell>
                                 <TableCell className="text-right">
-                                    <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+                                    <div className="flex justify-end gap-0.5" onClick={(e) => e.stopPropagation()}>
                                         <Button
                                             variant="ghost"
                                             size="icon"

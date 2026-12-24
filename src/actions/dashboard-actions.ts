@@ -9,22 +9,32 @@ export async function getDashboardStats() {
         regionCount,
         organizationCount,
         magazinePostCount,
-        viewStats
+        draftCount,
+        pendingSubmissionCount,
+        pendingRequestCount,
+        recentPosts,
     ] = await Promise.all([
         prisma.region.count({ where: { isActive: true } }),
         prisma.organization.count(),
         prisma.magazinePost.count({ where: { status: 'PUBLISHED', deletedAt: null } }),
-        prisma.magazinePost.aggregate({
-            _sum: {
-                viewCount: true
-            }
-        })
+        prisma.magazinePost.count({ where: { status: 'DRAFT', deletedAt: null } }),
+        prisma.organizationSubmission.count({ where: { status: 'PENDING' } }),
+        prisma.consultingRequest.count({ where: { status: 'PENDING' } }),
+        prisma.magazinePost.findMany({
+            where: { status: 'PUBLISHED', deletedAt: null },
+            orderBy: { publishedAt: 'desc' },
+            take: 5,
+            select: { id: true, title: true, publishedAt: true, category: { select: { name: true } } },
+        }),
     ]);
 
     return {
         regionCount,
         organizationCount,
         magazinePostCount,
-        totalViewCount: viewStats._sum.viewCount || 0,
+        draftCount,
+        pendingSubmissionCount,
+        pendingRequestCount,
+        recentPosts,
     };
 }
