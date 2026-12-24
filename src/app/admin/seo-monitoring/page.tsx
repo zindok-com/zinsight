@@ -27,12 +27,9 @@ export default async function SeoMonitoringPage({ searchParams }: PageProps) {
         <div className="space-y-6 max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
-                        <span>🌐</span>
-                        <span>검색·AI 최적화 관제 (SEO / AEO)</span>
-                    </h1>
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">검색·AI 최적화 관제</h1>
                     <p className="text-sm text-muted-foreground mt-1">
-                        구글 서치콘솔 색인 현황, 사이트 유입·실시간 방문자, GA4 및 네이버 API 연동 상태, 구조화 데이터(AEO) 적용률을 모니터링합니다.
+                        구글 색인 현황, 사이트 유입·실시간 방문자, API 연동 상태를 확인합니다.
                     </p>
                 </div>
             </div>

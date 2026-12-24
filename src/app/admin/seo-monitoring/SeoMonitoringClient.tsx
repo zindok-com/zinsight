@@ -121,10 +121,10 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-1">
                 <div className="flex gap-2 overflow-x-auto">
                     {[
-                        { key: 'overview', label: '📊 종합 현황', icon: Activity },
-                        { key: 'traffic', label: '📈 유입·방문자', icon: Users },
-                        { key: 'indexing', label: '🔍 구글 색인 목록', icon: Search },
-                        { key: 'apis', label: '⚡ API 연동 진단', icon: Globe },
+                        { key: 'overview', label: '종합 현황', icon: Activity },
+                        { key: 'traffic', label: '유입·방문자', icon: Users },
+                        { key: 'indexing', label: '구글 색인 목록', icon: Search },
+                        { key: 'apis', label: 'API 연동 진단', icon: Globe },
                     ].map((tab) => {
                         const Icon = tab.icon;
                         const active = currentTab === tab.key;
@@ -146,7 +146,8 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                     })}
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-muted/60 p-1 rounded-lg self-start sm:self-auto">
+                {/* 연동 진단은 기간과 무관하므로 기간 선택을 숨긴다 */}
+                {currentTab !== 'apis' && <div className="flex shrink-0 items-center gap-1.5 bg-muted/60 p-1 rounded-lg self-start sm:self-auto">
                     {[
                         { label: '7일', value: '7' },
                         { label: '30일', value: '30' },
@@ -165,7 +166,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                             {p.label}
                         </button>
                     ))}
-                </div>
+                </div>}
             </div>
 
             {/* TAB: 유입·방문자 (GA4 플랫폼 유입 + 실시간 + B2B 기관 방문) */}
@@ -218,12 +219,10 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                 <Bot className="w-4 h-4 text-violet-500" />
                             </div>
                             <div className="text-3xl font-extrabold text-violet-600">
-                                {contentStats.aeoCoverageRate}%
-                                <span className="text-xs font-normal text-muted-foreground ml-2">
-                                    ({contentStats.structuredPostsCount}건)
-                                </span>
+                                {contentStats.publishedPostsCount}
+                                <span className="text-sm font-medium text-muted-foreground ml-1">건 적용</span>
                             </div>
-                            <p className="text-xs text-muted-foreground">Schema.org JSON-LD 적용 기사 비율</p>
+                            <p className="text-xs text-muted-foreground">공개 기사 상세 페이지에 JSON-LD 자동 삽입</p>
                         </div>
                     </div>
 
@@ -232,7 +231,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                         {/* 1. SEO (Search Engine Optimization) */}
                         <div className="rounded-xl border bg-card p-5 space-y-4">
                             <div className="flex items-center gap-2.5 pb-2 border-b">
-                                <span className="text-xl">🔍</span>
+                                <Search className="w-5 h-5 shrink-0 text-indigo-500" />
                                 <div>
                                     <h3 className="font-bold text-foreground">SEO (검색엔진 최적화)</h3>
                                     <p className="text-xs text-muted-foreground">구글 및 네이버 검색 색인·노출 현황</p>
@@ -262,12 +261,12 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                             </div>
                         </div>
 
-                        {/* 2. LOCAL (로컬 비즈니스 허브) */}
+                        {/* 2. 지역 (지자체 지면) */}
                         <div className="rounded-xl border bg-card p-5 space-y-4">
                             <div className="flex items-center gap-2.5 pb-2 border-b">
-                                <span className="text-xl">🏢</span>
+                                <Building2 className="w-5 h-5 shrink-0 text-emerald-600" />
                                 <div>
-                                    <h3 className="font-bold text-foreground">LOCAL (로컬 비즈니스 허브)</h3>
+                                    <h3 className="font-bold text-foreground">지역 (지자체 지면)</h3>
                                     <p className="text-xs text-muted-foreground">지자체 지면 및 관내 기업·기관 연계</p>
                                 </div>
                             </div>
@@ -298,7 +297,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                         {/* 3. AEO (Answer Engine Optimization) */}
                         <div className="rounded-xl border bg-card p-5 space-y-4">
                             <div className="flex items-center gap-2.5 pb-2 border-b">
-                                <span className="text-xl">🤖</span>
+                                <Bot className="w-5 h-5 shrink-0 text-violet-500" />
                                 <div>
                                     <h3 className="font-bold text-foreground">AEO (AI 답변엔진 최적화)</h3>
                                     <p className="text-xs text-muted-foreground">ChatGPT, Perplexity, AI Overview 대비</p>
@@ -306,8 +305,8 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                             </div>
                             <div className="space-y-3 text-sm">
                                 <div className="flex justify-between items-center py-1.5 border-b border-border/50">
-                                    <span className="text-muted-foreground">구조화 데이터 적용률</span>
-                                    <span className="font-semibold text-violet-600">{contentStats.aeoCoverageRate}%</span>
+                                    <span className="text-muted-foreground">구조화 데이터</span>
+                                    <span className="font-semibold text-violet-600">공개 기사 전체 자동 적용</span>
                                 </div>
                                 <div className="flex justify-between items-center py-1.5 border-b border-border/50">
                                     <span className="text-muted-foreground">지원 스키마 타입</span>
@@ -363,7 +362,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                         entityFilter === 'article' ? 'bg-background shadow-xs font-semibold' : 'text-muted-foreground'
                                     }`}
                                 >
-                                    📰 기사
+                                    기사
                                 </button>
                                 <button
                                     onClick={() => setEntityFilter('org')}
@@ -371,7 +370,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                         entityFilter === 'org' ? 'bg-background shadow-xs font-semibold' : 'text-muted-foreground'
                                     }`}
                                 >
-                                    🏢 기업/조직
+                                    기업/조직
                                 </button>
                             </div>
 
@@ -390,7 +389,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                         indexFilter === 'indexed' ? 'bg-emerald-500 text-white font-semibold' : 'text-muted-foreground'
                                     }`}
                                 >
-                                    ✓ 색인 완료
+                                    색인 완료
                                 </button>
                                 <button
                                     onClick={() => setIndexFilter('not_indexed')}
@@ -405,16 +404,16 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                     </div>
 
                     {/* 색인 현황 테이블 */}
-                    <div className="border rounded-xl overflow-hidden bg-card shadow-sm">
-                        <table className="w-full text-sm">
+                    <div className="border rounded-xl overflow-x-auto bg-card shadow-sm">
+                        <table className="w-full min-w-[720px] table-fixed text-sm">
                             <thead className="bg-muted/50 border-b">
                                 <tr>
-                                    <th className="text-left px-4 py-3 font-semibold text-muted-foreground w-16">구분</th>
+                                    <th className="text-left px-4 py-3 font-semibold text-muted-foreground w-[68px]">구분</th>
                                     <th className="text-left px-4 py-3 font-semibold text-muted-foreground">페이지 제목 및 경로</th>
-                                    <th className="text-center px-4 py-3 font-semibold text-muted-foreground w-28">색인 상태</th>
-                                    <th className="text-right px-4 py-3 font-semibold text-muted-foreground w-24">노출수</th>
+                                    <th className="text-center px-4 py-3 font-semibold text-muted-foreground w-32">색인 상태</th>
+                                    <th className="text-right px-4 py-3 font-semibold text-muted-foreground w-20">노출수</th>
                                     <th className="text-right px-4 py-3 font-semibold text-muted-foreground w-20">클릭수</th>
-                                    <th className="text-right px-4 py-3 font-semibold text-muted-foreground w-20">CTR</th>
+                                    <th className="text-right hidden xl:table-cell px-4 py-3 font-semibold text-muted-foreground w-20">CTR</th>
                                     <th className="text-right px-4 py-3 font-semibold text-muted-foreground w-24">평균 순위</th>
                                     <th className="text-center px-4 py-3 font-semibold text-muted-foreground w-20">링크</th>
                                 </tr>
@@ -431,7 +430,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                                 </span>
                                             </td>
                                             <td
-                                                className="px-4 py-3 max-w-md cursor-pointer group hover:bg-muted/40 transition-colors"
+                                                className="px-4 py-3 cursor-pointer group hover:bg-muted/40 transition-colors"
                                                 onClick={() => handleCopyLink(page.path)}
                                                 title="클릭하여 실제 링크 주소 복사"
                                             >
@@ -455,12 +454,12 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                             </td>
                                             <td className="px-4 py-3 text-center">
                                                 {page.isIndexed ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                                    <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
                                                         <CheckCircle2 className="w-3.5 h-3.5" />
                                                         색인 완료
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                                                    <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
                                                         미색인/대기
                                                     </span>
                                                 )}
@@ -471,7 +470,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                             <td className="px-4 py-3 text-right font-semibold text-indigo-600">
                                                 {page.clicks > 0 ? page.clicks.toLocaleString() : '—'}
                                             </td>
-                                            <td className="px-4 py-3 text-right text-muted-foreground">
+                                            <td className="hidden xl:table-cell px-4 py-3 text-right text-muted-foreground">
                                                 {page.impressions > 0 ? `${page.ctr}%` : '—'}
                                             </td>
                                             <td className="px-4 py-3 text-right text-muted-foreground">
@@ -525,15 +524,15 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                     <div className="border rounded-xl p-5 bg-card space-y-4 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <span className="text-xl">🔍</span>
+                                <Search className="w-5 h-5 shrink-0 text-indigo-500" />
                                 <h3 className="font-bold text-foreground">구글 서치콘솔 API</h3>
                             </div>
                             {apiStatus.gsc.connected ? (
-                                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">
+                                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">
                                     <CheckCircle2 className="w-3.5 h-3.5" /> 연동 완료
                                 </span>
                             ) : (
-                                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-red-100 text-red-800">
+                                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-full font-semibold bg-red-100 text-red-800">
                                     <XCircle className="w-3.5 h-3.5" /> 미연결 / 오류
                                 </span>
                             )}
@@ -560,15 +559,15 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                     <div className="border rounded-xl p-5 bg-card space-y-4 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <span className="text-xl">📈</span>
+                                <Activity className="w-5 h-5 shrink-0 text-amber-600" />
                                 <h3 className="font-bold text-foreground">구글 애널리틱스 4 (GA4)</h3>
                             </div>
                             {apiStatus.ga4.connected ? (
-                                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">
+                                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">
                                     <CheckCircle2 className="w-3.5 h-3.5" /> 연동 완료
                                 </span>
                             ) : (
-                                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800">
+                                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800">
                                     <AlertTriangle className="w-3.5 h-3.5" /> 점검 필요
                                 </span>
                             )}
@@ -595,22 +594,26 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                     <div className="border rounded-xl p-5 bg-card space-y-4 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <span className="text-xl">🟢</span>
+                                <Globe className="w-5 h-5 shrink-0 text-emerald-600" />
                                 <h3 className="font-bold text-foreground">네이버 서치어드바이저</h3>
                             </div>
-                            <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-800">
-                                웹마스터 모니터링
+                            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-800">
+                                직접 확인
                             </span>
                         </div>
 
                         <div className="text-xs space-y-2 border-t pt-3 text-muted-foreground leading-relaxed">
-                            <div>
-                                <span className="font-medium text-foreground">뉴스 검색 수집 API:</span>{' '}
-                                <span>{apiStatus.naver.configured ? '✓ 클라이언트 키 등록됨' : '미설정'}</span>
-                            </div>
                             <p className="text-[11px] text-muted-foreground bg-muted/40 p-2 rounded">
                                 {apiStatus.naver.note}
                             </p>
+                            <a
+                                href="https://searchadvisor.naver.com/console/board"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
+                            >
+                                서치어드바이저 열기 <ExternalLink className="w-3 h-3" />
+                            </a>
                         </div>
                     </div>
                 </div>
