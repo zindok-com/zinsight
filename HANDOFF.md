@@ -1,11 +1,11 @@
 # HANDOFF — zinsight
-갱신: 2026-12-24 12:51 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-24 12:52 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
-CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하고, AEO 측정 폴더(workspace/aeo-check)와 데이터를 주고받는 기반을 만든다.
+진사이트 카드 테마를 기업별로 적용할 수 있게 다듬고, 조직 관리 화면을 쓰기 쉽게 정리한다. (이어서) 통합 리포트 대외 제출 수준 정리, AEO 측정 폴더(workspace/aeo-check)와 데이터 연결.
 
 ## 현재 상태
-- 커밋(push 전): 테마 카드 개선 — 관제 화면·컬러 블록의 머리·사진을 낮춰 375×660에서 기사 2건이 하단 버튼에 안 가림, 진입·누름 애니메이션(CSS만, 동작 줄이기 설정이면 꺼짐)
+- 완료·push: 테마 카드 개선 (8fc578c) — 관제 화면·컬러 블록의 머리·사진을 낮춰 375×660에서 기사 2건이 하단 버튼에 안 가림, 진입·누름 애니메이션(CSS만, 동작 줄이기 설정이면 꺼짐)
   - 공개 기사가 3건 이상이면 모든 테마에 '기사 N건 모두 보기' → 프로필 #activity (통계 키 articles)
 - 완료·push: 조직 관리 화면 구조 정리 (dd599f3) — 탭 5개(프로필 편집·카드 편집·프로필 통계·카드 통계·받은 연락처), 공통 머리글 OrgAdminHeader
   - 프로필 편집은 섹션 4개(기본 정보·소개·영상/채널·문의/기사, 주소 ?section=), 입력값 하나·저장 한 번. 카드 링크·디자인은 /admin/companies/{id}/card로 분리
@@ -35,7 +35,8 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
   - orgs.csv 등록일·첫 기사일: zindok 08-14·05-20, crewvation 09-07·09-07, daelim-college 11-16(추정)·11-16
 
 ## 다음 할 일 (우선순위 순)
-0. 운영 관리자에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
+0. (사용자) 운영에서 확인: 조직 관리 > 프로필 편집·카드 편집 탭(로그인 필요해 에이전트가 못 봄), 실제 휴대폰에서 카드 애니메이션
+   운영 관리자 카드 편집 > 디자인에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
 1. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
 2. 운영 CMS 'AEO용 CSV'로 daelim-college 등록일 확정 → aeo-check orgs.csv의 '(추정)' 지우고 COLLAB.md 답 갱신
 3. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
@@ -46,6 +47,9 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 8. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
+- 카드 기사는 최신 2건 유지, 3건 이상이면 '모두 보기' 링크 (사용자 12-24)
+- 기본 카드(진독)는 디자인 그대로, 애니메이션은 테마 카드에만 — 이유: 기본 테마는 진독 것으로 유지(사용자 12-24)
+- 슬로건은 "AI가 가장 먼저 찾는 기업으로 만듭니다"로 통일 (사용자, 12월)
 - CMS에 AEO 측정 기능(질문·기록·판정 화면)은 아직 만들지 않음 — 이유: 질문 세트·판정 기준이 v0.1로 계속 바뀜. 기준 확정·여러 사람 입력·진단 상품 판매·여러 PC 사용 중 하나가 생기면 aeo-check docs/schema.md 초안으로 개발 (12-16 논의)
 - 통합 리포트는 2쪽 유지, 검색 수치 차이는 리포트 안에서 설명 (사용자 12-16)
 - 명칭은 "기업 프로필" 유지(사용자 12-03)
@@ -56,6 +60,9 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 - handoff 커밋은 따로 push하지 않고 작업 커밋과 함께 push (Vercel 빌드 절약)
 
 ## 주의 · 막힌 점
+- 카드 테마 미확인: 문의 버튼·영상·카드형 링크가 있는 기업의 테마 카드, 명암비 전체 재점검(보정 규칙 바꾼 뒤), 로고 보관함 선택
+- 조직 편집 개편 후 미확인: 로고 파일 업로드, 보관함 선택. 저장 안 한 변경 확인창은 브라우저 뒤로 가기를 못 막음
+- docs/card-theme-samples.html은 기업 이미지가 든 시안이라 커밋하지 않음(로컬에만)
 - 운영 DB 조회(12-17~): ssh -N ncp-db 터널(로컬 23306) + .env.local의 PROD_READONLY_DATABASE_URL(조회 전용 계정). 이 값의 호스트는 터널이 아니라서 접속할 때 호스트만 127.0.0.1:23306으로 바꿔 씀. env 파일 내용 읽기는 권한 규칙으로 막힘
 - 개발 DB(zinsight-db 터널, MariaDB 10.6)는 예전 운영 사본으로 보임(추정): 조직 번호가 운영과 같음. 단 daelim-college처럼 사본 이후 생긴 조직은 없음
 - 조직 235번은 8월에 '대림대학교'(daelim-uc)였다가 부트캠프 사업단(daelim-university-bootcamp)으로 바뀐 조직. 측정 대상 daelim-college와 다름
@@ -75,6 +82,8 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 - src/app/admin/companies/aeo-export/route.ts — AEO 검증용 조직 데이터 내보내기
 - src/app/admin/companies/[id]/OrgAdminHeader.tsx · OrgAdminTabs.tsx — 조직 관리 공통 머리글·탭
 - src/app/admin/companies/[id]/CompanyEditClient.tsx · _edit/ — 프로필 편집(org-form.ts가 입력값·저장값), card/ — 카드 편집
+- src/hooks/use-unsaved-guard.ts — 저장 안 한 변경 확인창
+- src/lib/org-link-page.ts · link-page-parts.tsx(moreArticlesLink) — 카드 데이터, 모두 보기 링크
 - src/components/admin/analytics/ReportExportModal.tsx · src/app/admin/analytics/reports/[id]/ReportSnapshotViewer.tsx — 스냅샷 리포트
 - src/components/magazine/ArticleBody.tsx — 공용 본문 렌더러
 - .agents/AGENTS.md — 에이전트 규칙(5절 aeo-check 협업)
@@ -83,5 +92,5 @@ CMS 리포트(조직 통합 리포트)를 대외 제출 수준으로 정리하�
 ## 확인 방법
 - pnpm db:tunnel(백그라운드) → 개발 DB 접속
 - pnpm exec tsc --noEmit / dev 서버 멈춘 뒤 pnpm build
-- pnpm dev → /admin/companies/233/analytics/report?period=all (진독 통합 리포트), /admin/companies/aeo-export?format=json&id=235
+- pnpm dev → /companies/{slug}/links/preview?theme=night|block|timeline (개발은 로그인 없이 열림. 기사 3건 예: yesnet, 2건: zindok), /admin/companies/233/analytics/report?period=all (진독 통합 리포트), /admin/companies/aeo-export?format=json&id=235
 - 커밋 배포 시각: git reflog show refs/remotes/origin/main (이 PC에서 push한 것만)
