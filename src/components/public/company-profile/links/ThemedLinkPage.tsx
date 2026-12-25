@@ -15,7 +15,7 @@ import s from './card-themes.module.css';
 const PROFILE_LABEL = '진사이트 프로필 전체 보기';
 
 /**
- * 테마 카드(관제 화면·컬러 블록·타임라인). 기본 테마는 links/page.tsx가 그대로 그린다.
+ * 테마 카드(관제 화면·컬러 블록·타임라인). 기본 테마는 DefaultLinkPage가 그린다.
  * 들어가는 항목과 통계 키는 기본 카드와 같고 배치·색만 다르다.
  * preview: 관리자 미리보기. 통계와 영상(자동재생 집계)을 빼고 누를 수 없게 한다
  */

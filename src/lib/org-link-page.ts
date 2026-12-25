@@ -49,6 +49,8 @@ export interface LinkPageData {
     articleCount: number;
     links: LinkPageLink[];
     cardTheme: CardThemeSettings;
+    /** 카드 공개 여부. false면 공개 주소는 프로필로 이동 (관리자 미리보기만 가능) */
+    cardEnabled: boolean;
 }
 
 const PUBLISHED_POST = { magazinePost: { status: 'PUBLISHED', deletedAt: null } };
@@ -74,6 +76,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             contact_phone: true,
             video_url: true,
             video_poster_url: true,
+            card_enabled: true,
             card_theme: true,
             card_color: true,
             card_color_sub: true,
@@ -140,6 +143,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
         })),
         articleCount: org._count.magazinePosts,
         links,
+        cardEnabled: org.card_enabled,
         cardTheme: {
             theme: toCardTheme(org.card_theme),
             color: org.card_color,

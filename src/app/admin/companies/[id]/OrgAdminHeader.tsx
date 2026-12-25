@@ -59,7 +59,8 @@ export function OrgAdminHeader({ org, active, unreadLeads, description, actions 
                         </a>
                     </Button>
                     <Button asChild variant="outline" size="sm" className={ACTION_CLASS}>
-                        <a href={`${publicPath}/links`} target="_blank" rel="noreferrer">
+                        {/* 공개 카드면 실제 주소로, 비공개면 관리자 미리보기로 */}
+                        <a href={`${publicPath}/links/preview`} target="_blank" rel="noreferrer">
                             <ExternalLink className="h-3.5 w-3.5" />
                             카드 보기
                         </a>

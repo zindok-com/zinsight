@@ -57,7 +57,6 @@ const CONTENT_ITEMS: NavItem[] = [
 const SETTINGS_ITEMS: NavItem[] = [
     { name: '보안 설정', href: '/admin/settings', icon: ShieldCheck },
     { name: '리다이렉트 관리', href: '/admin/settings/redirects', icon: ArrowLeftRight },
-    { name: 'QR 연결 관리', href: '/admin/settings/qr-links', icon: QrCode },
 ];
 
 export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCount?: number }) {
@@ -68,6 +67,7 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
     // 키워드·기사 관리·데이터 내보내기는 네이버 기사 수집 제거와 함께 삭제(2026-11)
     const dataItems: NavItem[] = [
         { name: '조직 관리', href: '/admin/companies', icon: Briefcase },
+        { name: '진사이트 카드 관리', href: '/admin/cards', icon: QrCode },
         {
             name: '기관 등록 신청',
             href: '/admin/companies/submissions',

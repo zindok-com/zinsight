@@ -24,7 +24,7 @@ async function handle(request: NextRequest, code: string, countScan: boolean) {
     const link = await prisma.qrLink
         .findUnique({
             where: { code: normalized },
-            include: { organization: { select: { id: true, slug: true } } },
+            include: { organization: { select: { id: true, slug: true, card_enabled: true } } },
         })
         .catch(() => null);
 
@@ -50,7 +50,9 @@ async function handle(request: NextRequest, code: string, countScan: boolean) {
     }
 
     const slugOrId = link.organization.slug || String(link.organization.id);
-    return redirectTo(buildQrDestination(normalized, slugOrId, link.mode, link.channel));
+    // 카드를 공개하지 않은 회사의 카드용 QR은 프로필로 (인쇄된 QR은 계속 쓸 수 있게)
+    const mode = link.mode === 'links' && !link.organization.card_enabled ? 'profile' : link.mode;
+    return redirectTo(buildQrDestination(normalized, slugOrId, mode, link.channel));
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ code: string }> }) {

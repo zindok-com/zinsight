@@ -19,7 +19,7 @@ export async function getQrLinks() {
             prisma.qrLink.findMany({
                 orderBy: { created_at: 'desc' },
                 include: {
-                    organization: { select: { id: true, company_name: true, slug: true, video_url: true } },
+                    organization: { select: { id: true, company_name: true, slug: true, video_url: true, card_enabled: true } },
                     scans: { where: { date: { gte: since } }, orderBy: { date: 'desc' } },
                 },
             }),
@@ -87,7 +87,7 @@ export async function createQrLink(
         if (existing) return { success: false, error: '이미 등록된 코드입니다.' };
 
         await prisma.qrLink.create({ data: { code: cleanCode, organization_id: org.id, mode, channel, label } });
-        revalidatePath('/admin/settings/qr-links');
+        revalidatePath('/admin/cards');
         return { success: true };
     } catch (error: any) {
         console.error('Failed to create QR link:', error);
@@ -118,7 +118,7 @@ export async function updateQrLink(
                 ...(patch.label !== undefined ? { label: String(patch.label ?? '').trim().slice(0, 50) || null } : {}),
             },
         });
-        revalidatePath('/admin/settings/qr-links');
+        revalidatePath('/admin/cards');
         return { success: true };
     } catch (error: any) {
         console.error('Failed to update QR link:', error);
@@ -130,7 +130,7 @@ export async function deleteQrLink(id: number) {
     await requireAdmin();
     try {
         await prisma.qrLink.delete({ where: { id: Number(id) } });
-        revalidatePath('/admin/settings/qr-links');
+        revalidatePath('/admin/cards');
         return { success: true };
     } catch (error: any) {
         console.error('Failed to delete QR link:', error);

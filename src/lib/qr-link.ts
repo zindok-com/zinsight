@@ -1,13 +1,13 @@
 import { SITE_BASE_URL } from '@/lib/site';
 
-// 명함 QR 연결 모드: 프로필 그대로 / 소개 영상 위치(#play)로 도착 / 링크 페이지
+// 명함 QR 연결 모드: 프로필 그대로 / 소개 영상 위치(#play)로 도착 / 진사이트 카드
 export const QR_MODES = ['profile', 'video-first', 'links'] as const;
 export type QrMode = (typeof QR_MODES)[number];
 
 export const QR_MODE_LABEL: Record<QrMode, string> = {
     profile: '프로필',
     'video-first': '영상 우선',
-    links: '링크 페이지',
+    links: '진사이트 카드',
 };
 
 export function isQrMode(value: string): value is QrMode {
