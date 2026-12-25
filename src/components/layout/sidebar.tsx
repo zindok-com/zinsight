@@ -42,7 +42,7 @@ const DASHBOARD_ITEMS: NavItem[] = [
 
 // 관제 센터는 한 페이지의 탭 구성이므로 ?tab= 값까지 비교해 현재 탭만 활성 표시
 const CONTROL_ITEMS: NavItem[] = [
-    { name: '관제 종합 현황', href: '/admin/seo-monitoring?tab=overview', icon: Globe2 },
+    { name: '종합 현황', href: '/admin/seo-monitoring?tab=overview', icon: Globe2 },
     { name: '유입·실시간 방문자', href: '/admin/seo-monitoring?tab=traffic', icon: TrendingUp },
     { name: '구글 색인 모니터링', href: '/admin/seo-monitoring?tab=indexing', icon: SearchCheck },
     { name: 'API 연동 진단', href: '/admin/seo-monitoring?tab=apis', icon: PlugZap },
@@ -50,7 +50,7 @@ const CONTROL_ITEMS: NavItem[] = [
 ];
 
 const CONTENT_ITEMS: NavItem[] = [
-    { name: '매거진 포스트', href: '/admin/magazine', icon: Newspaper },
+    { name: '매거진 기사', href: '/admin/magazine', icon: Newspaper },
     { name: '헤드라인 설정', href: '/admin/magazine/headlines', icon: Sparkles },
     { name: '발행자 관리', href: '/admin/magazine/authors', icon: Users },
     { name: '리포트 신청 목록', href: '/admin/magazine/requests', icon: ClipboardList },
@@ -195,7 +195,7 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
 
                     <div>
                         <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 px-3">
-                            관제 · 애널리틱스
+                            방문 · 검색 현황
                         </p>
                         {renderNavItems(CONTROL_ITEMS)}
                     </div>
@@ -222,17 +222,16 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
                     </div>
                 </nav>
 
-                <div className="p-4 border-t border-slate-700 text-xs text-slate-500 text-center">
+                <div className="p-4 border-t border-slate-700">
                     <button
                         type="button"
                         onClick={handleLogout}
                         disabled={loggingOut}
-                        className="mb-3 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-50"
+                        className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-50"
                     >
                         <LogOut className="h-4 w-4 shrink-0" />
                         로그아웃
                     </button>
-                    v3.2.0 (SEO·AEO Edition)
                 </div>
             </aside>
 

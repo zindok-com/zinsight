@@ -33,7 +33,7 @@ export default async function NewMagazinePage() {
     return (
         <div className="w-full max-w-[1600px] mx-auto space-y-6 lg:space-y-4 lg:h-[calc(100vh_-_3rem)] lg:h-[calc(100dvh_-_3rem)] lg:flex lg:flex-col">
             <div className="lg:shrink-0">
-                <h1 className="text-3xl font-bold tracking-tight">새 매거진 포스트 작성</h1>
+                <h1 className="text-3xl font-bold tracking-tight">새 매거진 기사 작성</h1>
                 <p className="text-muted-foreground mt-1">진사이트 매거진에 새로운 기사를 등록합니다.</p>
             </div>
 

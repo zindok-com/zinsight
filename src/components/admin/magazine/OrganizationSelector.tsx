@@ -84,7 +84,7 @@ export default function OrganizationSelector({ selected, onChange, currentRegion
     const handleCreateSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!newOrg.company_name.trim()) {
-            toast.error('회사명을 입력해주세요.');
+            toast.error('회사명을 입력해 주세요.');
             return;
         }
 

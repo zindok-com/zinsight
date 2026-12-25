@@ -29,7 +29,7 @@ export default async function SeoMonitoringPage({ searchParams }: PageProps) {
         <div className="space-y-6 max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-foreground">검색·AI 최적화 관제</h1>
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">방문·검색 현황</h1>
                     <p className="text-sm text-muted-foreground mt-1">
                         구글 색인 현황, 사이트 유입·실시간 방문자, API 연동 상태를 확인합니다.
                     </p>

@@ -92,7 +92,7 @@ export function ReportExportModal({
                         <p>📅 기간: {periodLabel[currentPeriod] ?? currentPeriod}</p>
                         <p>🕒 기준일: {today}</p>
                         <p>✅ 지금 화면의 수치가 스냅샷으로 저장되고, 리포트 화면에서 인쇄·PDF 저장을 할 수 있습니다.</p>
-                        <p>📂 다시 보기: 관제 · 애널리틱스 &gt; 애널리틱스 리포트</p>
+                        <p>📂 다시 보기: 방문 · 검색 현황 &gt; 애널리틱스 리포트</p>
                     </div>
 
                     {error && <p className="text-xs text-red-600">{error}</p>}

@@ -59,14 +59,14 @@ export function RealtimeAndB2BVisitorsCard({
                             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
                         </span>
                         <h3 className="text-base font-bold text-white">
-                            실시간 방문자 & B2B 기업·기관 네트워크 식별
+                            실시간 방문자와 방문 기관
                         </h3>
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                            GA4 Realtime + ASN/Whois 역추적
+                            GA4 + 접속 네트워크
                         </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
-                        현재 실시간 접속 현황(도시 단위)과 공인 IP 대역(ASN/Whois) 기반 방문 기업·대학교·지자체 네트워크를 식별합니다.
+                        지금 접속한 도시와, 접속 네트워크로 확인한 방문 기업·대학교·지자체를 보여 줍니다.
                     </p>
                 </div>
 
@@ -174,7 +174,7 @@ export function RealtimeAndB2BVisitorsCard({
                         <div className="flex items-center justify-between mb-3">
                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                 <Building2 className="w-3.5 h-3.5 text-amber-400" />
-                                공인 IP 대역(ASN/Whois) 역추적 방문 기관·네트워크 로그
+                                접속 네트워크로 본 방문 기관
                             </span>
                             <span className="text-[11px] text-slate-400">
                                 최근 {displayLogs.length}건 표시
@@ -268,8 +268,8 @@ export function RealtimeAndB2BVisitorsCard({
             <div className="flex items-start gap-2.5 bg-slate-900/50 border border-slate-700/50 rounded-xl px-3.5 py-2.5 text-[11px] text-slate-400">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
-                    <span className="font-semibold text-slate-300">개인정보보호법 및 통신 표준 준수 안내:</span>{' '}
-                    비로그인 일반 방문자의 개인 신원(성명·연락처 등 개인특정정보)은 웹 기술 표준 및 법령상 수집이 불가합니다. 본 시스템은 글로벌 B2B 애널리틱스 표준에 따라 원문 IP를 SHA-256으로 비식별 해시 처리하고, 공인 IP 대역의 ASN/Whois 기관 할당 정보만을 조회하여 기업·대학·공공기관 단위의 방문 트렌드를 표출합니다.
+                    <span className="font-semibold text-slate-300">개인정보 안내:</span>{' '}
+                    방문자 개인은 식별하지 않습니다. IP 원문은 저장하지 않고 해시값만 남기며, IP가 속한 네트워크의 기관명으로 기업·대학·공공기관 단위의 방문만 집계합니다.
                 </div>
             </div>
         </div>

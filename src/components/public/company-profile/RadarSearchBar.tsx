@@ -112,7 +112,7 @@ export function RadarSearchBar({
 
                 <div className="relative min-w-0 flex-1">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zi-text-meta" aria-hidden="true" />
-                    <label htmlFor="radar-q" className="sr-only">조직 검색</label>
+                    <label htmlFor="radar-q" className="sr-only">기업·기관 검색</label>
                     <input
                         id="radar-q"
                         key={currentQuery ?? ''}
@@ -120,7 +120,7 @@ export function RadarSearchBar({
                         name="q"
                         defaultValue={currentQuery ?? ''}
                         maxLength={100}
-                        placeholder="조직명, 핵심 키워드, 관련 기술 검색"
+                        placeholder="기업·기관명, 핵심 키워드, 관련 기술 검색"
                         className="h-11 w-full rounded-lg border border-zi-line pl-9 pr-3 text-sm text-zi-text placeholder:text-zi-text-meta focus:outline-none focus:ring-2 focus:ring-zi-brand/30"
                     />
                 </div>
@@ -164,7 +164,7 @@ export function RadarSearchBar({
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 {entityTypes.length > 1 ? (
-                    <ul className="flex flex-wrap gap-1.5" aria-label="조직 유형">
+                    <ul className="flex flex-wrap gap-1.5" aria-label="기업·기관 유형">
                         {[undefined, ...entityTypes].map((type) => {
                             const active = (currentEntityType ?? undefined) === type;
                             return (

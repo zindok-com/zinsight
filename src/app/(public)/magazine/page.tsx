@@ -199,7 +199,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                 >
                                     <div>
                                         <p className="text-lg font-bold text-zi-text transition-colors group-hover:text-zi-brand">{reg.name} 지면</p>
-                                        <p className="mt-1 text-xs text-zi-text-meta">{reg.name} 관내 기업·기관 소식</p>
+                                        <p className="mt-1 text-xs text-zi-text-meta">{reg.name} 기업·기관 소식</p>
                                     </div>
                                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zi-tint transition-colors group-hover:bg-zi-chip">
                                         <ArrowRight className="h-4 w-4 text-zi-text-meta transition-colors group-hover:text-zi-brand" aria-hidden="true" />

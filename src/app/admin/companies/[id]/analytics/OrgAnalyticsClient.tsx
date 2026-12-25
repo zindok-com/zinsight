@@ -19,7 +19,7 @@ const CHANNEL_TOOLTIPS: Record<string, string> = {
     search: '네이버, 구글, 다음 등 검색엔진 자연 검색(Organic Search)을 통한 유입',
     sns: '인스타그램, 유튜브, 페이스북, X(트위터), 링크드인 등 소셜 미디어를 통한 유입',
     direct: 'URL 직접 입력, 북마크(즐겨찾기), 메신저 앱 내 링크 직접 오픈 등',
-    other: '외부 웹사이트 링크(Referral/백링크), 이메일 뉴스레터, 유료 광고 및 기타 미분류 유입',
+    other: '외부 웹사이트 링크(Referral), 이메일 뉴스레터, 유료 광고 및 기타 미분류 유입',
 };
 
 const PERIOD_OPTIONS = [
@@ -152,7 +152,7 @@ export function OrgAnalyticsClient({ data, orgId, currentPeriod }: Props) {
                     <p className="text-[11px] text-muted-foreground">기업 프로필 총 열람 횟수</p>
                 </div>
                 <div className="rounded-xl border bg-card p-5 space-y-1">
-                    <p className="text-xs text-emerald-600 font-medium uppercase tracking-wide">포스트 ➔ 프로필 유입</p>
+                    <p className="text-xs text-emerald-600 font-medium uppercase tracking-wide">기사 ➔ 프로필 유입</p>
                     <p className="text-3xl font-bold text-emerald-700">{summary.inboundFromArticles?.toLocaleString() ?? 0}회</p>
                     <p className="text-[11px] text-muted-foreground">매거진 기사에서 프로필 클릭 전환</p>
                 </div>
@@ -162,9 +162,9 @@ export function OrgAnalyticsClient({ data, orgId, currentPeriod }: Props) {
                     <p className="text-[11px] text-muted-foreground">공식 홈페이지 / SNS 링크 클릭</p>
                 </div>
                 <div className="rounded-xl border bg-card p-5 space-y-1">
-                    <p className="text-xs text-indigo-600 font-medium uppercase tracking-wide">프로필 ➔ 포스트 열람</p>
+                    <p className="text-xs text-indigo-600 font-medium uppercase tracking-wide">프로필 ➔ 기사 열람</p>
                     <p className="text-3xl font-bold text-indigo-700">{summary.articleClicksFromProfile?.toLocaleString() ?? 0}회</p>
-                    <p className="text-[11px] text-muted-foreground">프로필에서 연관 기사로 이동</p>
+                    <p className="text-[11px] text-muted-foreground">프로필에서 관련 기사로 이동</p>
                 </div>
             </div>
 

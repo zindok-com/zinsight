@@ -43,7 +43,7 @@ export function InviteLinkPanel({ regions, invites }: Props) {
 
     const handleCreate = async () => {
         if (!regionId) {
-            toast.error('지역을 선택해주세요.');
+            toast.error('지역을 선택해 주세요.');
             return;
         }
         setCreating(true);
@@ -71,7 +71,7 @@ export function InviteLinkPanel({ regions, invites }: Props) {
     };
 
     const handleRevoke = async (inviteId: number) => {
-        if (!(await confirm('이 링크를 무효화하시겠습니까?'))) return;
+        if (!(await confirm('이 링크를 무효화할까요?'))) return;
         await revokeOrganizationInvite(inviteId);
         toast.success('링크가 무효화되었습니다.');
         router.refresh();

@@ -60,7 +60,7 @@ export default async function EditMagazinePage({ params }: PageProps) {
             <div className="flex items-start justify-between gap-4 flex-wrap lg:shrink-0">
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight line-clamp-2">{post.title}</h1>
-                    <p className="text-muted-foreground text-sm mt-1">매거진 포스트 편집</p>
+                    <p className="text-muted-foreground text-sm mt-1">매거진 기사 편집</p>
                 </div>
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <Link

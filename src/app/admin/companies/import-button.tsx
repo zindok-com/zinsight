@@ -77,7 +77,7 @@ export function ImportButton() {
 
   const handleTextImport = async () => {
     if (!jsonText.trim()) {
-      toast.error('JSON 코드를 입력해주세요.');
+      toast.error('JSON 코드를 입력해 주세요.');
       return;
     }
 

@@ -93,14 +93,14 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
             {/* ── 데스크톱: 표형 목록 ── */}
             <div className="hidden lg:block rounded-xl border border-zi-line bg-white shadow-sm">
                 <table className="w-full table-fixed border-collapse text-left">
-                    <caption className="sr-only">등록된 기관 및 기업 목록</caption>
+                    <caption className="sr-only">기업·기관 목록</caption>
                     <thead className="sticky top-20 z-10 bg-zi-tint">
                         <tr className="border-b border-zi-line text-[13px] font-semibold text-zi-text-sub">
                             <th scope="col" className="w-[22%] rounded-tl-xl px-4 py-3">조직</th>
                             <th scope="col" className="px-4 py-3">한 줄 소개</th>
                             <th scope="col" className="w-[24%] px-4 py-3">핵심 키워드</th>
                             <th scope="col" className="w-[7%] px-3 py-3 text-right">업력</th>
-                            <th scope="col" className="w-[8%] px-3 py-3 text-right">연관 기사</th>
+                            <th scope="col" className="w-[8%] px-3 py-3 text-right">관련 기사</th>
                             <th scope="col" className="w-[10%] rounded-tr-xl px-4 py-3 text-right">최근 활동</th>
                         </tr>
                     </thead>
@@ -159,7 +159,7 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
             </div>
 
             {/* ── 모바일: 컴팩트 카드 ── */}
-            <ul className="flex flex-col gap-2 lg:hidden" aria-label="등록된 기관 및 기업 목록">
+            <ul className="flex flex-col gap-2 lg:hidden" aria-label="기업·기관 목록">
                 {rows.map(({ company, href, tagline, keywords, latest }) => {
                     const count = visibleKeywordCount(keywords, 13);
                     const extra = keywords.length - count;

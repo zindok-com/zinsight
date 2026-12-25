@@ -40,7 +40,7 @@ function getHeadlineBadgeText(categorySlug: string | undefined, regionName: stri
         case 'edu-collab':
             return `이달의 ${regionName} 산학협력 스포트라이트`;
         case 'briefing':
-            return `이달의 ${regionName} 관내 소식`;
+            return `이달의 ${regionName} 지역 소식`;
         case 'spotlight':
         default:
             return `이달의 ${regionName} 기업 스포트라이트`;
@@ -57,19 +57,19 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
         { 
             id: 'spotlight' as const, 
             label: `${regionName} 기업 스포트라이트`, 
-            desc: '관내 스타트업, 소상공인, 전통기업 심층 인터뷰 및 성장 성공사례', 
+            desc: '지역 스타트업, 소상공인, 전통기업의 인터뷰와 성장 이야기', 
             icon: Newspaper 
         },
         { 
             id: 'briefing' as const, 
-            label: '관내 소식', 
-            desc: `${regionName}${regionName.endsWith('시') ? '' : '시'} 및 안양산업진흥원 등 관내 공공기관 소식, 정책 자금 공고 요약`, 
+            label: '지역 소식', 
+            desc: `${regionName}${regionName.endsWith('시') ? '' : '시'} 등 지역 공공기관 소식과 지원사업 공고 요약`, 
             icon: Building2 
         },
         {
             id: 'edu-collab' as const,
             label: '산학협력 · 교육',
-            desc: '관내 대학 및 산학협력단의 협력 사업, 인재양성 프로그램 소식을 전하는 코너입니다.',
+            desc: '지역 대학과 산학협력단의 협력 사업, 인재양성 프로그램 소식',
             icon: GraduationCap
         },
     ];
@@ -97,7 +97,7 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                         </Link>
                         <div className="flex items-center gap-4 text-zi-outline font-ui-label text-ui-label border-t border-zi-divider pt-4">
                             <span className="text-zi-on-surface font-semibold">
-                                By {localHeadline.author?.name || localHeadline.authorName || '진사이트 편집부'}
+                                {localHeadline.author?.name || localHeadline.authorName || '진사이트 편집부'}
                             </span>
                             <span>•</span>
                             <time dateTime={new Date(localHeadline.publishedAt || localHeadline.createdAt).toISOString()}>

@@ -64,7 +64,7 @@ export function LoginForm() {
     const handleCredentialsSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!username || !password) {
-            toast.error("ID와 비밀번호를 입력해주세요.");
+            toast.error("ID와 비밀번호를 입력해 주세요.");
             return;
         }
 
@@ -81,7 +81,7 @@ export function LoginForm() {
             if (res.ok) {
                 if (data.require2fa) {
                     setStep('2fa');
-                    toast.info("Google Authenticator OTP 코드를 입력해주세요.");
+                    toast.info("OTP 코드를 입력해 주세요.");
                 } else {
                     if (data.setupRequired) toast.info('계속하려면 OTP를 등록해 주세요.');
                     router.push(data.setupRequired ? '/admin/settings' : callbackUrl);
@@ -91,7 +91,7 @@ export function LoginForm() {
                 toast.error(data.error || "올바르지 않은 ID 또는 비밀번호입니다.");
             }
         } catch (error) {
-            toast.error("로그인 중 에러가 발생했습니다.");
+            toast.error("로그인 중 오류가 발생했습니다.");
             console.error(error);
         } finally {
             setLoading(false);
@@ -101,7 +101,7 @@ export function LoginForm() {
     const handle2faSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!code || code.length !== 6) {
-            toast.error("6자리 OTP 코드를 입력해주세요.");
+            toast.error("6자리 OTP 코드를 입력해 주세요.");
             return;
         }
 
@@ -123,7 +123,7 @@ export function LoginForm() {
                 toast.error(data.error || "OTP 코드가 유효하지 않습니다.");
             }
         } catch (error) {
-            toast.error("인증 중 에러가 발생했습니다.");
+            toast.error("인증 중 오류가 발생했습니다.");
             console.error(error);
         } finally {
             setLoading(false);
@@ -142,7 +142,7 @@ export function LoginForm() {
                             ? expired
                                 ? '로그인이 끝났습니다. 다시 로그인해 주세요.'
                                 : '관리자 ID와 비밀번호를 입력하세요.'
-                            : '2차 인증(2FA) 코드를 입력하세요.'
+                            : 'OTP 코드를 입력하세요.'
                         }
                     </CardDescription>
                 </CardHeader>
@@ -202,7 +202,7 @@ export function LoginForm() {
                                     pattern="[0-9]*"
                                     maxLength={6}
                                     autoComplete="one-time-code"
-                                    aria-label="2차 인증 코드 6자리"
+                                    aria-label="OTP 코드 6자리"
                                     placeholder="6-digit Code"
                                     value={code}
                                     onChange={(e) => setCode(e.target.value.replace(/[^0-9]/g, ''))}

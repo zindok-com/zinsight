@@ -222,7 +222,7 @@ export default function StoragePage() {
         const totalSize = cleanupTargets.reduce((sum, r) => sum + r.size, 0);
         const ok = await confirm({
             title: '미사용 파일 일괄 삭제',
-            description: `포스트·조직·등록 신청·발행자 어디에서도 쓰지 않는 파일 ${cleanupTargets.length}개(${formatBytes(totalSize)})를 영구 삭제합니다.\n최근 24시간 안에 올린 파일은 제외되며, 삭제된 파일은 복구할 수 없습니다.`,
+            description: `기사·조직·등록 신청·발행자 어디에서도 쓰지 않는 파일 ${cleanupTargets.length}개(${formatBytes(totalSize)})를 영구 삭제합니다.\n최근 24시간 안에 올린 파일은 제외되며, 삭제된 파일은 복구할 수 없습니다.`,
             confirmText: `${cleanupTargets.length}개 삭제`,
             variant: 'destructive',
         });
@@ -352,7 +352,7 @@ export default function StoragePage() {
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight text-slate-900">미디어 보관함</h1>
                     <p className="mt-1.5 text-sm text-slate-500">
-                        NCP Object Storage의 이미지·영상·로고·첨부 파일과, 각 파일을 쓰는 포스트·조직을 함께 관리합니다.
+                        NCP Object Storage의 이미지·영상·로고·첨부 파일과, 각 파일을 쓰는 기사·조직을 함께 관리합니다.
                     </p>
                 </div>
                 <div className="flex items-center gap-2">

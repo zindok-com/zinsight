@@ -46,11 +46,11 @@ export function SecuritySettings() {
                 setEnabled(data.enabled);
                 setSetupRequired(Boolean(data.setupRequired));
             } else {
-                toast.error("2FA 상태를 가져오는데 실패했습니다.");
+                toast.error("OTP 상태를 불러오지 못했습니다.");
             }
         } catch (error) {
             console.error(error);
-            toast.error("통신 에러가 발생했습니다.");
+            toast.error("연결에 문제가 있습니다. 다시 시도해 주세요.");
         } finally {
             setLoading(false);
         }
@@ -78,7 +78,7 @@ export function SecuritySettings() {
             }
         } catch (error) {
             console.error(error);
-            toast.error("통신 에러가 발생했습니다.");
+            toast.error("연결에 문제가 있습니다. 다시 시도해 주세요.");
         } finally {
             setActionLoading(false);
         }
@@ -112,7 +112,7 @@ export function SecuritySettings() {
             }
         } catch (error) {
             console.error(error);
-            toast.error("통신 에러가 발생했습니다.");
+            toast.error("연결에 문제가 있습니다. 다시 시도해 주세요.");
         } finally {
             setActionLoading(false);
         }
@@ -146,11 +146,11 @@ export function SecuritySettings() {
     const handleCreateAdmin = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!newUsername || !newPassword) {
-            toast.error("ID와 비밀번호를 모두 입력해주세요.");
+            toast.error("ID와 비밀번호를 모두 입력해 주세요.");
             return;
         }
         if (!newAdminOtpCode || newAdminOtpCode.length !== 6) {
-            toast.error("본인의 6자리 2FA 인증 코드를 입력해주세요.");
+            toast.error("본인의 OTP 코드 6자리를 입력해 주세요.");
             return;
         }
 
@@ -167,7 +167,7 @@ export function SecuritySettings() {
             });
             const data = await res.json();
             if (res.ok) {
-                toast.success(`관리자 계정 "${newUsername}"이(가) 정상적으로 추가되었습니다.`);
+                toast.success(`관리자 계정 "${newUsername}"을(를) 추가했습니다.`);
                 setNewUsername('');
                 setNewPassword('');
                 setNewAdminOtpCode('');
@@ -176,7 +176,7 @@ export function SecuritySettings() {
             }
         } catch (error) {
             console.error(error);
-            toast.error("통신 에러가 발생했습니다.");
+            toast.error("연결에 문제가 있습니다. 다시 시도해 주세요.");
         } finally {
             setActionLoading(false);
         }
@@ -226,8 +226,8 @@ export function SecuritySettings() {
                             </div>
                         )}
                         <div>
-                            <CardTitle className="text-xl font-bold">2차 인증 (Google OTP / TOTP)</CardTitle>
-                            <CardDescription>로그인 시 OTP 생성기의 추가 인증 과정을 통해 계정을 더욱 안전하게 보호합니다.</CardDescription>
+                            <CardTitle className="text-xl font-bold">2단계 인증 (OTP)</CardTitle>
+                            <CardDescription>로그인할 때 OTP 앱의 번호를 한 번 더 확인합니다.</CardDescription>
                         </div>
                     </div>
                 </CardHeader>
@@ -236,11 +236,11 @@ export function SecuritySettings() {
                         <span className="font-semibold text-slate-700">현재 상태:</span>
                         {enabled ? (
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                활성화됨
+                                사용 중
                             </span>
                         ) : (
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                                비활성화됨
+                                사용 안 함
                             </span>
                         )}
                     </div>
@@ -252,7 +252,7 @@ export function SecuritySettings() {
                             disabled={actionLoading}
                             className="bg-blue-600 hover:bg-blue-700 font-semibold"
                         >
-                            2차 인증 설정하기
+                            OTP 등록하기
                         </Button>
                     ) : (
                         <Button 
@@ -319,7 +319,7 @@ export function SecuritySettings() {
                         {/* ⚠️ 개별 어드민 계정 보안 주의사항 명시 */}
                         <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 space-y-2.5">
                             <h4 className="text-sm font-bold flex items-center gap-1.5 text-amber-800">
-                                ⚠️ 2차 인증(2FA) 등록 안내
+                                OTP 등록 안내
                             </h4>
                             <p className="text-xs leading-relaxed font-medium">
                                 진사이트 관리자 기능은 개별 ID/PW를 사용하는 독립적인 관리자 계정 체계로 운영됩니다. 모든 관리자는 OTP를 등록해야 관리자 메뉴를 쓸 수 있습니다.
@@ -333,7 +333,7 @@ export function SecuritySettings() {
                             {/* QR Code */}
                             <div className="md:col-span-4 flex flex-col items-center justify-center p-4 bg-white border rounded-lg shadow-sm">
                                 {qrCodeUrl ? (
-                                    <img src={qrCodeUrl} alt="2FA QR Code" className="w-[180px] h-[180px]" />
+                                    <img src={qrCodeUrl} alt="OTP 등록 QR 코드" className="w-[180px] h-[180px]" />
                                 ) : (
                                     <div className="w-[180px] h-[180px] bg-slate-100 flex items-center justify-center text-xs text-slate-400">QR Generating...</div>
                                 )}
@@ -420,14 +420,14 @@ export function SecuritySettings() {
                         </div>
                         <div>
                             <CardTitle className="text-xl font-bold">신규 관리자 계정 추가</CardTitle>
-                            <CardDescription>새로운 관리자 계정을 추가합니다. 본인 확인을 위해 2차 인증(2FA) 코드가 필요합니다.</CardDescription>
+                            <CardDescription>새로운 관리자 계정을 추가합니다. 본인 확인을 위해 OTP 코드가 필요합니다.</CardDescription>
                         </div>
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {!enabled ? (
                         <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-sm">
-                            ⚠️ <strong>알림:</strong> 신규 관리자 계정을 추가하려면 먼저 본인 계정의 <strong>2차 인증(2FA)을 활성화</strong>해야 합니다.
+                            관리자를 추가하려면 먼저 본인 계정에 OTP를 등록해 주세요.
                         </div>
                     ) : (
                         <form onSubmit={handleCreateAdmin} className="space-y-4 max-w-md">

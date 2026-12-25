@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const leads = data.leads;
 
     if (!region_id || !leads || !Array.isArray(leads)) {
-      return NextResponse.json({ error: 'Invalid data format: region_id and leads array are required' }, { status: 400 });
+      return NextResponse.json({ error: '형식이 올바르지 않습니다. region_id와 leads 배열이 필요합니다.' }, { status: 400 });
     }
 
     const allLeads = leads.map(lead => ({

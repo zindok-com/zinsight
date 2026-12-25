@@ -63,7 +63,7 @@ export default function RedirectsPage() {
     };
 
     const handleDelete = async (id: number) => {
-        if (!(await confirm('정말 이 리다이렉트 규칙을 삭제하시겠습니까?'))) return;
+        if (!(await confirm('이 리다이렉트 규칙을 삭제할까요?'))) return;
         
         const res = await deleteRedirect(id);
         if (res.success) {
@@ -78,7 +78,7 @@ export default function RedirectsPage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">URL 리다이렉트 관리</h1>
-                <p className="text-muted-foreground mt-1">포스트 주소 변경이나 카테고리 구조 개편 시, 구글 SEO 유실을 방지하기 위한 308/307 리다이렉트를 관리합니다.</p>
+                <p className="text-muted-foreground mt-1">기사 주소 변경이나 카테고리 구조 개편 시, 옛 주소로 들어온 방문자를 새 주소로 보냅니다.</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -122,7 +122,7 @@ export default function RedirectsPage() {
                                         onChange={(e) => setPermanent(e.target.value === 'true')}
                                         disabled={submitting}
                                     >
-                                        <option value="true">308 영구 리다이렉트 (SEO 점수 보존 추천)</option>
+                                        <option value="true">308 영구 리다이렉트 (주소가 완전히 바뀐 경우, 권장)</option>
                                         <option value="false">307 임시 리다이렉트</option>
                                     </select>
                                 </div>

@@ -247,7 +247,7 @@ export const siteConfig = {
         items: [
             { id: 'basic-diagnosis', name: '마케팅 기본 진단', summary: '홈페이지·검색·채널 현황을 보고 개선할 점을 정리해 드립니다.', price: null, priceNote: '무료', cta: '무료 진단 신청' },
             { id: 'ai-diagnosis', name: 'AI 노출 진단', summary: 'AI 답변·검색에서 회사가 어떻게 보이는지 점검합니다.', price: 30000, bundleNote: '이후 상품 구매 시 금액 차감' },
-            { id: 'card', name: '진사이트 카드(링크 페이지) 세팅', summary: '연락처·채널·소개 영상을 한 페이지에 모은 모바일 카드', price: 20000 },
+            { id: 'card', name: '진사이트 카드 세팅', summary: '연락처·채널·소개 영상을 한 페이지에 모은 모바일 카드', price: 20000 },
             { id: 'profile', name: '기업 프로필', summary: '기업 프로필과 검색·AI가 읽는 구조화 데이터', price: 30000, bundleNote: '카드와 함께 4만 원' },
             { id: 'card-maintenance', name: '카드 유지', summary: '카드 운영·방문 통계 제공', price: 9900, pricePrefix: '월', priceNote: '연 99,000원' },
             { id: 'article', name: '기사', summary: '진사이트 매거진 기업 기사 1건, 프로필 연결', price: 50000, bundleNote: '다른 상품과 함께 3만 5천 원' },

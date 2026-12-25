@@ -72,7 +72,7 @@ export function QrLinksPanel() {
 
     const handleDelete = async (row: QrLinkRow) => {
         const ok = await confirm(
-            `"${row.code}" 연결을 삭제하면 이미 인쇄된 QR이 홈으로 이동합니다. 정말 삭제하시겠습니까?`
+            `"${row.code}" 연결을 삭제하면 이미 인쇄된 QR이 홈으로 이동합니다. 삭제할까요?`
         );
         if (!ok) return;
         const res = await deleteQrLink(row.id);

@@ -92,11 +92,11 @@ export default function RegionsPage() {
     };
 
     const handleDelete = async (id: number, name: string) => {
-        if (!(await confirm(`정말 "${name}" 지면을 완전히 삭제하시겠습니까? 연결된 기사들은 지자체 정보가 '선택 없음'으로 초기화됩니다.`))) return;
+        if (!(await confirm(`"${name}" 지면을 완전히 삭제할까요? 연결된 기사들은 지자체 정보가 '선택 없음'으로 초기화됩니다.`))) return;
 
         const res = await deleteRegionAdmin(id);
         if (res.success) {
-            toast.success('지자체가 성공적으로 삭제되었습니다.');
+            toast.success('지자체가 삭제되었습니다.');
             loadRegions();
         } else {
             toast.error(res.error || '삭제 중 오류가 발생했습니다.');

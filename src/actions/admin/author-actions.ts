@@ -27,8 +27,8 @@ export async function createAuthor(data: {
         const name = data.name.trim();
         let slug = data.slug.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
         
-        if (!name) return { success: false, error: '이름을 입력해주세요.' };
-        if (!slug) return { success: false, error: '올바른 슬러그를 입력해주세요.' };
+        if (!name) return { success: false, error: '이름을 입력해 주세요.' };
+        if (!slug) return { success: false, error: '올바른 슬러그를 입력해 주세요.' };
 
         // Check duplicates
         const existingName = await prisma.author.findUnique({ where: { name } });
@@ -70,8 +70,8 @@ export async function updateAuthor(
         const name = data.name.trim();
         let slug = data.slug.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
         
-        if (!name) return { success: false, error: '이름을 입력해주세요.' };
-        if (!slug) return { success: false, error: '올바른 슬러그를 입력해주세요.' };
+        if (!name) return { success: false, error: '이름을 입력해 주세요.' };
+        if (!slug) return { success: false, error: '올바른 슬러그를 입력해 주세요.' };
 
         // Check duplicates excluding self
         const existingName = await prisma.author.findFirst({

@@ -239,15 +239,15 @@ export function MagazineRoutingGuide({
                         <div className="space-y-3 pl-3 border-l border-slate-100">
                             <div className="space-y-1">
                                 <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-[10px]">기업 스포트라이트 (VALLEY_NOW)</span>
-                                <p className="text-slate-500">관내 스타트업, 소상공인, 전통기업 심층 인터뷰 및 성장 성공사례 (기존 &apos;밸리 나우&apos; + &apos;SME 그로스&apos; 통합)</p>
+                                <p className="text-slate-500">지역 스타트업, 소상공인, 전통기업의 인터뷰와 성장 이야기 (기존 &apos;밸리 나우&apos; + &apos;SME 그로스&apos; 통합)</p>
                             </div>
                             <div className="space-y-1">
                                 <span className="font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded text-[10px]">지원사업 · 정책 브리핑 (LOCAL_SME)</span>
-                                <p className="text-slate-500">관내 및 도 산하 진흥원의 지원사업, 정책자금, 공모전 공고 요약 브리핑 (민간 정보 피드)</p>
+                                <p className="text-slate-500">지역 및 도 산하 진흥원의 지원사업, 정책자금, 공모전 공고 요약 브리핑 (민간 정보 피드)</p>
                             </div>
                             <div className="space-y-1">
                                 <span className="font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded text-[10px]">산학협력 · 교육 (EDU_COLLAB)</span>
-                                <p className="text-slate-500">관내 대학 및 산학협력단의 협력 사업, 인재양성 프로그램 소식. isPaid 시 &apos;협력 기관&apos; 배지 표시.</p>
+                                <p className="text-slate-500">지역 대학과 산학협력단의 협력 사업, 인재양성 프로그램 소식. isPaid 시 &apos;협력 기관&apos; 배지 표시.</p>
                             </div>
                             <p className="text-[10px] text-emerald-600 font-semibold mt-1">※ 로컬 기사는 반드시 &apos;연계 지역&apos;을 지정해야 합니다.</p>
                         </div>

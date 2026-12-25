@@ -65,7 +65,7 @@ export function ImageDetailsModal({ isOpen, onClose, onConfirm, initialUrl = '',
                 <DialogHeader>
                     <DialogTitle>이미지 속성 입력</DialogTitle>
                     <DialogDescription>
-                        이미지에 대한 대체 텍스트(alt)와 캡션을 입력해주세요.
+                        이미지에 대한 대체 텍스트(alt)와 캡션을 입력해 주세요.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -95,7 +95,7 @@ export function ImageDetailsModal({ isOpen, onClose, onConfirm, initialUrl = '',
                             className={isAltTooLong ? 'border-red-300 focus-visible:ring-red-500' : ''}
                         />
                         {isAltTooLong && (
-                            <p className="text-xs text-red-500">대체 텍스트가 너무 깁니다. 핵심 위주로 125자 이내로 요약해주세요.</p>
+                            <p className="text-xs text-red-500">대체 텍스트가 너무 깁니다. 핵심 위주로 125자 이내로 요약해 주세요.</p>
                         )}
                     </div>
 

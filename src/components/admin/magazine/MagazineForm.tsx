@@ -406,7 +406,7 @@ export function MagazineForm({
 
         const handlePopState = () => {
             if (isDirty) {
-                const confirmLeave = window.confirm('작성 중인 내용이 저장되지 않았습니다.\n정말 페이지를 벗어나시겠습니까?');
+                const confirmLeave = window.confirm('작성 중인 내용이 저장되지 않았습니다.\n페이지를 벗어날까요?');
                 if (!confirmLeave) {
                     window.history.pushState({ page: 'magazine-editor' }, '', window.location.href);
                 } else {
@@ -474,7 +474,7 @@ export function MagazineForm({
                 }
                 setIsDirty(true);
                 setHasRestorableDraft(false);
-                toast.success('임시 저장된 본문을 성공적으로 복원했습니다.');
+                toast.success('임시 저장된 본문을 복원했습니다.');
             }
         } catch {
             toast.error('임시 저장본 복원에 실패했습니다.');
@@ -506,24 +506,24 @@ export function MagazineForm({
         const isDraft = targetStatus === 'DRAFT';
 
         if (!formData.title || formData.title.trim() === '') {
-            toast.error('제목을 입력해주세요.');
+            toast.error('제목을 입력해 주세요.');
             return;
         }
 
         if (!isDraft) {
             if (!formData.lead || formData.lead.trim() === '') {
-                toast.error('리드(Lead) 내용을 입력해주세요.');
+                toast.error('리드(Lead) 내용을 입력해 주세요.');
                 return;
             }
 
             if (!formData.closing || formData.closing.trim() === '') {
-                toast.error('클로징(Closing) 내용을 입력해주세요.');
+                toast.error('클로징(Closing) 내용을 입력해 주세요.');
                 return;
             }
 
             const validBodies = formData.bodies.filter((b: any) => b.title.trim() !== '' || b.content.trim() !== '');
             if (validBodies.length === 0) {
-                toast.error('최소 하나의 본문 섹션을 입력해주세요.');
+                toast.error('최소 하나의 본문 섹션을 입력해 주세요.');
                 return;
             }
         }
@@ -562,9 +562,9 @@ export function MagazineForm({
                     if (isDraft) {
                         toast.success('임시 저장이 완료되었습니다.');
                     } else if (wasDraft) {
-                        toast.success('초안이 성공적으로 발행되었습니다! 🎉');
+                        toast.success('초안이 발행되었습니다.');
                     } else {
-                        toast.success('포스트가 성공적으로 수정되었습니다!');
+                        toast.success('기사가 수정되었습니다.');
                     }
                     router.push('/admin/magazine');
                 } else {
@@ -580,7 +580,7 @@ export function MagazineForm({
                 if (res.success) {
                     setIsDirty(false);
                     try { localStorage.removeItem(draftKey); } catch { }
-                    toast.success(isDraft ? '임시 저장이 완료되었습니다.' : '포스트가 성공적으로 등록되었습니다!');
+                    toast.success(isDraft ? '임시 저장이 완료되었습니다.' : '기사가 등록되었습니다.');
                     router.push('/admin/magazine');
                 } else {
                     toast.error('등록 실패: ' + res.error);
@@ -611,7 +611,7 @@ export function MagazineForm({
             if (!hasLead) missing.push('리드(Lead)');
             if (!hasValidBody) missing.push('본문 섹션');
             if (!hasClosing) missing.push('클로징(Closing)');
-            toast.error(`다음 항목을 입력해주세요: ${missing.join(', ')}`);
+            toast.error(`다음 항목을 입력해 주세요: ${missing.join(', ')}`);
             return;
         }
         handleSubmit(e, 'PUBLISHED');
@@ -631,7 +631,7 @@ export function MagazineForm({
     const handleCancel = async () => {
         if (isDirty && !(await confirm({
             title: '작성 취소 확인',
-            description: '작성 중인 내용이 저장되지 않았습니다. 정말 취소하고 나가시겠습니까?',
+            description: '작성 중인 내용이 저장되지 않았습니다. 저장하지 않고 나갈까요?',
             confirmText: '나가기',
             variant: 'destructive',
         }))) return;
@@ -871,7 +871,7 @@ export function MagazineForm({
                         <span className="text-xl shrink-0">💾</span>
                         <div className="min-w-0">
                             <p className="text-xs sm:text-sm font-bold truncate">작성 중이던 자동 임시 보관본이 있습니다 ({draftTimestamp})</p>
-                            <p className="text-[11px] text-amber-700 truncate">페이지 이탈 전 작성했던 내용을 복구하시겠습니까?</p>
+                            <p className="text-[11px] text-amber-700 truncate">페이지 이탈 전 작성했던 내용을 복구할까요?</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -1274,7 +1274,7 @@ export function MagazineForm({
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1.5 pb-1">
-                                    <p className="text-[11px] text-indigo-600/80">기사의 도입부나 요약을 작성해주세요. 줄바꿈 시 단락 간격이 넓게 적용되며, 글머리 기호(•) 작성 중 Enter를 누르면 자동으로 기호가 이어집니다.</p>
+                                    <p className="text-[11px] text-indigo-600/80">기사의 도입부나 요약을 작성해 주세요. 줄바꿈 시 단락 간격이 넓게 적용되며, 글머리 기호(•) 작성 중 Enter를 누르면 자동으로 기호가 이어집니다.</p>
                                     <span title="기사의 도입부(리드) 내용을 작성하세요." className="cursor-help inline-flex items-center">
                                         <Info className="w-3.5 h-3.5 text-slate-400" />
                                     </span>
@@ -1575,7 +1575,7 @@ export function MagazineForm({
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1.5 pb-1">
-                                    <p className="text-[11px] text-slate-500">기사의 맺음말이나 결론을 작성해주세요. 줄바꿈 시 단락 간격이 넓게 적용됩니다.</p>
+                                    <p className="text-[11px] text-slate-500">기사의 맺음말이나 결론을 작성해 주세요. 줄바꿈 시 단락 간격이 넓게 적용됩니다.</p>
                                     <span title="클로징 내용을 작성하세요..." className="cursor-help inline-flex items-center">
                                         <Info className="w-3.5 h-3.5 text-slate-400" />
                                     </span>
@@ -1622,7 +1622,7 @@ export function MagazineForm({
                 {/* Form Buttons — 모바일·태블릿 하단 고정 (lg 이상은 상단 버튼 사용) */}
                 <div className="sticky bottom-0 z-30 flex justify-between items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 mt-6 bg-white/90 backdrop-blur-sm border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] -mx-4 sm:-mx-6 lg:hidden">
                     <p className="text-xs text-slate-400 hidden sm:block">
-                        {post ? '기존 포스트를 수정합니다.' : '새 매거진 포스트를 발행합니다.'}
+                        {post ? '기존 기사를 수정합니다.' : '새 매거진 기사를 발행합니다.'}
                     </p>
                     <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3 ml-auto">
                         <Button

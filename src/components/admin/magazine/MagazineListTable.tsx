@@ -101,7 +101,7 @@ export function MagazineListTable({
         startTransition(async () => {
             const res = await updateMultipleMagazinePostsStatus(selectedIds, status);
             if (res.success) {
-                toast.success(`선택된 ${selectedIds.length}개 포스트의 상태가 변경되었습니다.`);
+                toast.success(`선택된 ${selectedIds.length}개 기사의 상태가 변경되었습니다.`);
                 setSelectedIds([]);
                 router.refresh();
             } else {
@@ -112,11 +112,11 @@ export function MagazineListTable({
 
     const handleDelete = async (e: React.MouseEvent, id: number) => {
         e.stopPropagation();
-        if (!(await confirm({ title: '매거진 포스트 삭제', description: '정말 이 포스트를 삭제하시겠습니까?', confirmText: '삭제', variant: 'destructive' }))) return;
+        if (!(await confirm({ title: '매거진 기사 삭제', description: '이 기사를 삭제할까요?', confirmText: '삭제', variant: 'destructive' }))) return;
 
         const res = await deleteMagazinePost(id);
         if (res.success) {
-            toast.success('포스트가 삭제되었습니다.');
+            toast.success('기사가 삭제되었습니다.');
         } else {
             toast.error('삭제 실패: ' + res.error);
         }
@@ -180,24 +180,24 @@ export function MagazineListTable({
             const isDraft = editForm.status === 'DRAFT';
 
             if (!editForm.title || editForm.title.trim() === '') {
-                toast.error('제목을 입력해주세요.');
+                toast.error('제목을 입력해 주세요.');
                 return;
             }
 
             if (!isDraft) {
                 if (!editForm.lead || editForm.lead.trim() === '') {
-                    toast.error('리드(Lead) 내용을 입력해주세요.');
+                    toast.error('리드(Lead) 내용을 입력해 주세요.');
                     return;
                 }
 
                 if (!editForm.closing || editForm.closing.trim() === '') {
-                    toast.error('클로징(Closing) 내용을 입력해주세요.');
+                    toast.error('클로징(Closing) 내용을 입력해 주세요.');
                     return;
                 }
 
                 const validBodies = editForm.bodies.filter((b: any) => b.title.trim() !== '' || b.content.trim() !== '');
                 if (validBodies.length === 0) {
-                    toast.error('최소 하나의 본문 섹션을 입력해주세요.');
+                    toast.error('최소 하나의 본문 섹션을 입력해 주세요.');
                     return;
                 }
             }
@@ -219,7 +219,7 @@ export function MagazineListTable({
 
             const res = await updateMagazinePost(selectedPost.id, payload);
             if (res.success) {
-                toast.success(isDraft ? '임시 저장이 완료되었습니다.' : '포스트가 수정되었습니다.');
+                toast.success(isDraft ? '임시 저장이 완료되었습니다.' : '기사가 수정되었습니다.');
                 setSelectedPost({
                     ...selectedPost,
                     ...editForm,
@@ -242,7 +242,7 @@ export function MagazineListTable({
                         <span className="flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold animate-pulse">
                             {selectedIds.length}
                         </span>
-                        개의 포스트가 선택되었습니다.
+                        개의 기사가 선택되었습니다.
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs text-indigo-700 font-semibold mr-1">상태 일괄 변경:</span>
@@ -443,7 +443,7 @@ export function MagazineListTable({
                                             variant="ghost"
                                             size="icon"
                                             className="h-8 w-8 text-indigo-500 hover:text-indigo-700 hover:bg-indigo-50"
-                                            title="포스트 수정"
+                                            title="기사 수정"
                                             onClick={() => router.push(`/admin/magazine/edit/${post.id}`)}
                                         >
                                             <Edit className="w-4 h-4" />
@@ -452,7 +452,7 @@ export function MagazineListTable({
                                             variant="ghost"
                                             size="icon"
                                             className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50"
-                                            title="포스트 삭제"
+                                            title="기사 삭제"
                                             onClick={(e) => handleDelete(e, post.id)}
                                         >
                                             <Trash2 className="w-4 h-4" />
@@ -517,10 +517,10 @@ export function MagazineListTable({
                                 <div className="space-y-1">
                                     <SheetTitle className="text-2xl font-bold flex items-center gap-2">
                                         <FileText className="w-5 h-5 text-indigo-500" />
-                                        포스트 상세 정보
+                                        기사 상세 정보
                                     </SheetTitle>
                                     <SheetDescription>
-                                        매거진 포스트의 내용을 확인하고 수정합니다.
+                                        매거진 기사의 내용을 확인하고 수정합니다.
                                     </SheetDescription>
                                 </div>
                                 <div className="flex gap-2 pr-8">

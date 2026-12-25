@@ -19,7 +19,7 @@ const CHANNEL_TOOLTIPS: Record<string, string> = {
     search: '네이버, 구글, 다음 등 검색엔진 자연 검색(Organic Search)을 통한 유입',
     sns: '인스타그램, 유튜브, 페이스북, X(트위터), 링크드인 등 소셜 미디어를 통한 유입',
     direct: 'URL 직접 입력, 북마크(즐겨찾기), 메신저 앱 내 링크 직접 오픈 등',
-    other: '외부 웹사이트 링크(Referral/백링크), 이메일 뉴스레터, 유료 광고 및 기타 미분류 유입',
+    other: '외부 웹사이트 링크(Referral), 이메일 뉴스레터, 유료 광고 및 기타 미분류 유입',
 };
 
 const PERIOD_OPTIONS = [

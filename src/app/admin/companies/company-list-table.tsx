@@ -156,7 +156,7 @@ export function CompanyListTable({ companies }: { companies: any[] }) {
                 onClick={() => handleSort('articleCount')}
               >
                 <div className="flex items-center font-bold text-slate-800 dark:text-slate-200">
-                  연관 기사수
+                  관련 기사 수
                   {sortConfig?.key === 'articleCount' ? (
                     sortConfig.direction === 'asc' ? <ArrowUp className="ml-1.5 h-3.5 w-3.5 text-blue-600" /> : <ArrowDown className="ml-1.5 h-3.5 w-3.5 text-blue-600" />
                   ) : (

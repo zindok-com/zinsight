@@ -404,7 +404,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                             })
                         ) : (
                             <div className="col-span-full p-6 text-center border border-dashed rounded-xl bg-slate-50 text-slate-400 italic text-sm">
-                                등록된 로컬 기사가 없습니다. 기사 작성 시 지자체 연계 지역을 지정해주세요.
+                                등록된 로컬 기사가 없습니다. 기사 작성 시 지자체 연계 지역을 지정해 주세요.
                             </div>
                         )}
                     </div>

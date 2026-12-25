@@ -57,7 +57,7 @@ export function SubmissionsClient({ submissions }: Props) {
         : submissions.filter((s) => s.status === filterStatus);
 
     const handleApprove = async (id: number) => {
-        if (!(await confirm('이 신청서를 승인하고 조직을 등록하시겠습니까?'))) return;
+        if (!(await confirm('이 신청서를 승인하고 조직을 등록할까요?'))) return;
         setLoading(id);
         try {
             const res = await approveOrganizationSubmission(id);
@@ -74,7 +74,7 @@ export function SubmissionsClient({ submissions }: Props) {
     };
 
     const handleReject = async (id: number) => {
-        if (!(await confirm('이 신청서를 반려하시겠습니까?'))) return;
+        if (!(await confirm('이 신청서를 반려할까요?'))) return;
         setLoading(id);
         try {
             await rejectOrganizationSubmission(id);
@@ -256,7 +256,7 @@ export function SubmissionsClient({ submissions }: Props) {
 
                             {Array.isArray(selected.backlinks) && selected.backlinks.length > 0 && (
                                 <div>
-                                    <p className="text-xs font-medium text-muted-foreground mb-1">백링크</p>
+                                    <p className="text-xs font-medium text-muted-foreground mb-1">외부 링크</p>
                                     <ul className="space-y-1">
                                         {(selected.backlinks as {title:string;url:string}[]).map((bl, i) => (
                                             <li key={i}>

@@ -210,7 +210,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                     ({summary.indexedArticlesCount} / {summary.totalArticles})
                                 </span>
                             </div>
-                            <p className="text-xs text-muted-foreground">발행된 매거진 포스트 중 색인 반영 비율</p>
+                            <p className="text-xs text-muted-foreground">발행된 매거진 기사 중 색인 반영 비율</p>
                         </div>
 
                         <div className="rounded-xl border bg-card p-5 space-y-1.5 shadow-sm">
@@ -267,7 +267,7 @@ export function SeoMonitoringClient({ overview, indexingReport, currentPeriod, i
                                 <Building2 className="w-5 h-5 shrink-0 text-emerald-600" />
                                 <div>
                                     <h3 className="font-bold text-foreground">지역 (지자체 지면)</h3>
-                                    <p className="text-xs text-muted-foreground">지자체 지면 및 관내 기업·기관 연계</p>
+                                    <p className="text-xs text-muted-foreground">지역 지면과 지역 기업·기관 연계</p>
                                 </div>
                             </div>
                             <div className="space-y-3 text-sm">

@@ -55,7 +55,7 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
                     최근 등록된 기업 프로필
                 </h3>
                 <p className="text-[13px] text-zi-on-navy mb-6">
-                    총 {orgs.length}개 · 최신 등록순
+                    최신 등록순
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-8">

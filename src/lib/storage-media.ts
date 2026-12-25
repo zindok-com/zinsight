@@ -74,8 +74,8 @@ export interface MediaUsage {
 }
 
 export const MEDIA_USAGE_TYPE_LABEL: Record<MediaUsageType, string> = {
-    post: '포스트',
-    trash: '휴지통 포스트',
+    post: '기사',
+    trash: '휴지통 기사',
     organization: '조직',
     submission: '등록 신청',
     author: '발행자',

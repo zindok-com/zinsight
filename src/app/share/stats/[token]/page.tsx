@@ -45,7 +45,7 @@ export default async function SharedStatsPage({ params, searchParams }: PageProp
                 <ShareBrand />
                 <div>
                     <h1 className="text-xl font-bold leading-snug sm:text-2xl">{stats.orgName}</h1>
-                    <p className="mt-0.5 text-sm text-slate-600">진사이트 카드(링크 페이지) 방문 통계</p>
+                    <p className="mt-0.5 text-sm text-slate-600">진사이트 카드 방문 통계</p>
                     <p className="mt-1 text-xs font-semibold text-slate-500 tabular-nums">
                         {stats.range.from} ~ {stats.range.to}
                     </p>

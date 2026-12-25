@@ -78,7 +78,7 @@ export default function PrivacyPage() {
                         Privacy Policy
                     </h1>
                     <p className="text-body-md text-zi-on-surface-variant max-w-lg mx-auto">
-                        {company.name}은 회원님의 개인정보를 매우 소중하게 다루며, 개인정보보호법에 의거하여 권리와 보안을 철저하게 준수하고 보호합니다.
+                        {company.name}은 개인정보보호법에 따라 이용자의 개인정보를 보호합니다.
                     </p>
                 </div>
 
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
                     <div className="lg:col-span-8 flex flex-col gap-12">
                         
                         <div className="text-right text-[12px] text-zi-outline font-ui-label mb-4">
-                            시행일자: 2026년 11월 11일
+                            시행일자: 2027년 1월 4일 (이전 방침 시행일: 2026년 11월 11일)
                         </div>
 
                         {/* 제1조 */}
@@ -143,10 +143,10 @@ export default function PrivacyPage() {
                             </h2>
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-3">
                                 <p>{company.name}(이하 &quot;회사&quot;)는 다음의 목적을 위해 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 개인정보보호법 제18조에 따라 사전 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
-                                <p>1. <strong>상담 및 진단 신청 응대</strong>: AEO 진단·상담 신청자에게 결과 안내, 상담 연락 및 서비스 소개를 목적으로 처리합니다.</p>
+                                <p>1. <strong>기업 등록·제휴 문의 응대</strong>: 문의와 무료 진단 신청에 답변하고, 진단 결과와 제안을 안내하기 위해 처리합니다.</p>
                                 <p>2. <strong>기업·기관 정보 등록</strong>: 초대 링크로 제출된 기업·기관 정보를 검토하여 기업 프로필로 게시하기 위해 처리합니다.</p>
-                                <p>3. <strong>링크 페이지 연락처 남기기</strong>: 기업·기관 링크 페이지에서 방문자가 남긴 연락처와 메모를 접수하여 해당 기업·기관에 전달하고, 문의에 응대하기 위해 처리합니다.</p>
-                                <p>4. <strong>서비스 운영 및 통계</strong>: 방문 통계 분석, 방문 기업·기관 단위의 관심 콘텐츠 파악, 링크 페이지 유입·클릭 집계, 부정 이용 방지 및 보안을 목적으로 처리합니다.</p>
+                                <p>3. <strong>진사이트 카드 연락처 남기기</strong>: 기업·기관의 진사이트 카드에서 방문자가 남긴 연락처와 메모를 접수하여 해당 기업·기관에 전달하고, 문의에 응대하기 위해 처리합니다.</p>
+                                <p>4. <strong>서비스 운영 및 통계</strong>: 방문 통계 분석, 방문 기업·기관 단위의 관심 콘텐츠 파악, 진사이트 카드 유입·클릭 집계, 부정 이용 방지 및 보안을 목적으로 처리합니다.</p>
                             </div>
                         </section>
 
@@ -159,15 +159,16 @@ export default function PrivacyPage() {
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-4">
                                 <p>회사는 서비스 제공을 위해 최소한의 항목을 다음과 같이 수집하고 있습니다.</p>
                                 <div className="bg-zi-surface-container-low rounded-zi-card p-5 border border-zi-divider flex flex-col gap-3 text-[13.5px]">
-                                    <p>• <strong>AEO 진단·상담 신청 시</strong>: 기업(기관)명, 이메일 주소 또는 연락처, 업종·지역</p>
-                                    <p>• <strong>링크 페이지 연락처 남기기</strong>: 이름, 전화번호 또는 이메일, 메모(선택), 접수 일시, 유입 경로 코드, 기기 유형(모바일·PC)</p>
+                                    <p>• <strong>기업 등록·제휴 문의 시</strong>: 회사명, 담당자명, 전화번호 또는 이메일, 관심 항목(선택), 메시지(선택), 동의 일시, 문의 전 방문 페이지, 유입 경로(UTM), 접속 IP의 해시값(반복 접수 방지용)</p>
+                                    <p>• <strong>이전에 접수한 AEO 진단·상담 신청</strong>(현재 접수하지 않음): 기업(기관)명, 이메일 주소 또는 연락처, 업종·지역</p>
+                                    <p>• <strong>진사이트 카드 연락처 남기기</strong>: 이름, 전화번호 또는 이메일, 메모(선택), 접수 일시, 유입 경로 코드, 기기 유형(모바일·PC)</p>
                                     <p>• <strong>기업·기관 정보 등록 시</strong>: 기업(기관)명, 대표자명, 설립연도, 소재지, 홈페이지 주소, 로고, 사업 소개 (공개 게시를 전제로 제출받는 정보)</p>
                                     <p>• <strong>서비스 이용 과정에서 자동 수집되는 항목</strong>: 접속 IP 주소, 쿠키(Cookie), 방문 일시, 방문 페이지, 유입 경로(리퍼러), 브라우저·기기 유형</p>
                                 </div>
                                 <div className="bg-zi-surface-container-low rounded-zi-card p-5 border border-zi-divider flex flex-col gap-3 text-[13.5px]">
                                     <p className="font-bold text-zi-primary">접속 IP의 처리 방식</p>
                                     <p>• <strong>방문 기업·기관 식별</strong>: 접속 IP가 속한 네트워크의 소유 기관명(예: 대학·공공기관 전용망)을 조회하여 기관 단위 방문 통계를 만듭니다. 개인을 식별하지 않으며, 원문 IP는 저장하지 않고 비밀 키로 처리한 해시값만 저장합니다.</p>
-                                    <p>• <strong>링크 페이지 통계</strong>: 같은 날 같은 방문자를 한 번만 세기 위해 IP와 브라우저 정보를 날마다 바뀌는 키로 해시 처리한 값만 저장합니다. 날짜가 바뀌면 같은 방문자인지 알 수 없습니다.</p>
+                                    <p>• <strong>진사이트 카드 통계</strong>: 같은 날 같은 방문자를 한 번만 세기 위해 IP와 브라우저 정보를 날마다 바뀌는 키로 해시 처리한 값만 저장합니다. 날짜가 바뀌면 같은 방문자인지 알 수 없습니다.</p>
                                 </div>
                             </div>
                         </section>
@@ -179,15 +180,15 @@ export default function PrivacyPage() {
                                 제3조 (개인정보의 보유 및 이용기간)
                             </h2>
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-3">
-                                <p>1. 회사는 법령에 따른 개인정보 보유·이용기간 또는 회원으로부터 수집 시에 동의받은 개인정보 보유·이용기간 내에서 개인정보를 처리 및 보유합니다.</p>
+                                <p>1. 회사는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 수집 시에 동의받은 개인정보 보유·이용기간 내에서 개인정보를 처리 및 보유합니다.</p>
                                 <p>2. <strong>항목별 보유 기간</strong></p>
                                 <ul className="list-disc pl-5 flex flex-col gap-1.5 text-[14px]">
                                     <li>AEO 진단·상담 신청 정보: 신청일로부터 1년 (정보주체가 삭제를 요청하면 즉시 파기)</li>
-                                    <li>링크 페이지 연락처 남기기 접수 내용: 접수일로부터 1년 (정보주체가 삭제를 요청하면 즉시 파기)</li>
+                                    <li>진사이트 카드 연락처 남기기 접수 내용: 접수일로부터 1년 (정보주체가 삭제를 요청하면 즉시 파기)</li>
                                     <li>기업 등록·제휴 문의 접수 내용: 접수일로부터 1년 (정보주체가 삭제를 요청하면 즉시 파기)</li>
                                     <li>기업·기관 등록 정보: 프로필 게시 기간 동안 (게시 중단 요청 시 지체 없이 파기)</li>
                                     <li>방문 기업·기관 식별 기록(IP 해시값 포함): 수집일로부터 1년</li>
-                                    <li>링크 페이지 방문·클릭 원본 기록: 수집일로부터 90일 (이후 개인을 식별할 수 없는 일별 합계만 보관)</li>
+                                    <li>진사이트 카드 방문·클릭 원본 기록: 수집일로부터 90일 (이후 개인을 식별할 수 없는 일별 합계만 보관)</li>
                                 </ul>
                                 <p>3. 단, 관계법령의 규정에 의하여 보존할 필요가 있는 경우 회사는 아래와 같이 법령에서 정한 일정한 기간 동안 보관합니다.</p>
                                 <ul className="list-disc pl-5 flex flex-col gap-1.5 text-[14px]">
@@ -207,8 +208,8 @@ export default function PrivacyPage() {
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-4">
                                 <p>회사는 원활한 서비스 제공을 위해 아래와 같이 개인정보 처리 업무를 위탁하고 있으며, 이 중 국외 업체에는 서비스 이용 시 네트워크를 통해 개인정보가 전송됩니다(국외 이전). 회사는 개인정보를 제3자에게 판매하지 않으며, 아래 &lsquo;제3자 제공&rsquo;의 경우를 제외하고 제공하지 않습니다.</p>
                                 <div className="bg-zi-surface-container-low rounded-zi-card p-5 border border-zi-divider text-[13.5px] leading-relaxed">
-                                    <p className="font-bold text-zi-primary mb-1.5">제3자 제공 · 링크 페이지 연락처 남기기</p>
-                                    <p>• <strong>제공받는 자</strong>: 방문자가 연락처를 남긴 링크 페이지의 해당 기업·기관</p>
+                                    <p className="font-bold text-zi-primary mb-1.5">제3자 제공 · 진사이트 카드 연락처 남기기</p>
+                                    <p>• <strong>제공받는 자</strong>: 방문자가 연락처를 남긴 진사이트 카드의 해당 기업·기관</p>
                                     <p>• <strong>제공 목적</strong>: 문의 응대 및 연락</p>
                                     <p>• <strong>제공 항목</strong>: 이름, 전화번호 또는 이메일, 메모</p>
                                     <p>• <strong>보유 기간</strong>: 제공받는 자의 문의 응대 목적 달성 시까지 (회사 보관분은 접수일로부터 1년)</p>
@@ -239,17 +240,17 @@ export default function PrivacyPage() {
                                 <Settings className="w-6 h-6 text-zi-blue shrink-0 mt-0.5" />
                                 <div>
                                     <h4 className="font-h4 text-[16px] text-zi-blue font-bold mb-2">
-                                        구글 애널리틱스(GA4) 분석 대응에 대한 고지
+                                        구글 애널리틱스(GA4) 사용 안내
                                     </h4>
                                     <p className="text-[13.5px] text-zi-on-surface-variant leading-relaxed">
-                                        본 사이트는 유저의 방문 패턴 및 통계 분석을 목적으로 Google Analytics(GA4)를 사용하여 분석용 쿠키 데이터를 임시 수집합니다. 수집된 분석 정보는 서비스 개선을 위해서만 씁니다.
+                                        본 사이트는 방문 통계를 분석하기 위해 Google Analytics(GA4)를 사용하며, 이때 분석용 쿠키를 수집합니다. 수집한 정보는 서비스 개선에만 씁니다.
                                     </p>
                                 </div>
                             </div>
 
                             <div className="text-body-md text-zi-on-surface-variant leading-[1.8] flex flex-col gap-4">
-                                <p>1. <strong>쿠키(Cookie)란?</strong>: 쿠키는 웹사이트를 운영하는데 이용되는 서버가 회원의 브라우저에 보내는 아주 작은 텍스트 파일로서 회원의 컴퓨터 하드디스크에 저장됩니다.</p>
-                                <p>2. <strong>수집 거부 방법</strong>: 회원은 쿠키 설치에 대한 선택권을 가지고 있습니다. 브라우저 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 모든 쿠키의 저장을 거부할 수 있습니다. 다만, 쿠키 저장을 거부할 경우 일부 개인화 서비스 및 자동 로그인이 필요한 기능의 이용에 어려움이 있을 수 있습니다.</p>
+                                <p>1. <strong>쿠키(Cookie)란?</strong>: 웹사이트가 이용자의 브라우저에 저장하는 작은 텍스트 파일입니다.</p>
+                                <p>2. <strong>수집 거부 방법</strong>: 이용자는 브라우저 설정에서 쿠키를 모두 허용하거나, 저장할 때마다 확인하거나, 모두 거부할 수 있습니다. 쿠키를 거부해도 기사와 기업 프로필을 그대로 볼 수 있습니다.</p>
                                 
                                 <div className="bg-zi-surface-container-low rounded-zi-card p-5 border border-zi-divider">
                                     <h4 className="font-bold text-[14px] text-zi-primary mb-3 flex items-center gap-1.5">
@@ -305,7 +306,7 @@ export default function PrivacyPage() {
                                         <Shield className="w-5 h-5 text-zi-outline shrink-0 mt-0.5" />
                                         <div>
                                             <h5 className="font-bold text-zi-primary mb-1">HTTPS 암호화 통신</h5>
-                                            <p className="text-[12.5px] leading-normal text-zi-on-surface-variant">Vercel SSL 프로토콜을 탑재하여 사용자와 웹 서버 간 오가는 모든 패킷 데이터를 안전하게 암호화 전송합니다.</p>
+                                            <p className="text-[12.5px] leading-normal text-zi-on-surface-variant">이용자와 서버 사이의 통신을 HTTPS로 암호화합니다.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -324,12 +325,12 @@ export default function PrivacyPage() {
                                 <div className="bg-zi-surface-container-low border border-zi-divider rounded-zi-card p-5 flex items-start gap-4">
                                     <Mail className="w-5 h-5 text-zi-primary shrink-0 mt-0.5" />
                                     <div className="text-[13.5px] leading-relaxed">
-                                        <p>• <strong>담당 부서</strong>: {company.name} 개인정보보호 및 기술지원 운영실</p>
+                                        <p>• <strong>담당 부서</strong>: {company.name} 개인정보보호 담당</p>
                                         <p>• <strong>보호책임자 직책</strong>: 최고보안책임자 (CISO)</p>
                                         <p>• <strong>문의 이메일</strong>: <a href={`mailto:${company.email}`} className="text-zi-primary font-semibold hover:underline">{company.email}</a></p>
                                     </div>
                                 </div>
-                                <p className="text-[13.5px]">회원님께서는 회사의 서비스(또는 화면)를 이용하시면서 발생한 모든 개인정보 보호 관련 문의, 불만처리, 피해구제 등에 관한 사항을 개인정보 보호책임자 및 담당부서로 문의하실 수 있으며, 회사는 신속하고 성실하게 답변해 드릴 예정입니다.</p>
+                                <p className="text-[13.5px]">개인정보 보호와 관련한 문의, 불만, 피해구제 요청은 위 이메일로 보내 주세요. 지체 없이 답변해 드리겠습니다.</p>
                             </div>
                         </section>
 

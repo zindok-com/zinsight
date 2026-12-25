@@ -45,7 +45,7 @@ export default async function Home() {
                 </div>
                 <Button asChild className="bg-indigo-600 hover:bg-indigo-700">
                     <Link href="/admin/magazine/new">
-                        <Plus className="w-4 h-4 mr-2" /> 새 포스트 등록
+                        <Plus className="w-4 h-4 mr-2" /> 새 기사 등록
                     </Link>
                 </Button>
             </div>

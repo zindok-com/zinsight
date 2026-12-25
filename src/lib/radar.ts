@@ -5,7 +5,7 @@ export type RadarSort = (typeof RADAR_SORTS)[number];
 
 export const RADAR_SORT_LABEL: Record<RadarSort, string> = {
     recent: '최근 활동순',
-    articles: '연관 기사순',
+    articles: '관련 기사순',
     name: '가나다순',
 };
 

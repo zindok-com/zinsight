@@ -145,7 +145,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                                 <p className="text-2xl font-bold text-slate-900">{(summary.profileViews ?? 0).toLocaleString()}회</p>
                             </div>
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
-                                <p className="text-[11px] text-slate-500 font-medium">포스트 ➔ 프로필 유입</p>
+                                <p className="text-[11px] text-slate-500 font-medium">기사 ➔ 프로필 유입</p>
                                 <p className="text-2xl font-bold text-emerald-700">{(summary.inboundFromArticles ?? 0).toLocaleString()}회</p>
                             </div>
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
@@ -153,7 +153,7 @@ export function ReportSnapshotViewer({ report }: ReportSnapshotViewerProps) {
                                 <p className="text-2xl font-bold text-blue-700">{(summary.outboundClicks ?? 0).toLocaleString()}회</p>
                             </div>
                             <div className="rounded-xl border bg-slate-50/60 p-4 space-y-1">
-                                <p className="text-[11px] text-slate-500 font-medium">프로필 ➔ 포스트 열람</p>
+                                <p className="text-[11px] text-slate-500 font-medium">프로필 ➔ 기사 열람</p>
                                 <p className="text-2xl font-bold text-indigo-700">{(summary.articleClicksFromProfile ?? 0).toLocaleString()}회</p>
                             </div>
                         </div>

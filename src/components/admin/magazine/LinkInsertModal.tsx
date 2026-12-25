@@ -60,7 +60,7 @@ export function LinkInsertModal({ isOpen, onClose, onInsert }: LinkInsertModalPr
                         </div>
                         <div>
                             <h3 className="font-bold text-slate-800 text-base">텍스트 링크 삽입</h3>
-                            <p className="text-xs text-slate-400">선택한 텍스트에 하이퍼링크 백링크를 설정합니다.</p>
+                            <p className="text-xs text-slate-400">선택한 텍스트에 링크를 넣습니다.</p>
                         </div>
                     </div>
                     <Button 

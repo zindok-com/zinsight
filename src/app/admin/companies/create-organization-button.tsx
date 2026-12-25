@@ -44,7 +44,7 @@ export function CreateOrganizationButton({ regions = [] }: { regions?: any[] }) 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!newOrg.company_name.trim()) {
-            toast.error('회사명을 입력해주세요.');
+            toast.error('회사명을 입력해 주세요.');
             return;
         }
 
@@ -135,7 +135,7 @@ export function CreateOrganizationButton({ regions = [] }: { regions?: any[] }) 
                             />
                         </div>
 
-                        {/* 외부 백링크 입력 (최대 3개) */}
+                        {/* 외부 링크 입력 (최대 3개) */}
                         <div className="space-y-1.5 pt-2 border-t border-slate-100">
                             <Label className="text-xs font-bold text-slate-700">로고 이미지 및 원본 첨부 (선택)</Label>
                             <CompanyLogoUpload
@@ -147,10 +147,10 @@ export function CreateOrganizationButton({ regions = [] }: { regions?: any[] }) 
                             />
                         </div>
 
-                        {/* 외부 백링크 (최대 3개) */}
+                        {/* 외부 링크 (최대 3개) */}
                         <div className="space-y-2 pt-2 border-t border-slate-100">
                             <div className="flex items-center justify-between">
-                                <Label className="text-xs font-bold text-slate-700">외부 백링크 (최대 3개)</Label>
+                                <Label className="text-xs font-bold text-slate-700">외부 링크 (최대 3개)</Label>
                                 {newOrg.backlinks.length < 3 && (
                                     <Button
                                         type="button"

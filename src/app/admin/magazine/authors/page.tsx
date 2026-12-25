@@ -99,12 +99,12 @@ export default function AuthorsPage() {
         e.preventDefault();
 
         if (!name.trim()) {
-            toast.error('이름을 입력해주세요.');
+            toast.error('이름을 입력해 주세요.');
             return;
         }
 
         if (!slug.trim()) {
-            toast.error('슬러그를 입력해주세요.');
+            toast.error('슬러그를 입력해 주세요.');
             return;
         }
 
@@ -124,7 +124,7 @@ export default function AuthorsPage() {
             }
 
             if (res.success) {
-                toast.success(editTarget ? '발행자 프로필이 수정되었습니다.' : '발행자가 성공적으로 등록되었습니다.');
+                toast.success(editTarget ? '발행자 프로필이 수정되었습니다.' : '발행자가 등록되었습니다.');
                 setDialogOpen(false);
                 reload();
             } else {
@@ -134,7 +134,7 @@ export default function AuthorsPage() {
     };
 
     const handleDelete = async (id: number) => {
-        if (!(await confirm('정말 이 발행자를 삭제하시겠습니까?\n해당 발행자가 작성한 기사의 작성자 명은 유지되지만, 클릭 가능한 프로필 페이지 연결은 해제됩니다.'))) {
+        if (!(await confirm('이 발행자를 삭제할까요?\n해당 발행자가 작성한 기사의 작성자 명은 유지되지만, 클릭 가능한 프로필 페이지 연결은 해제됩니다.'))) {
             return;
         }
 
@@ -147,7 +147,7 @@ export default function AuthorsPage() {
                 toast.error(res.error || '삭제 실패');
             }
         } catch (e) {
-            toast.error('삭제 처리 중 에러가 발생했습니다.');
+            toast.error('삭제 처리 중 오류가 발생했습니다.');
         }
     };
 
@@ -295,7 +295,7 @@ export default function AuthorsPage() {
                                 id="bio"
                                 value={bio}
                                 onChange={(e) => setBio(e.target.value)}
-                                placeholder="발행자의 약력이나 전공 분야 등을 간단하게 요약해주세요."
+                                placeholder="발행자의 약력이나 전공 분야 등을 간단하게 요약해 주세요."
                                 className="min-h-[100px] text-sm leading-relaxed"
                             />
                         </div>

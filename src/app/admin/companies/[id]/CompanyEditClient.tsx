@@ -83,7 +83,7 @@ export function CompanyEditClient({ company, regions, initialSection }: Props) {
             setForm(next);
             setSavedSnapshot(snapshotOf(next));
             if (dropped.length > 0) toast.warning(`저장했지만 형식이 맞지 않아 비워진 칸이 있습니다: ${dropped.map(([, label]) => label).join(', ')}`);
-            else toast.success('조직 정보가 성공적으로 저장되었습니다.');
+            else toast.success('조직 정보가 저장되었습니다.');
             router.refresh();
         });
     };

@@ -25,7 +25,7 @@ export default async function MagazinePage() {
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">매거진 포스트 관리</h1>
+                    <h1 className="text-3xl font-bold tracking-tight">매거진 기사 관리</h1>
                     <p className="text-muted-foreground">기사를 작성·수정하고 발행 상태를 관리합니다.</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -36,7 +36,7 @@ export default async function MagazinePage() {
                     </Link>
                     <Link href="/admin/magazine/new">
                         <Button className="bg-indigo-600 hover:bg-indigo-700">
-                            <Plus className="w-4 h-4 mr-2" /> 새 포스트 등록
+                            <Plus className="w-4 h-4 mr-2" /> 새 기사 등록
                         </Button>
                     </Link>
                 </div>
@@ -45,7 +45,7 @@ export default async function MagazinePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                        <CardTitle className="text-sm font-medium">총 포스트</CardTitle>
+                        <CardTitle className="text-sm font-medium">총 기사</CardTitle>
                         <FileText className="w-4 h-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
@@ -87,7 +87,7 @@ export default async function MagazinePage() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>포스트 목록</CardTitle>
+                    <CardTitle>기사 목록</CardTitle>
                     <CardDescription>
                         발행일 최신순입니다. 행을 누르면 내용을 바로 볼 수 있습니다.
                     </CardDescription>
@@ -95,7 +95,7 @@ export default async function MagazinePage() {
                 <CardContent>
                     {posts.length === 0 ? (
                         <div className="text-center py-10 text-muted-foreground">
-                            등록된 포스트가 없습니다. 첫 번째 매거진 포스트를 등록해 보세요.
+                            등록된 기사가 없습니다. 첫 번째 매거진 기사를 등록해 보세요.
                         </div>
                     ) : (
                         <MagazineListTable

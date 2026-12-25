@@ -558,7 +558,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                             />
                         </Section>
                         {card ? (
-                            <Section title="진사이트 카드 (링크 페이지)" note={`${card.range.from} ~ ${card.range.to} · 진사이트 자체 서버 집계`}>
+                            <Section title="진사이트 카드" note={`${card.range.from} ~ ${card.range.to} · 진사이트 자체 서버 집계`}>
                                 <MiniStats
                                     items={[
                                         ['방문', `${n(card.views)} (순방문 ${n(card.uniqueViews)}명)`],
@@ -571,7 +571,7 @@ export default async function OrgCombinedReportPage({ params, searchParams }: Pa
                                 <CompactBars rows={linkRows(card)} limit={3} />
                             </Section>
                         ) : (
-                            <Section title="진사이트 카드 (링크 페이지)">
+                            <Section title="진사이트 카드">
                                 <p className="py-4 text-center text-xs text-slate-400">이 기간에 집계된 카드 방문이 없습니다.</p>
                             </Section>
                         )}

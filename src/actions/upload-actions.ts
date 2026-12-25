@@ -134,7 +134,7 @@ export async function uploadThumbnail(formData: FormData) {
         return { url: getPublicFileUrl(pathname) };
     } catch (error: any) {
         console.error('Upload failed:', error);
-        throw new Error('Failed to upload image');
+        throw new Error('이미지를 올리지 못했습니다.');
     }
 }
 
@@ -177,7 +177,7 @@ export async function uploadImageDirect(formData: FormData) {
         return { success: true, url: getPublicFileUrl(pathname) };
     } catch (error: any) {
         console.error('Upload failed:', error);
-        return { success: false, error: error.message || 'Failed to upload image' };
+        return { success: false, error: error.message || '이미지를 올리지 못했습니다.' };
     }
 }
 

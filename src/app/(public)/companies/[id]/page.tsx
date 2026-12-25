@@ -256,7 +256,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
         { label: '대표자', value: company.ceo_name },
         { label: '설립 · 업력', value: [foundedLabel, companyAge].filter(Boolean).join(' · ') },
         { label: '소재지', value: company.hq_location },
-        { label: '연관 기사', value: `${company.articleCount.toLocaleString()}건` },
+        { label: '관련 기사', value: `${company.articleCount.toLocaleString()}건` },
         { label: '최근 활동', value: latestActivity },
     ].filter((row): row is { label: string; value: string } => !!row.value && !!String(row.value).trim());
 

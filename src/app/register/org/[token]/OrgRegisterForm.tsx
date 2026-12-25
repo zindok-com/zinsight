@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Card, CardContent } from '@/components/ui/card';
 import { Plus, Trash2, Loader2 } from 'lucide-react';
 
-const ENTITY_TYPES = ['기업', '기관', '대학', '센터', '협회', '재단', '조합', '기타'];
+const ENTITY_TYPES = ['기업', '공공기관', '대학교', '연구소', '협회/재단', '병원/의료', '기타'];
 
 interface Backlink { title: string; url: string }
 
@@ -64,7 +64,7 @@ export function OrgRegisterForm({ token }: Props) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!form.company_name.trim()) {
-            toast.error('기업명은 필수입니다.');
+            toast.error('기업(기관)명을 입력해 주세요.');
             return;
         }
 
@@ -86,7 +86,7 @@ export function OrgRegisterForm({ token }: Props) {
                     NOT_FOUND: '유효하지 않은 링크입니다.',
                     USED: '이미 제출된 링크입니다.',
                     EXPIRED: '링크가 만료되었습니다.',
-                    INVALID: '기업명과 조직 유형을 확인해 주세요.',
+                    INVALID: '기업(기관)명과 유형을 확인해 주세요.',
                     RATE_LIMITED: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
                 };
                 toast.error(reasonMap[res.reason ?? ''] ?? '제출에 실패했습니다.');
@@ -118,7 +118,7 @@ export function OrgRegisterForm({ token }: Props) {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label>기관 유형</Label>
+                            <Label>유형</Label>
                             <Select value={form.entity_type} onValueChange={(v) => update('entity_type', v)}>
                                 <SelectTrigger>
                                     <SelectValue />
@@ -173,7 +173,7 @@ export function OrgRegisterForm({ token }: Props) {
                         <Label htmlFor="business_summary">사업 요약</Label>
                         <Textarea
                             id="business_summary"
-                            placeholder="기관의 주요 사업 내용이나 특징을 간략하게 소개해 주세요."
+                            placeholder="주요 사업과 특징을 간단히 소개해 주세요."
                             rows={4}
                             value={form.business_summary}
                             onChange={(e) => update('business_summary', e.target.value)}
@@ -184,7 +184,7 @@ export function OrgRegisterForm({ token }: Props) {
 
             <Card>
                 <CardContent className="pt-6 space-y-4">
-                    <SectionTitle>조직 로고 및 제작용 원본 파일 (선택)</SectionTitle>
+                    <SectionTitle>로고와 제작용 원본 파일 (선택)</SectionTitle>
                     <CompanyLogoUpload
                         logoUrl={form.logo_url}
                         logoSourceUrl={form.logo_source_url}
@@ -199,14 +199,14 @@ export function OrgRegisterForm({ token }: Props) {
                 <CardContent className="pt-6 space-y-4">
                     <SectionTitle>핵심 키워드 (최대 3개)</SectionTitle>
                     <p className="text-xs text-muted-foreground -mt-2">
-                        기관을 대표하는 키워드를 입력해 주세요. 뉴스 수집 및 검색에 활용됩니다.
+                        대표 제품·서비스나 기술 이름을 입력해 주세요. 기업 프로필과 검색에 쓰입니다.
                     </p>
                     <div className="grid grid-cols-3 gap-3">
                         {form.core_keywords.map((kw, i) => (
                             <div key={i} className="space-y-1">
                                 <Label className="text-xs text-muted-foreground">키워드 {i + 1}</Label>
                                 <Input
-                                    placeholder={`예: ${['스타트업', '기술혁신', '청년'][i]}`}
+                                    placeholder={`예: ${['축사 AI 카메라', '제안서 디자인', 'ERP 연동'][i]}`}
                                     value={kw}
                                     onChange={(e) => updateKeyword(i, e.target.value)}
                                 />
@@ -255,10 +255,10 @@ export function OrgRegisterForm({ token }: Props) {
             <div className="pb-6">
                 <Button type="submit" disabled={loading} className="w-full h-12 text-base gap-2">
                     {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : null}
-                    {loading ? '제출 중...' : '조직 정보 제출하기'}
+                    {loading ? '제출 중...' : '제출하기'}
                 </Button>
                 <p className="text-xs text-center text-gray-400 mt-3">
-                    제출된 정보는 담당자가 검토 후 서비스에 등록됩니다.
+                    담당자가 검토한 뒤 기업 프로필로 공개합니다.
                 </p>
             </div>
         </form>

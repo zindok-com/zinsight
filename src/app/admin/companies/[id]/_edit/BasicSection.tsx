@@ -13,6 +13,8 @@ export interface Region {
     slug: string;
 }
 
+const LISTED_ENTITY_TYPES = ['기업', '공공기관', '대학교', '연구소', '협회/재단', '병원/의료', '기타'];
+
 /** 조직명·주소·분류·로고·추천 여부 */
 export function BasicSection({ form, patch, regions }: SectionProps & { regions: Region[] }) {
     return (
@@ -65,6 +67,10 @@ export function BasicSection({ form, patch, regions }: SectionProps & { regions:
                             <option value="연구소">연구소 / 연구기관</option>
                             <option value="협회/재단">협회 / 재단 / 단체</option>
                             <option value="병원/의료">병원 / 의료기관</option>
+                            <option value="기타">기타</option>
+                            {form.entityType && !LISTED_ENTITY_TYPES.includes(form.entityType) && (
+                                <option value={form.entityType}>{form.entityType}</option>
+                            )}
                         </select>
                     </div>
 

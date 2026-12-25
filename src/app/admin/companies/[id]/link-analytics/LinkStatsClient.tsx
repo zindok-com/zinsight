@@ -81,7 +81,7 @@ export function LinkStatsCsvButton({ stats }: { stats: LinkPageStats }) {
     const handleExport = () => {
         const pct = (n: number, d: number) => (d > 0 ? `${((n / d) * 100).toFixed(1)}%` : '');
         downloadCsv(`${stats.org.name}_링크페이지통계_${stats.range.from}_${stats.range.to}.csv`, [
-            ['링크 페이지 통계', stats.org.name],
+            ['진사이트 카드 통계', stats.org.name],
             ['기간(KST)', `${stats.range.from} ~ ${stats.range.to}`],
             ['직전 기간', `${stats.previousRange.from} ~ ${stats.previousRange.to}`],
             [],
