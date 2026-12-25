@@ -1,6 +1,5 @@
 import { cookies } from 'next/headers';
-import { prisma } from '@/lib/db';
-import { requireAdmin } from '@/lib/admin-auth';
+import { getAdminSession } from '@/lib/admin-auth';
 import { signTempToken, verifyTempToken } from '@/lib/temp-token';
 import { isDevMode } from '@/lib/token-config';
 
@@ -13,7 +12,6 @@ export const PASSKEY_RP_NAME = '진사이트 관리자';
 export const MAX_PASSKEYS_PER_ADMIN = 10;
 const CHALLENGE_COOKIE = 'passkey_challenge';
 const CHALLENGE_TTL_SECONDS = 300;
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 export const PASSKEY_UNAVAILABLE = '이 환경에는 패스키가 설정되어 있지 않습니다. 비밀번호로 로그인해 주세요.';
 
@@ -71,25 +69,10 @@ export async function takeChallenge(purpose: ChallengePurpose): Promise<{ challe
     return { challenge: data.challenge, owner: typeof data.owner === 'string' ? data.owner : undefined };
 }
 
-/** 로그인한 관리자 행. 개발 모드의 테스트 세션은 첫 관리자로 대신함 (status-2fa와 같은 규칙) */
+/** 로그인한 관리자 행. OTP 등록 전의 제한 세션은 제외 */
 export async function currentAdmin() {
-    const { username } = await requireAdmin();
-    const admin = await prisma.admin.findUnique({ where: { username } });
-    if (admin) return admin;
-    if (isDevMode() && username === 'local-test-admin') return prisma.admin.findFirst({ orderBy: { id: 'asc' } });
-    return null;
-}
-
-/** 정식 관리자 세션 발급 (비밀번호·OTP 로그인과 같은 쿠키·유효기간) */
-export async function issueAdminSession(username: string) {
-    const authToken = signTempToken({ username }, SESSION_TTL_SECONDS);
-    (await cookies()).set('auth_token', authToken, {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'strict',
-        maxAge: SESSION_TTL_SECONDS,
-        path: '/',
-    });
+    const session = await getAdminSession();
+    return session && !session.setup ? session.admin : null;
 }
 
 export function parseTransports(value: string | null): string[] | undefined {

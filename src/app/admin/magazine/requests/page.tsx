@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getConsultingRequests } from "@/actions/consulting-actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RequestListTable } from "./request-list-table";
@@ -6,6 +7,7 @@ import { FileBarChart } from "lucide-react";
 export const dynamic = 'force-dynamic';
 
 export default async function ReportRequestsPage() {
+    await requireAdminPage();
     const requests = await getConsultingRequests();
 
     return (

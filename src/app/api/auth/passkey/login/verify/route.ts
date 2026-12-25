@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { prisma } from '@/lib/db';
+import { issueAdminSession } from '@/lib/admin-auth';
 import { clientIpFromHeaders, rateLimit, MINUTE } from '@/lib/rate-limit';
-import { PASSKEY_UNAVAILABLE, issueAdminSession, parseTransports, relyingParty, takeChallenge } from '@/lib/passkey';
+import { PASSKEY_UNAVAILABLE, parseTransports, relyingParty, takeChallenge } from '@/lib/passkey';
 
 const FAIL = '패스키 로그인에 실패했습니다. 이 기기가 등록되어 있는지 확인해 주세요.';
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
             return NextResponse.json({ success: false, error: FAIL }, { status: 400 });
         }
 
-        const passkey = await prisma.adminPasskey.findUnique({ where: { credential_id: credentialId }, include: { admin: { select: { username: true } } } });
+        const passkey = await prisma.adminPasskey.findUnique({ where: { credential_id: credentialId }, include: { admin: { select: { id: true, username: true, session_version: true } } } });
         if (!passkey) return NextResponse.json({ success: false, error: FAIL }, { status: 401 });
 
         let verification;
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
             where: { id: passkey.id },
             data: { counter: BigInt(verification.authenticationInfo.newCounter), last_used_at: new Date() },
         });
-        await issueAdminSession(passkey.admin.username);
+        await issueAdminSession(passkey.admin);
 
         return NextResponse.json({ success: true });
     } catch (error) {

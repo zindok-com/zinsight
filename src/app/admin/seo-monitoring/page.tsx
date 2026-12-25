@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { Suspense } from 'react';
 import { getSeoMonitoringOverview, getGoogleIndexingReport } from '@/actions/admin/seo-actions';
 import { getSiteTrafficAnalytics } from '@/actions/admin/analytics-actions';
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function SeoMonitoringPage({ searchParams }: PageProps) {
+    await requireAdminPage();
     const { period = '30', tab = 'overview' } = await searchParams;
     const periodDays = period === 'all' ? 'all' : Number(period) || 30;
 

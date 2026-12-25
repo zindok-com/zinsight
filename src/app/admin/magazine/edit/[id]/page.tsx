@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { Card, CardContent } from "@/components/ui/card";
 import { MagazineForm } from "@/components/admin/magazine/MagazineForm";
@@ -11,6 +12,7 @@ interface PageProps {
 export const dynamic = 'force-dynamic';
 
 export default async function EditMagazinePage({ params }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
 
     const post = await prisma.magazinePost.findUnique({

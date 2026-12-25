@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getMagazinePosts } from "@/actions/admin/magazine-actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HeadlineManager } from "./headline-manager";
@@ -5,6 +6,7 @@ import { HeadlineManager } from "./headline-manager";
 export const dynamic = 'force-dynamic';
 
 export default async function HeadlinesPage() {
+    await requireAdminPage();
     const posts = await getMagazinePosts();
     
     // Only show published posts for headline setting usually, but admin might want all

@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getPostsWithAnalytics, getDashboardAnalytics, getRecentArticlesLeaderboard } from "@/actions/admin/analytics-actions";
 import { prisma } from "@/lib/db";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,6 +10,7 @@ import { MagazineListTable } from "@/components/admin/magazine/MagazineListTable
 export const dynamic = 'force-dynamic';
 
 export default async function MagazinePage() {
+    await requireAdminPage();
     const [posts, authors, categories, analytics, leaderboard] = await Promise.all([
         getPostsWithAnalytics(),
         prisma.author.findMany({ orderBy: { name: 'asc' } }),

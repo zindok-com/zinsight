@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { Card, CardContent } from "@/components/ui/card";
 import { MagazineForm } from "@/components/admin/magazine/MagazineForm";
@@ -5,6 +6,7 @@ import { MagazineForm } from "@/components/admin/magazine/MagazineForm";
 export const dynamic = 'force-dynamic';
 
 export default async function NewMagazinePage() {
+    await requireAdminPage();
     // Fetch active authors, regions, and categories for selection
     const [authors, regions, categories] = await Promise.all([
         prisma.author.findMany({

@@ -22,10 +22,12 @@ import {
     Sparkles,
     ClipboardList,
     QrCode,
+    LogOut,
     type LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
 
 interface NavItem {
     name: string;
@@ -66,6 +68,7 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
 
     // 키워드·기사 관리·데이터 내보내기는 네이버 기사 수집 제거와 함께 삭제(2026-11)
     const dataItems: NavItem[] = [
@@ -80,6 +83,19 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
         { name: '지역(지자체) 관리', href: '/admin/magazine/regions', icon: Building2 },
         { name: '미디어 보관함', href: '/admin/storage', icon: Image },
     ];
+
+    const handleLogout = async () => {
+        setLoggingOut(true);
+        try {
+            const res = await fetch('/api/auth/logout', { method: 'POST' });
+            if (!res.ok) throw new Error('logout failed');
+            // 화면에 남은 관리자 데이터까지 비우도록 새로 불러옴
+            window.location.assign('/login');
+        } catch {
+            toast.error('로그아웃하지 못했습니다. 다시 시도해 주세요.');
+            setLoggingOut(false);
+        }
+    };
 
     const allItems = [...DASHBOARD_ITEMS, ...CONTROL_ITEMS, ...CONTENT_ITEMS, ...dataItems, ...SETTINGS_ITEMS];
 
@@ -207,6 +223,15 @@ export function Sidebar({ pendingSubmissionsCount = 0 }: { pendingSubmissionsCou
                 </nav>
 
                 <div className="p-4 border-t border-slate-700 text-xs text-slate-500 text-center">
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        disabled={loggingOut}
+                        className="mb-3 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-50"
+                    >
+                        <LogOut className="h-4 w-4 shrink-0" />
+                        로그아웃
+                    </button>
                     v3.2.0 (SEO·AEO Edition)
                 </div>
             </aside>

@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { generateRegistrationOptions } from '@simplewebauthn/server';
 import { prisma } from '@/lib/db';
-import { verifyTOTP } from '@/lib/totp';
-import { clientIpFromHeaders, rateLimit, MINUTE } from '@/lib/rate-limit';
+import { consumeAdminOtp } from '@/lib/admin-otp';
 import { MAX_PASSKEYS_PER_ADMIN, PASSKEY_RP_NAME, PASSKEY_UNAVAILABLE, currentAdmin, parseTransports, relyingParty, saveChallenge } from '@/lib/passkey';
 
 /**
@@ -19,11 +18,8 @@ export async function POST(request: Request) {
 
         const body = await request.json().catch(() => ({}));
         if (admin.two_factor_enabled && admin.two_factor_secret) {
-            const allowed = rateLimit(`passkey-otp:${clientIpFromHeaders(request.headers)}:${admin.id}`, 5, 5 * MINUTE);
-            if (!allowed) return NextResponse.json({ success: false, error: '인증 시도가 너무 많습니다. 5분 후 다시 시도해 주세요.' }, { status: 429 });
-            if (typeof body.code !== 'string' || !verifyTOTP(body.code, admin.two_factor_secret)) {
-                return NextResponse.json({ success: false, error: 'OTP 코드가 올바르지 않습니다.' }, { status: 400 });
-            }
+            const otp = await consumeAdminOtp(admin, body.code, request.headers);
+            if (!otp.ok) return NextResponse.json({ success: false, error: otp.error }, { status: otp.status });
         }
 
         const existing = await prisma.adminPasskey.findMany({ where: { admin_id: admin.id }, select: { credential_id: true, transports: true } });

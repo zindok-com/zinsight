@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardFooter } from '@/components/ui/card';
 import { toast } from 'sonner';
+import { safeAdminCallback } from '@/lib/admin-callback';
 
 export function LoginForm() {
     const [step, setStep] = useState<'credentials' | '2fa'>('credentials');
@@ -18,9 +19,9 @@ export function LoginForm() {
     
     const router = useRouter();
     const searchParams = useSearchParams();
-    // 외부 주소로 보내지 않도록 내부 경로만 허용
-    const rawCallback = searchParams.get('callbackUrl') || '/admin';
-    const callbackUrl = rawCallback.startsWith('/') && !rawCallback.startsWith('//') ? rawCallback : '/admin';
+    // 외부 주소로 보내지 않도록 관리자 경로만 허용
+    const callbackUrl = safeAdminCallback(searchParams.get('callbackUrl'));
+    const expired = searchParams.has('expired');
     const [passkeySupported, setPasskeySupported] = useState(false);
 
     useEffect(() => {
@@ -82,8 +83,8 @@ export function LoginForm() {
                     setStep('2fa');
                     toast.info("Google Authenticator OTP 코드를 입력해주세요.");
                 } else {
-                    toast.success("로그인 성공");
-                    router.push(callbackUrl);
+                    if (data.setupRequired) toast.info('계속하려면 OTP를 등록해 주세요.');
+                    router.push(data.setupRequired ? '/admin/settings' : callbackUrl);
                     router.refresh();
                 }
             } else {
@@ -138,7 +139,9 @@ export function LoginForm() {
                     </h1>
                     <CardDescription className="text-center">
                         {step === 'credentials' 
-                            ? '관리자 ID와 비밀번호를 입력하세요.' 
+                            ? expired
+                                ? '로그인이 끝났습니다. 다시 로그인해 주세요.'
+                                : '관리자 ID와 비밀번호를 입력하세요.'
                             : '2차 인증(2FA) 코드를 입력하세요.'
                         }
                     </CardDescription>

@@ -21,7 +21,9 @@ export async function proxy(request: NextRequest) {
     // ── 인증이 필요한 경로: /admin 하위 전체 및 관리자 전용 API ──
     const isAdminApi = pathname.startsWith('/api/companies');
     const isAdminPath = pathname.startsWith('/admin') || isAdminApi;
-    const isAuthenticated = authToken ? (await verifyTokenEdge(authToken.value)) !== null : false;
+    // 여기서는 서명·만료만 확인. 끊긴 세션(session_version)은 각 화면·액션의 requireAdmin*이 DB로 확인
+    const session = authToken ? await verifyTokenEdge(authToken.value) : null;
+    const isAuthenticated = session !== null;
 
     // ── 인증 관련 예외 경로 ──
     const isLoginPage = pathname === '/login';
@@ -36,8 +38,14 @@ export async function proxy(request: NextRequest) {
         return NextResponse.redirect(loginUrl);
     }
 
+    // OTP 등록 전의 제한 세션은 보안 설정 화면만 열 수 있음
+    if (session?.setup === true && pathname.startsWith('/admin') && pathname !== '/admin/settings' && !isLocalTest) {
+        return NextResponse.redirect(new URL('/admin/settings', request.url));
+    }
+
     // 이미 로그인한 상태에서 /login 접근 시 /admin으로 리다이렉트 (로컬 테스트 환경 제외)
-    if (isLoginPage && isAuthenticated && !isLocalTest) {
+    // expired=1은 끊긴 세션이 돌아온 것이므로 그대로 로그인 화면을 보여 줌 (무한 이동 방지)
+    if (isLoginPage && isAuthenticated && !request.nextUrl.searchParams.has('expired') && !isLocalTest) {
         return NextResponse.redirect(new URL('/admin', request.url));
     }
 

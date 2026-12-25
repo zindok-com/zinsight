@@ -28,7 +28,9 @@ async function main() {
                 data: {
                     two_factor_enabled: false,
                     two_factor_secret: null,
-                    two_factor_temp: null
+                    two_factor_temp: null,
+                    two_factor_last_step: null,
+                    session_version: { increment: 1 }
                 }
             });
 

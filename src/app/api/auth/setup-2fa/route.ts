@@ -1,57 +1,34 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { prisma } from '@/lib/db';
-import { generateSecret, getOtpauthUri } from '@/lib/totp';
-import { verifySessionToken } from '@/lib/temp-token';
 import QRCode from 'qrcode';
+import { prisma } from '@/lib/db';
+import { getAdminSession } from '@/lib/admin-auth';
+import { consumeAdminOtp } from '@/lib/admin-otp';
+import { generateSecret, getOtpauthUri } from '@/lib/totp';
 
-export async function POST() {
+/** OTP 등록·변경 1단계: 새 비밀키 발급. 이미 OTP를 쓰는 계정은 현재 코드를 먼저 확인 (세션만 훔쳐 OTP를 바꾸지 못하게) */
+export async function POST(request: Request) {
     try {
-        const cookieStore = await cookies();
-        const authToken = cookieStore.get('auth_token');
+        const session = await getAdminSession();
+        if (!session) return NextResponse.json({ success: false, error: '로그인이 필요합니다.' }, { status: 401 });
+        const { admin } = session;
 
-        if (!authToken) {
-            return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+        if (admin.two_factor_enabled) {
+            // OTP 등록 전에 받은 제한 세션으로는 바꿀 수 없음 (다른 곳에서 이미 등록을 마친 경우)
+            if (session.setup) return NextResponse.json({ success: false, error: '다시 로그인해 주세요.' }, { status: 401 });
+            const body = await request.json().catch(() => null);
+            const otp = await consumeAdminOtp(admin, body?.code, request.headers);
+            if (!otp.ok) return NextResponse.json({ success: false, error: otp.error }, { status: otp.status });
         }
 
-        const decoded = verifySessionToken(authToken.value);
-        if (!decoded || !decoded.username) {
-            return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-        }
-
-        let admin = await prisma.admin.findUnique({
-            where: { username: decoded.username }
-        });
-
-        if (!admin && decoded.username === 'local-test-admin') {
-            admin = await prisma.admin.findFirst();
-        }
-
-        if (!admin) {
-            return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 });
-        }
-
-        // 신규 2FA 임시 비밀키 생성
         const secret = generateSecret();
-        const otpauthUri = getOtpauthUri(admin.username, secret);
+        const qrCodeUrl = await QRCode.toDataURL(getOtpauthUri(admin.username, secret), { width: 240, margin: 2 });
 
-        // QR 코드를 Data URL(Base64 png)로 생성
-        const qrCodeUrl = await QRCode.toDataURL(otpauthUri, {
-            width: 240,
-            margin: 2,
-        });
-
-        // 2FA 확인 단계 전 임시 키로 저장
-        await prisma.admin.update({
-            where: { id: admin.id },
-            data: {
-                two_factor_temp: secret
-            }
-        });
+        // 새 코드를 확인하기 전까지는 임시 키로만 저장
+        await prisma.admin.update({ where: { id: admin.id }, data: { two_factor_temp: secret } });
 
         return NextResponse.json({ success: true, secret, qrCodeUrl });
     } catch (error) {
         console.error('Setup 2FA error:', error);
-        return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
+        return NextResponse.json({ success: false, error: '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.' }, { status: 500 });
     }
 }

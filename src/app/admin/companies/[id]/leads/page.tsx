@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { notFound } from 'next/navigation';
 import { getLinkPageLeads } from '@/actions/link-page-lead-actions';
 import { LEAD_RETENTION_DAYS } from '@/lib/link-page-lead';
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function OrgLeadsPage({ params }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
     const data = Number.isInteger(Number(id)) ? await getLinkPageLeads(Number(id)) : null;
     if (!data) notFound();

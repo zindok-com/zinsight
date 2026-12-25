@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
@@ -14,6 +15,7 @@ interface PageProps {
 
 /** 진사이트 카드(/companies/[slug]/links) 편집: 링크 순서·노출·형태, 디자인 테마 */
 export default async function OrgCardPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const [{ id: paramId }, { section }] = await Promise.all([params, searchParams]);
     const id = Number(paramId);
     if (!Number.isInteger(id)) notFound();

@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ImportButton } from './import-button';
@@ -12,6 +13,7 @@ import { ClipboardList } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export default async function CompaniesPage() {
+    await requireAdminPage();
   const [companies, regions, invites] = await Promise.all([
     prisma.organization.findMany({
       include: {

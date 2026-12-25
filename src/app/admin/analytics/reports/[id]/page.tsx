@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getAnalyticsReportById } from '@/actions/admin/analytics-actions';
 import { notFound } from 'next/navigation';
 import { ReportSnapshotViewer } from './ReportSnapshotViewer';
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default async function AnalyticsReportDetailPage({ params }: Props) {
+    await requireAdminPage();
     const { id } = await params;
     const numericId = Number(id);
     if (!Number.isFinite(numericId)) notFound();

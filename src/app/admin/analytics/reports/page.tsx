@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getAnalyticsReports } from '@/actions/admin/analytics-actions';
 import Link from 'next/link';
 
@@ -23,6 +24,7 @@ const PERIOD_LABEL: Record<number, string> = {
 };
 
 export default async function AnalyticsReportsPage() {
+    await requireAdminPage();
     const reports = await getAnalyticsReports({ limit: 100 });
 
     return (

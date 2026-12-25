@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -228,6 +229,7 @@ function SplitBar({ rows, rename }: { rows: CombinedNamedRow[]; rename: Record<s
 }
 
 export default async function OrgCombinedReportPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
     const { period: periodParam } = await searchParams;
     const period = parsePeriod(periodParam);

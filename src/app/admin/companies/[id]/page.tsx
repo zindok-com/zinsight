@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { ACTIVE_CHANNELS } from '@/lib/org-channel-store';
 import { notFound } from 'next/navigation';
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function CompanyDetailPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const [{ id: paramId }, { section }] = await Promise.all([params, searchParams]);
     const id = Number(paramId);
 

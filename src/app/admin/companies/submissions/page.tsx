@@ -1,4 +1,5 @@
-﻿import { getOrganizationSubmissions } from '@/actions/company-actions';
+﻿import { requireAdminPage } from '@/lib/admin-auth';
+import { getOrganizationSubmissions } from '@/actions/company-actions';
 import { SubmissionsClient } from './SubmissionsClient';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 export const dynamic = 'force-dynamic';
 
 export default async function SubmissionsPage() {
+    await requireAdminPage();
     const submissions = await getOrganizationSubmissions();
 
     return (

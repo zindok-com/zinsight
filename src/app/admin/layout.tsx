@@ -3,6 +3,7 @@ import { Sidebar } from '@/components/layout/sidebar';
 import { ConfirmDialogProvider } from '@/components/ui/confirm-dialog';
 import { NavProgress } from '@/components/admin/NavProgress';
 import { prisma } from '@/lib/db';
+import { requireAdminPage } from '@/lib/admin-auth';
 
 export const metadata = {
     // 루트 template('%s | 진사이트')이 겹치지 않도록 absolute로 고정하고 하위 페이지용 template을 별도 지정
@@ -17,6 +18,7 @@ export const metadata = {
 };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+    await requireAdminPage({ allowSetup: true });
     const pendingSubmissionsCount = await prisma.organizationSubmission
         .count({ where: { status: 'PENDING' } })
         .catch(() => 0);

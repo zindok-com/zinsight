@@ -6,9 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { ShieldCheck, ShieldAlert, Key, Copy, Check, RefreshCw } from 'lucide-react';
+import { useConfirm } from '@/components/ui/confirm-dialog';
 import { PasskeySettings } from './PasskeySettings';
 
 export function SecuritySettings() {
+    const confirm = useConfirm();
+    // OTP 등록 전의 제한 세션: 등록을 마쳐야 다른 메뉴를 쓸 수 있음
+    const [setupRequired, setSetupRequired] = useState(false);
     const [enabled, setEnabled] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(false);
@@ -20,9 +24,9 @@ export function SecuritySettings() {
     const [secret, setSecret] = useState('');
     const [otpCode, setOtpCode] = useState('');
 
-    // 2FA 해제 세션 상태
-    const [showDisable, setShowDisable] = useState(false);
-    const [disableOtpCode, setDisableOtpCode] = useState('');
+    // OTP 변경 전 현재 코드 확인
+    const [showChange, setShowChange] = useState(false);
+    const [currentOtpCode, setCurrentOtpCode] = useState('');
 
     // 신규 관리자 추가 상태
     const [newUsername, setNewUsername] = useState('');
@@ -40,6 +44,7 @@ export function SecuritySettings() {
             const data = await res.json();
             if (res.ok) {
                 setEnabled(data.enabled);
+                setSetupRequired(Boolean(data.setupRequired));
             } else {
                 toast.error("2FA 상태를 가져오는데 실패했습니다.");
             }
@@ -51,20 +56,25 @@ export function SecuritySettings() {
         }
     };
 
-    const handleStartSetup = async () => {
+    const handleStartSetup = async (currentCode?: string) => {
         setActionLoading(true);
         try {
-            const res = await fetch('/api/auth/setup-2fa', { method: 'POST' });
+            const res = await fetch('/api/auth/setup-2fa', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: currentCode }),
+            });
             const data = await res.json();
             if (res.ok) {
                 setQrCodeUrl(data.qrCodeUrl);
                 setSecret(data.secret);
                 setShowSetup(true);
-                setShowDisable(false);
+                setShowChange(false);
+                setCurrentOtpCode('');
                 setOtpCode('');
-                toast.success("2FA 발급 성공. 비밀키와 QR 코드를 스캔하세요.");
+                toast.success('OTP 앱에서 QR 코드를 스캔해 주세요.');
             } else {
-                toast.error(data.error || "2FA 설정 초기화에 실패했습니다.");
+                toast.error(data.error || 'OTP 등록을 시작하지 못했습니다.');
             }
         } catch (error) {
             console.error(error);
@@ -90,7 +100,7 @@ export function SecuritySettings() {
             });
             const data = await res.json();
             if (res.ok) {
-                toast.success("2차 인증(2FA)이 성공적으로 활성화되었습니다.");
+                toast.success(setupRequired ? 'OTP를 등록했습니다. 이제 모든 메뉴를 쓸 수 있습니다.' : 'OTP를 등록했습니다. 다른 기기는 모두 로그아웃됩니다.');
                 setShowSetup(false);
                 setEnabled(true);
                 setSecret('');
@@ -108,33 +118,26 @@ export function SecuritySettings() {
         }
     };
 
-    const handleDisable2fa = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!disableOtpCode || disableOtpCode.length !== 6) {
-            toast.error("본인 확인을 위해 6자리 OTP 코드를 입력하세요.");
-            return;
-        }
-
+    const handleLogoutOthers = async () => {
+        const ok = await confirm({
+            title: '다른 기기에서 모두 로그아웃',
+            description: '이 기기를 뺀 모든 기기의 로그인이 끊깁니다.',
+            confirmText: '모두 로그아웃',
+        });
+        if (!ok) return;
         setActionLoading(true);
         try {
-            const res = await fetch('/api/auth/disable-2fa', {
+            const res = await fetch('/api/auth/logout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ code: disableOtpCode }),
+                body: JSON.stringify({ all: true }),
             });
             const data = await res.json();
-            if (res.ok) {
-                toast.success("2차 인증(2FA)이 정상적으로 해제되었습니다.");
-                setShowDisable(false);
-                setEnabled(false);
-                setDisableOtpCode('');
-                fetchStatus();
-            } else {
-                toast.error(data.error || "OTP 코드가 올바르지 않습니다.");
-            }
+            if (res.ok) toast.success('다른 기기에서 모두 로그아웃했습니다.');
+            else toast.error(data.error || '처리하지 못했습니다.');
         } catch (error) {
             console.error(error);
-            toast.error("통신 에러가 발생했습니다.");
+            toast.error('연결에 문제가 있습니다. 다시 시도해 주세요.');
         } finally {
             setActionLoading(false);
         }
@@ -203,6 +206,12 @@ export function SecuritySettings() {
                 </div>
             </div>
 
+            {setupRequired && (
+                <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-sm" role="status">
+                    <strong>OTP를 등록해 주세요.</strong> 등록을 마치면 다른 메뉴를 쓸 수 있습니다.
+                </div>
+            )}
+
             {/* 1. 2FA 상태 정보 카드 */}
             <Card className="shadow-md">
                 <CardHeader>
@@ -239,7 +248,7 @@ export function SecuritySettings() {
                 <CardFooter className="bg-slate-50 px-6 py-4 flex gap-3 rounded-b-lg">
                     {!enabled ? (
                         <Button 
-                            onClick={handleStartSetup} 
+                            onClick={() => handleStartSetup()}
                             disabled={actionLoading}
                             className="bg-blue-600 hover:bg-blue-700 font-semibold"
                         >
@@ -248,45 +257,47 @@ export function SecuritySettings() {
                     ) : (
                         <Button 
                             onClick={() => {
-                                setShowDisable(!showDisable);
+                                setShowChange(!showChange);
                                 setShowSetup(false);
-                                setDisableOtpCode('');
+                                setCurrentOtpCode('');
                             }}
-                            variant="destructive"
+                            variant="outline"
                             disabled={actionLoading}
                             className="font-semibold"
                         >
-                            {showDisable ? '취소' : '2차 인증 해제하기'}
+                            {showChange ? '취소' : 'OTP 기기 변경'}
                         </Button>
                     )}
                 </CardFooter>
             </Card>
 
-            {/* 2. 2FA 비활성화 폼 */}
-            {showDisable && (
-                <Card className="border-red-200 shadow-md">
-                    <CardHeader className="bg-red-50/50">
-                        <CardTitle className="text-red-800 text-lg">2차 인증 해제</CardTitle>
-                        <CardDescription>안전을 위해 현재 Google Authenticator 앱에 표시된 6자리 번호를 입력해야 해제할 수 있습니다.</CardDescription>
+            {/* 2. OTP 변경: 현재 코드 확인 */}
+            {showChange && (
+                <Card className="shadow-md">
+                    <CardHeader>
+                        <CardTitle className="text-lg">OTP 기기 변경</CardTitle>
+                        <CardDescription>지금 쓰는 OTP 앱의 6자리 번호를 확인한 뒤 새 QR 코드를 보여 드립니다.</CardDescription>
                     </CardHeader>
-                    <form onSubmit={handleDisable2fa}>
+                    <form onSubmit={(e) => { e.preventDefault(); handleStartSetup(currentOtpCode); }}>
                         <CardContent className="pt-6">
                             <div className="flex flex-col gap-3 max-w-sm">
-                                <label className="text-sm font-semibold text-slate-700">OTP 인증 코드</label>
+                                <label htmlFor="current-otp" className="text-sm font-semibold text-slate-700">현재 OTP 코드</label>
                                 <Input
                                     type="text"
                                     maxLength={6}
+                                    id="current-otp"
+                                    inputMode="numeric"
                                     placeholder="6자리 숫자"
-                                    value={disableOtpCode}
-                                    onChange={(e) => setDisableOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
+                                    value={currentOtpCode}
+                                    onChange={(e) => setCurrentOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
                                     className="text-lg font-bold tracking-widest text-center max-w-[200px]"
                                     required
                                 />
                             </div>
                         </CardContent>
                         <CardFooter className="bg-slate-50 py-3">
-                            <Button type="submit" variant="destructive" disabled={actionLoading}>
-                                {actionLoading ? '처리 중...' : '확인 및 해제'}
+                            <Button type="submit" disabled={actionLoading || currentOtpCode.length !== 6}>
+                                {actionLoading ? '확인 중...' : '확인'}
                             </Button>
                         </CardFooter>
                     </form>
@@ -311,7 +322,7 @@ export function SecuritySettings() {
                                 ⚠️ 2차 인증(2FA) 등록 안내
                             </h4>
                             <p className="text-xs leading-relaxed font-medium">
-                                진사이트 관리자 기능은 개별 ID/PW를 사용하는 독립적인 관리자 계정 체계로 운영됩니다. 본인의 보안을 강화하고 다른 관리자를 추가하기 위해 2차 인증을 필수로 설정하는 것을 권장합니다.
+                                진사이트 관리자 기능은 개별 ID/PW를 사용하는 독립적인 관리자 계정 체계로 운영됩니다. 모든 관리자는 OTP를 등록해야 관리자 메뉴를 쓸 수 있습니다.
                             </p>
                             <p className="text-xs leading-relaxed text-slate-500 italic">
                                 * 비밀키는 한 번만 조회되므로, OTP 앱(Google Authenticator 등)에 등록을 완료한 후 아래 코드를 넣어 검증해주세요.
@@ -382,8 +393,23 @@ export function SecuritySettings() {
                 </Card>
             )}
 
+            {!setupRequired && (
+            <>
             {/* 지정 기기 로그인 (패스키) */}
-            <PasskeySettings />
+            <PasskeySettings key={String(enabled)} />
+
+            {/* 로그인된 기기 정리 */}
+            <Card className="shadow-md border-slate-200">
+                <CardHeader>
+                    <CardTitle className="text-xl font-bold">로그인된 기기</CardTitle>
+                    <CardDescription>기기를 잃어버렸거나 공용 PC에서 로그아웃하지 않았다면 다른 기기의 로그인을 모두 끊어 주세요.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button type="button" variant="outline" onClick={handleLogoutOthers} disabled={actionLoading} className="font-semibold">
+                        다른 기기에서 모두 로그아웃
+                    </Button>
+                </CardContent>
+            </Card>
 
             {/* 4. 관리자 계정 추가 카드 */}
             <Card className="shadow-md border-slate-200">
@@ -420,7 +446,9 @@ export function SecuritySettings() {
                                 <label className="text-xs font-semibold text-slate-600">새 비밀번호 (Password)</label>
                                 <Input
                                     type="password"
-                                    placeholder="Password"
+                                    placeholder="12자 이상"
+                                    minLength={12}
+                                    autoComplete="new-password"
                                     value={newPassword}
                                     onChange={(e) => setNewPassword(e.target.value)}
                                     required
@@ -451,6 +479,8 @@ export function SecuritySettings() {
                     )}
                 </CardContent>
             </Card>
+            </>
+            )}
         </div>
     );
 }

@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function ArticleAnalyticsPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
     const { period } = await searchParams;
 

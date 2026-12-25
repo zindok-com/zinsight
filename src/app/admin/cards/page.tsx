@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requireAdminPage } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
 import { CARD_THEME_INFO, toCardTheme } from '@/lib/card-theme';
 import { CardsAdminClient } from './CardsAdminClient';
@@ -11,7 +11,7 @@ const VIEW_DAYS = 30;
 
 /** 진사이트 카드 관리: 카드 등록·공개, 명함·SNS용 QR 연결 */
 export default async function CardsAdminPage({ searchParams }: { searchParams: Promise<{ section?: string }> }) {
-    await requireAdmin();
+    await requireAdminPage();
     const { section } = await searchParams;
     // 집계 날짜는 KST 일자를 UTC 자정으로 저장한다. 오늘을 포함한 최근 30일
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());

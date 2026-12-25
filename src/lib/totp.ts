@@ -81,13 +81,13 @@ export function generateHOTP(secretBuffer: Buffer, counter: number): string {
 }
 
 /**
- * Verifies a TOTP token against a base32 secret, allowing clock drift (Window = 1).
+ * TOTP 코드가 맞으면 그 코드의 시간 구간(30초 단위 번호), 틀리면 null. 앞뒤 1구간의 시계 오차 허용
  */
-export function verifyTOTP(token: string, secret: string): boolean {
+export function matchTOTPStep(token: string, secret: string): number | null {
     try {
         const cleanToken = token.replace(/\s+/g, '');
         if (!/^\d{6}$/.test(cleanToken)) {
-            return false;
+            return null;
         }
 
         const secretBuffer = decodeBase32(secret);
@@ -98,13 +98,13 @@ export function verifyTOTP(token: string, secret: string): boolean {
         for (let i = -1; i <= 1; i++) {
             const calculated = generateHOTP(secretBuffer, currentCounter + i);
             if (calculated === cleanToken) {
-                return true;
+                return currentCounter + i;
             }
         }
     } catch (err) {
         console.error('TOTP verification error:', err);
     }
-    return false;
+    return null;
 }
 
 /**

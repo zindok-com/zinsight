@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { notFound } from 'next/navigation';
 import { getOrgAnalyticsSummary } from '@/actions/admin/analytics-actions';
 import { OrgAnalyticsClient } from './OrgAnalyticsClient';
@@ -10,6 +11,7 @@ interface PageProps {
 }
 
 export default async function OrgAnalyticsPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
     const { period } = await searchParams;
 

@@ -227,11 +227,23 @@ model Admin {
   two_factor_enabled Boolean        @default(false)
   two_factor_secret  String?        @db.VarChar(100)
   two_factor_temp    String?        @db.VarChar(100)
+  two_factor_last_step Int? // 마지막으로 쓴 OTP 시간 구간 (같은 코드 재사용 방지)
+  session_version    Int            @default(0) // 올리면 발급된 로그인 쿠키가 모두 무효가 됨
   created_at         DateTime       @default(now())
   updated_at         DateTime       @updatedAt
   passkeys           AdminPasskey[]
 
   @@map("admins")
+}
+
+// 로그인·OTP 시도 횟수 (서버 인스턴스 공용). 키는 IP·아이디의 HMAC
+model AuthRateLimit {
+  key_hash String   @id @db.Char(64)
+  count    Int
+  reset_at DateTime
+
+  @@index([reset_at])
+  @@map("auth_rate_limits")
 }
 
 // 관리자 패스키 (지정 기기 생체인증 로그인). 관리자 보안 설정에서 등록·삭제

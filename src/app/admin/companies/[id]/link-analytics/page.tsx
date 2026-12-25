@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MessageSquare, NotebookPen } from 'lucide-react';
@@ -54,6 +55,7 @@ function Delta({ current, previous }: { current: number; previous: number }) {
 }
 
 export default async function LinkAnalyticsPage({ params, searchParams }: PageProps) {
+    await requireAdminPage();
     const { id } = await params;
     const sp = await searchParams;
     const range = resolveRange(sp.period, sp.from, sp.to);

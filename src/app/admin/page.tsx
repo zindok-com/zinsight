@@ -1,3 +1,4 @@
+import { requireAdminPage } from '@/lib/admin-auth';
 import { getDashboardStats } from "@/actions/dashboard-actions";
 import { getDashboardAnalytics } from "@/actions/admin/analytics-actions";
 import { formatMagazineDate } from "@/lib/magazine-date";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
+    await requireAdminPage();
     const [stats, analytics] = await Promise.all([
         getDashboardStats(),
         getDashboardAnalytics(7),

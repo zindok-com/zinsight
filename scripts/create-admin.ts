@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { prisma } from '../src/lib/db';
-import { hashPassword } from '../src/lib/password';
+import { hashPassword, passwordProblem } from '../src/lib/password';
 
 async function main() {
     const args = process.argv.slice(2);
@@ -9,6 +9,12 @@ async function main() {
 
     if (!username || !password) {
         console.error('❌ Usage: npx ts-node scripts/create-admin.ts <username> <password>');
+        process.exit(1);
+    }
+
+    const problem = passwordProblem(password, username);
+    if (problem) {
+        console.error(`❌ ${problem}`);
         process.exit(1);
     }
 
@@ -24,6 +30,8 @@ async function main() {
             where: { username },
             update: {
                 password_hash: passwordHash,
+                // 비밀번호를 바꾸면 기존 로그인을 모두 끊음
+                session_version: { increment: 1 },
             },
             create: {
                 username,
