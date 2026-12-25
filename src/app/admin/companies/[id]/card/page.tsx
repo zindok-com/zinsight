@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { countUnreadLinkPageLeads } from '@/actions/link-page-lead-actions';
@@ -17,7 +18,7 @@ export default async function OrgCardPage({ params, searchParams }: PageProps) {
     const id = Number(paramId);
     if (!Number.isInteger(id)) notFound();
     const [org, unreadLeads] = await Promise.all([
-        prisma.organization.findUnique({ where: { id }, select: { id: true, company_name: true, slug: true, is_featured: true, region: { select: { name: true } } } }),
+        prisma.organization.findUnique({ where: { id }, select: { id: true, company_name: true, slug: true, is_featured: true, card_registered_at: true, card_enabled: true, region: { select: { name: true } } } }),
         countUnreadLinkPageLeads(id),
     ]);
     if (!org) notFound();
@@ -29,6 +30,14 @@ export default async function OrgCardPage({ params, searchParams }: PageProps) {
                 active="card"
                 unreadLeads={unreadLeads}
             />
+            {!org.card_enabled && (
+                <p className="max-w-5xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+                    {org.card_registered_at ? '비공개 카드입니다. 편집한 내용은 공개한 뒤에 보입니다.' : '카드를 등록하지 않은 회사입니다. 편집은 할 수 있지만 카드는 열리지 않습니다.'}{' '}
+                    <Link href="/admin/cards" className="font-semibold underline underline-offset-2">
+                        진사이트 카드 관리
+                    </Link>
+                </p>
+            )}
             <CardEditClient organizationId={id} slug={org.slug || ''} initialSection={section} />
         </div>
     );

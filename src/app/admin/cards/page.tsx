@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: '진사이트 카드 관리' };
 
 const VIEW_DAYS = 30;
 
-/** 진사이트 카드 관리: 회사별 카드 공개 여부, 명함·SNS용 QR 연결 */
+/** 진사이트 카드 관리: 카드 등록·공개, 명함·SNS용 QR 연결 */
 export default async function CardsAdminPage({ searchParams }: { searchParams: Promise<{ section?: string }> }) {
     await requireAdmin();
     const { section } = await searchParams;
@@ -18,11 +18,12 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
     const since = new Date(Date.parse(`${today}T00:00:00.000Z`) - (VIEW_DAYS - 1) * 86_400_000);
     const [orgs, views] = await Promise.all([
         prisma.organization.findMany({
-            orderBy: [{ card_enabled: 'desc' }, { company_name: 'asc' }],
+            orderBy: { company_name: 'asc' },
             select: {
                 id: true,
                 company_name: true,
                 slug: true,
+                card_registered_at: true,
                 card_enabled: true,
                 card_theme: true,
                 qrLinks: { where: { is_active: true, mode: 'links' }, select: { code: true } },
@@ -39,6 +40,7 @@ export default async function CardsAdminPage({ searchParams }: { searchParams: P
                 id: o.id,
                 name: o.company_name,
                 path: `/companies/${encodeURIComponent(o.slug || String(o.id))}/links/preview`,
+                registeredAt: o.card_registered_at?.toISOString() ?? null,
                 enabled: o.card_enabled,
                 theme: CARD_THEME_INFO[toCardTheme(o.card_theme)].label,
                 qrCodes: o.qrLinks.map((q) => q.code),

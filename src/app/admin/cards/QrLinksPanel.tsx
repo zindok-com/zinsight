@@ -311,7 +311,7 @@ function QrLinkCard({
                             ))}
                         </select>
                         {row.mode === 'links' && !row.organization.card_enabled && (
-                            <p className="text-[11px] text-amber-700">이 회사 카드가 비공개라 지금은 기업 프로필로 이동합니다.</p>
+                            <p className="text-[11px] text-amber-700">이 회사 카드가 공개 상태가 아니라 지금은 기업 프로필로 이동합니다.</p>
                         )}
                         {row.mode === 'video-first' && !row.organization.video_url && (
                             <p className="text-[11px] text-amber-600">영상이 등록되지 않아 일반 프로필로 표시됩니다.</p>
