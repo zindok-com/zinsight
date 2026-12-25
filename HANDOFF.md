@@ -1,10 +1,14 @@
 # HANDOFF — zinsight
-갱신: 2026-12-25 10:45 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-25 11:21 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 진사이트 카드 테마를 기업별로 적용할 수 있게 다듬고, 조직 관리 화면을 쓰기 쉽게 정리한다. (이어서) 통합 리포트 대외 제출 수준 정리, AEO 측정 폴더(workspace/aeo-check)와 데이터 연결.
 
 ## 현재 상태
+- 완료·push 전: 관리자 로그인·세션 강화 — 로그아웃, 다른 기기 모두 로그아웃, OTP 등록 필수, 시도 제한 DB 집계(auth_rate_limits), 마이그레이션 20261225140000(개발 DB 적용됨)
+  - 세션 확인은 src/lib/admin-auth.ts: 액션은 requireAdmin, 화면은 requireAdminPage. 새 관리자 화면에도 넣을 것
+  - 배포하면 모든 관리자가 한 번 다시 로그인. OTP를 잃어버리면 scripts/reset-2fa.ts
+- 문구 점검 목록: docs/copy-audit-2026-12-25.md (커밋 안 함, 반영 전)
 - 완료: 진사이트 카드 등록 방식 (e9a0b07, 6c3d94c, dee5dfb) — 'QR 연결 관리'를 '진사이트 카드 관리'(/admin/cards)로 개편. 등록한 회사만 목록에 나오고 비공개로 시작, 공개해야 /companies/{slug}/links가 열림
   - 미등록·비공개면 카드 주소와 카드용 QR(/go)이 기업 프로필로 임시 이동. 관리자는 /links/preview에서 미리보기 (theme 값 없이 열면 저장된 설정)
   - companies에 card_registered_at·card_enabled 추가. 배포 때 ittech·zindok 2곳만 등록·공개로 시작(마이그레이션 20261225130000)
