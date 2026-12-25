@@ -55,3 +55,19 @@ export async function getConsultingRequests() {
         return [];
     }
 }
+
+export async function updateConsultingRequestStatus(id: number, status: 'PENDING' | 'COMPLETED') {
+    await requireAdmin();
+    if (!Number.isInteger(id) || (status !== 'PENDING' && status !== 'COMPLETED')) {
+        return { success: false as const, error: '입력값이 올바르지 않습니다.' };
+    }
+    try {
+        await prisma.consultingRequest.update({ where: { id }, data: { status } });
+        revalidatePath('/admin');
+        revalidatePath('/admin/magazine/requests');
+        return { success: true as const };
+    } catch (error) {
+        console.error('Failed to update consulting request:', error);
+        return { success: false as const, error: '상태를 바꾸지 못했습니다.' };
+    }
+}

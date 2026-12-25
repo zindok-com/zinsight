@@ -136,7 +136,7 @@
 }
 
 /*
- * 메인 '이렇게 작동합니다' 모션 (AiCitationCases.tsx HowItWorks, RevealOnView.tsx)
+ * 소개 페이지 '이렇게 작동합니다' 모션 (AiCitationCases.tsx HowItWorks, RevealOnView.tsx)
  * 서버 HTML은 최종 화면 그대로. 스크립트가 화면 밖일 때만 data-reveal="armed"로 숨기고,
  * 화면에 들어오면 "play"로 한 번 재생. 움직임 줄이기 사용자는 armed 자체를 하지 않음
  */

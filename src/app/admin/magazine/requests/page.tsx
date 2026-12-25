@@ -11,7 +11,7 @@ export default async function ReportRequestsPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-3xl font-bold tracking-tight">리포트 신청 관리</h1>
+                <h1 className="text-3xl font-bold tracking-tight">리포트 신청 목록</h1>
                 <p className="text-muted-foreground">사용자들이 신청한 AEO 노출 지수 진단 리포트 목록을 확인합니다.</p>
             </div>
 

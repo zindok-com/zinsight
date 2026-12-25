@@ -19,7 +19,7 @@ export default async function SubmissionsPage() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight">조직 등록 신청 목록</h1>
+                    <h1 className="text-2xl font-bold tracking-tight">기관 등록 신청</h1>
                     <p className="text-sm text-muted-foreground mt-0.5">
                         고객이 제출한 조직 정보를 검토하고 승인 또는 반려합니다.
                     </p>

@@ -372,7 +372,8 @@ export function MagazineForm({
 
     // ── 이탈 방지(뒤로가기 방지) 및 로컬스토리지 자동 임시저장(Auto-draft) 시스템 ──
     const [isDirty, setIsDirty] = useState(false);
-    const isInitialMount = useRef(true);
+    // 처음 열었을 때의 내용. 실제로 달라졌을 때만 이탈 경고·자동 보관을 켠다
+    const initialSnapshot = useRef<string | null>(null);
     const draftKey = post ? `zinsight_draft_edit_${post.id}` : 'zinsight_draft_new';
     const [lastSavedTime, setLastSavedTime] = useState<string | null>(null);
     const [hasRestorableDraft, setHasRestorableDraft] = useState(false);
@@ -380,11 +381,9 @@ export function MagazineForm({
 
     // 폼 내용 수정 감지 (isDirty)
     useEffect(() => {
-        if (isInitialMount.current) {
-            isInitialMount.current = false;
-            return;
-        }
-        setIsDirty(true);
+        const snapshot = JSON.stringify([formData, selectedOrganizations]);
+        initialSnapshot.current ??= snapshot;
+        setIsDirty(snapshot !== initialSnapshot.current);
     }, [formData, selectedOrganizations]);
 
     // 1. 브라우저 탭 닫기 / 새로고침 방지
@@ -427,6 +426,11 @@ export function MagazineForm({
             const saved = localStorage.getItem(draftKey);
             if (saved) {
                 const parsed = JSON.parse(saved);
+                if (JSON.stringify([parsed.formData, parsed.selectedOrganizations]) === initialSnapshot.current) {
+                    // 저장된 내용과 같은 보관본은 복구할 것이 없으므로 지운다
+                    localStorage.removeItem(draftKey);
+                    return;
+                }
                 if (parsed.savedAt && (parsed.formData?.title || parsed.formData?.lead || parsed.formData?.bodies?.[0]?.content)) {
                     setHasRestorableDraft(true);
                     const d = new Date(parsed.savedAt);
@@ -613,6 +617,28 @@ export function MagazineForm({
         handleSubmit(e, 'PUBLISHED');
     };
 
+    // 공개 중인 기사를 임시저장하면 초안으로 바뀌어 사이트에서 내려가므로 먼저 확인
+    const handleDraftClick = async () => {
+        if (post?.status === 'PUBLISHED' && !(await confirm({
+            title: '공개 중인 기사를 초안으로 바꿀까요?',
+            description: '임시저장하면 이 기사가 사이트에서 내려가고 발행일이 초기화됩니다. 공개를 유지하려면 ‘수정 완료’를 누르세요.',
+            confirmText: '초안으로 저장',
+            variant: 'destructive',
+        }))) return;
+        handleSubmit(undefined, 'DRAFT');
+    };
+
+    const handleCancel = async () => {
+        if (isDirty && !(await confirm({
+            title: '작성 취소 확인',
+            description: '작성 중인 내용이 저장되지 않았습니다. 정말 취소하고 나가시겠습니까?',
+            confirmText: '나가기',
+            variant: 'destructive',
+        }))) return;
+        setIsDirty(false);
+        router.push('/admin/magazine');
+    };
+
     // 우측 미리보기 패널 — 300ms 디바운스로 업데이트
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -757,7 +783,7 @@ export function MagazineForm({
                         onClick={() => setActiveTab('edit')}
                     >
                         <Edit3 className="w-4 h-4" />
-                        에디터 (Edit)
+                        에디터
                     </button>
                     <button
                         type="button"
@@ -769,7 +795,7 @@ export function MagazineForm({
                         onClick={() => setActiveTab('preview')}
                     >
                         <Eye className="w-4 h-4" />
-                        미리보기 (Preview)
+                        미리보기
                     </button>
                 </div>
 
@@ -780,6 +806,10 @@ export function MagazineForm({
                             {post.status === 'PUBLISHED' ? (
                                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                     ● 발행됨
+                                </span>
+                            ) : post.status === 'HIDDEN' ? (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+                                    숨김
                                 </span>
                             ) : (
                                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
@@ -794,12 +824,23 @@ export function MagazineForm({
                             {lastSavedTime} 자동 보관
                         </span>
                     )}
+                    {/* 저장 버튼: PC는 상단, 휴대폰·태블릿은 하단 고정 막대에 한 번만 둔다 */}
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="hidden lg:inline-flex h-9 px-3 text-xs text-slate-600"
+                        onClick={handleCancel}
+                        disabled={isPending}
+                    >
+                        취소
+                    </Button>
                     <Button
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-9 px-4 bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300 font-semibold text-xs"
-                        onClick={(e) => handleSubmit(e, 'DRAFT')}
+                        className="hidden lg:inline-flex h-9 px-4 bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300 font-semibold text-xs"
+                        onClick={handleDraftClick}
                         disabled={isPending}
                     >
                         임시저장
@@ -807,7 +848,7 @@ export function MagazineForm({
                     <Button
                         type="button"
                         size="sm"
-                        className={`h-9 px-5 font-semibold text-xs shadow-xs transition-all ${
+                        className={`hidden lg:inline-flex h-9 px-5 font-semibold text-xs shadow-xs transition-all ${
                             canPublish
                                 ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
                                 : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
@@ -867,7 +908,9 @@ export function MagazineForm({
                             </h3>
                             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                                 <div className="space-y-2">
-                                    <Label htmlFor="category" className="text-xs font-semibold text-slate-600">카테고리</Label>
+                                    <div className="flex h-5 items-center">
+                                        <Label htmlFor="category" className="text-xs font-semibold text-slate-600">카테고리</Label>
+                                    </div>
                                     <Select
                                         value={formData.categoryId ? String(formData.categoryId) : ''}
                                         onValueChange={(val) => {
@@ -890,7 +933,7 @@ export function MagazineForm({
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="flex items-center justify-between">
+                                    <div className="flex h-5 items-center justify-between">
                                         <Label htmlFor="regionSelect" className="text-xs font-semibold text-slate-600">연계 지역</Label>
                                         {isLocal ? (
                                             <span className="text-[10px] text-emerald-600 font-bold">로컬 필수 권장</span>
@@ -923,7 +966,9 @@ export function MagazineForm({
                                     )}
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="authorSelect" className="text-xs font-semibold text-slate-600">작성자(발행자)</Label>
+                                    <div className="flex h-5 items-center">
+                                        <Label htmlFor="authorSelect" className="text-xs font-semibold text-slate-600">작성자(발행자)</Label>
+                                    </div>
                                     <Select
                                         value={formData.authorId ? String(formData.authorId) : 'default'}
                                         onValueChange={(val) => {
@@ -1574,8 +1619,8 @@ export function MagazineForm({
                     />
                 )}
 
-                {/* Form Buttons — 모바일: sticky 하단 고정 / lg: 카드 하단 고정(flex-shrink-0) */}
-                <div className="sticky bottom-0 z-30 flex justify-between items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 mt-6 bg-white/90 backdrop-blur-sm border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] -mx-4 sm:-mx-6 lg:static lg:shrink-0 lg:!mt-0 lg:-mb-6 lg:py-3 lg:bg-white lg:backdrop-blur-none">
+                {/* Form Buttons — 모바일·태블릿 하단 고정 (lg 이상은 상단 버튼 사용) */}
+                <div className="sticky bottom-0 z-30 flex justify-between items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 mt-6 bg-white/90 backdrop-blur-sm border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] -mx-4 sm:-mx-6 lg:hidden">
                     <p className="text-xs text-slate-400 hidden sm:block">
                         {post ? '기존 포스트를 수정합니다.' : '새 매거진 포스트를 발행합니다.'}
                     </p>
@@ -1607,19 +1652,7 @@ export function MagazineForm({
                             type="button"
                             variant="outline"
                             className="h-11 px-4 sm:px-8 bg-white"
-                            onClick={async () => {
-                                if (isDirty) {
-                                    const confirmLeave = await confirm({
-                                        title: '작성 취소 확인',
-                                        description: '작성 중인 내용이 저장되지 않았습니다. 정말 취소하고 나가시겠습니까?',
-                                        confirmText: '나가기',
-                                        variant: 'destructive',
-                                    });
-                                    if (!confirmLeave) return;
-                                }
-                                setIsDirty(false);
-                                router.back();
-                            }}
+                            onClick={handleCancel}
                             disabled={isPending}
                         >
                             취소
@@ -1628,7 +1661,7 @@ export function MagazineForm({
                             type="button"
                             variant="outline"
                             className="h-11 px-4 sm:px-6 bg-amber-50 hover:bg-amber-100/80 text-amber-800 border-amber-300 font-semibold"
-                            onClick={(e) => handleSubmit(e, 'DRAFT')}
+                            onClick={handleDraftClick}
                             disabled={isPending}
                         >
                             임시저장

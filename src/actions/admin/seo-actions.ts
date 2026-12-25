@@ -40,27 +40,16 @@ export async function getSeoMonitoringOverview() {
         })),
     ]);
 
-    // 2. Naver Search Advisor / API 연동 상태
-    const naverClientId = process.env.NAVER_CLIENT_ID;
-    const naverClientSecret = process.env.NAVER_CLIENT_SECRET;
+    // 2. 네이버 서치어드바이저 안내 (공식 API 없음)
     const naverApiStatus = {
-        configured: Boolean(naverClientId && naverClientSecret),
-        status: naverClientId ? 'SEARCH_API_CONNECTED' : 'NOT_CONFIGURED',
-        note: '네이버 검색 API 연동 완료 (서치어드바이저는 공식 색인 API 미제공으로 웹마스터 수동 제출 관리)',
+        note: '네이버 서치어드바이저는 색인 현황을 가져오는 공식 API가 없습니다. 색인·수집 현황은 서치어드바이저에서 직접 확인하세요.',
     };
 
     // 3. DB 콘텐츠 통계 (매거진 포스트 & 기업 프로필 조직)
-    const [publishedPostsCount, structuredPostsCount, localPostsCount, organizationsCount] =
+    const [publishedPostsCount, localPostsCount, organizationsCount] =
         await Promise.all([
             prisma.magazinePost.count({
                 where: { status: 'PUBLISHED', deletedAt: null },
-            }),
-            prisma.magazinePost.count({
-                where: {
-                    status: 'PUBLISHED',
-                    deletedAt: null,
-                    structuredData: { not: null as any },
-                },
             }),
             prisma.magazinePost.count({
                 where: {
@@ -80,13 +69,8 @@ export async function getSeoMonitoringOverview() {
         },
         contentStats: {
             publishedPostsCount,
-            structuredPostsCount,
             localPostsCount,
             organizationsCount,
-            aeoCoverageRate:
-                publishedPostsCount > 0
-                    ? Math.round((structuredPostsCount / publishedPostsCount) * 100)
-                    : 100,
         },
     };
 }

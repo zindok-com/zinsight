@@ -142,7 +142,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                             : 'border-transparent text-slate-500 hover:text-slate-700'
                     }`}
                 >
-                    홈 화면 매거진 섹션
+                    홈 화면 톱·주요 기사
                 </button>
                 <button
                     onClick={() => setActiveTab('portal')}
@@ -173,12 +173,12 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                         <div className="flex items-center gap-3">
                             <Home className="w-5 h-5 text-indigo-600" />
                             <div>
-                                <h4 className="text-sm font-bold text-slate-800">홈 화면 캐러셀 현황</h4>
-                                <p className="text-xs text-slate-500">현재 홈 화면 매거진 미리보기 섹션에 노출되는 기사 수량입니다.</p>
+                                <h4 className="text-sm font-bold text-slate-800">홈 화면 톱·주요 기사 현황</h4>
+                                <p className="text-xs text-slate-500">지정한 기사 중 최신 5편이 톱기사 1편·주요 기사 4편으로 나오고, 나머지는 최신 기사에 나옵니다.</p>
                             </div>
                         </div>
                         <Badge className="bg-indigo-600 text-white text-sm py-1 px-3">
-                            지정됨: {activeHomeSectionPosts.length}건
+                            {activeHomeSectionPosts.length}건 지정
                         </Badge>
                     </div>
 

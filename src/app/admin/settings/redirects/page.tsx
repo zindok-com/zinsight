@@ -160,7 +160,7 @@ export default function RedirectsPage() {
                                                 <TableHead>이전 주소</TableHead>
                                                 <TableHead className="w-[30px]"></TableHead>
                                                 <TableHead>이동할 주소</TableHead>
-                                                <TableHead className="w-[80px]">구분</TableHead>
+                                                <TableHead className="w-[104px]">구분</TableHead>
                                                 <TableHead className="w-[50px] text-right"></TableHead>
                                             </TableRow>
                                         </TableHeader>
@@ -184,7 +184,7 @@ export default function RedirectsPage() {
                                                         </span>
                                                     </TableCell>
                                                     <TableCell>
-                                                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${row.permanent ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
+                                                        <span className={`whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full font-medium ${row.permanent ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                                                             {row.permanent ? '308 (영구)' : '307 (임시)'}
                                                         </span>
                                                     </TableCell>

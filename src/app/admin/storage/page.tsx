@@ -347,7 +347,7 @@ export default function StoragePage() {
     const kindTabs: KindTab[] = ['all', ...MEDIA_KINDS];
 
     return (
-        <div className="mx-auto w-full max-w-[1600px] space-y-6 p-4 sm:p-6">
+        <div className="mx-auto w-full max-w-[1600px] space-y-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight text-slate-900">미디어 보관함</h1>

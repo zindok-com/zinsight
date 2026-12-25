@@ -38,8 +38,8 @@ export function BasicSection({ form, patch, regions }: SectionProps & { regions:
                         />
                     </div>
                     <div className="space-y-1.5">
-                        <div className="flex items-center justify-between">
-                            <Label className="text-xs font-semibold">프로필 URL Slug</Label>
+                        <div className="flex h-6 items-center justify-between">
+                            <Label className="text-xs font-semibold">프로필 주소 (slug)</Label>
                             <span className="text-[10px] text-muted-foreground">영문/숫자/하이픈</span>
                         </div>
                         <Input

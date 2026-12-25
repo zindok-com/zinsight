@@ -42,6 +42,34 @@ function extractExternalLinks(htmlContent: string): string[] {
 }
 
 
+/**
+ * 등록 링크와 GA4 클릭수를 합친다. 끝 슬래시·호스트 대소문자만 다른 주소는 한 줄로 묶고,
+ * GA4에만 남은(삭제된) 링크도 이력으로 남긴다.
+ */
+function joinOutboundLinks(registered: string[], clicked: { url: string; domain: string; clicks: number }[]) {
+    const keyOf = (url: string) => {
+        try {
+            const u = new URL(url);
+            return `${u.protocol}//${u.host}${u.pathname.replace(/\/+$/, '')}${u.search}${u.hash}`;
+        } catch {
+            return url;
+        }
+    };
+    const table = new Map<string, { url: string; domain: string; clicks: number }>();
+    for (const url of registered) {
+        if (table.has(keyOf(url))) continue;
+        let domain = url;
+        try { domain = new URL(url).hostname.replace(/^www\./, ''); } catch { /* 주소 형식이 아니면 원문 표시 */ }
+        table.set(keyOf(url), { url, domain, clicks: 0 });
+    }
+    for (const row of clicked) {
+        const found = table.get(keyOf(row.url));
+        if (found) found.clicks += row.clicks;
+        else table.set(keyOf(row.url), { ...row });
+    }
+    return [...table.values()].sort((a, b) => b.clicks - a.clicks);
+}
+
 // ── 날짜 범위 헬퍼 ────────────────────────────────────────────────
 function buildDateRange(periodDays: number | 'all'): DateRange {
     const end = new Date();
@@ -84,7 +112,7 @@ export async function getDashboardAnalytics(periodDays: number = 7) {
                 totalDau: ga4Data.summary.totalDau,
                 totalImpressions: totalSessions,
                 totalViews,
-                avgCtr: totalSessions > 0 ? Math.round((totalViews / totalSessions) * 100) : 0,
+                viewsPerSession: totalSessions > 0 ? Math.round((totalViews / totalSessions) * 10) / 10 : 0,
             },
         };
     }
@@ -92,7 +120,7 @@ export async function getDashboardAnalytics(periodDays: number = 7) {
     return {
         dauData: [],
         performanceData: [],
-        summary: { totalDau: 0, totalImpressions: 0, totalViews: 0, avgCtr: 0 },
+        summary: { totalDau: 0, totalImpressions: 0, totalViews: 0, viewsPerSession: 0 },
     };
 }
 
@@ -119,10 +147,14 @@ export async function getPostsWithAnalytics() {
         },
         orderBy: { createdAt: 'desc' },
     });
-    return posts.map((post) => ({
-        ...post,
-        authorName: post.author?.name || post.authorName,
-    }));
+    // 발행일 최신순. 미발행 글은 등록일 기준으로 끼워 넣는다
+    const sortKey = (p: { publishedAt: Date | null; createdAt: Date }) => (p.publishedAt ?? p.createdAt).getTime();
+    return posts
+        .sort((a, b) => sortKey(b) - sortKey(a))
+        .map((post) => ({
+            ...post,
+            authorName: post.author?.name || post.authorName,
+        }));
 }
 
 // ── 포스트 단건 상세 (목록에서 행 클릭 시 미리보기 드로어용 온디맨드 조회) ──
@@ -286,23 +318,7 @@ export async function getArticleAnalyticsSummary(
 
     // F-02: 등록 링크와 GA4 클릭수 LEFT JOIN (null-safe)
     const safeOutboundLinkClicks = outboundLinkClicks ?? [];
-    const linkClickMap = new Map(safeOutboundLinkClicks.map((r) => [r.url, r.clicks]));
-    const outboundLinkTable = registeredLinks.map((url) => {
-        let domain = '';
-        try { domain = new URL(url).hostname.replace(/^www\./, ''); } catch { domain = url; }
-        return {
-            url,
-            domain,
-            clicks: linkClickMap.get(url) ?? 0,
-        };
-    });
-    // GA4에 기록된 링크 중 content에 없는 것도 추가 (삭제된 링크 이력 보존)
-    for (const row of safeOutboundLinkClicks) {
-        if (!outboundLinkTable.find((r) => r.url === row.url)) {
-            outboundLinkTable.push({ ...row });
-        }
-    }
-    outboundLinkTable.sort((a, b) => b.clicks - a.clicks);
+    const outboundLinkTable = joinOutboundLinks(registeredLinks, safeOutboundLinkClicks);
 
 
     const linkedOrganizations = (post.organizations ?? [])
@@ -477,19 +493,7 @@ export async function getOrgAnalyticsSummary(orgId: number, periodDays: number |
 
     // F-02: 등록 링크와 GA4 클릭수 LEFT JOIN (null-safe)
     const safeOutboundLinkClicks = outboundLinkClicks ?? [];
-    const linkClickMap = new Map(safeOutboundLinkClicks.map((r) => [r.url, r.clicks]));
-    // 같은 주소가 대표 홈페이지·백링크에 겹쳐 있으면 한 줄로
-    const outboundLinkTable = [...new Set(orgLinks)].map((url) => {
-        let domain = '';
-        try { domain = new URL(url).hostname.replace(/^www\./, ''); } catch { domain = url; }
-        return { url, domain, clicks: linkClickMap.get(url) ?? 0 };
-    });
-    for (const row of safeOutboundLinkClicks) {
-        if (!outboundLinkTable.find((r) => r.url === row.url)) {
-            outboundLinkTable.push({ ...row });
-        }
-    }
-    outboundLinkTable.sort((a, b) => b.clicks - a.clicks);
+    const outboundLinkTable = joinOutboundLinks(orgLinks, safeOutboundLinkClicks);
 
 
     return {

@@ -101,15 +101,15 @@ export function ImageUpload({ value, onChange, onRemove, validateWidth = true }:
 
     return (
         <div className="space-y-4 w-full">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
                 {value ? (
-                    <div className="relative w-40 h-40 rounded-lg overflow-hidden border border-slate-200">
+                    <div className="relative w-36 h-36 shrink-0 rounded-lg overflow-hidden border border-slate-200">
                         <Image
                             src={value}
                             alt="Thumbnail"
                             fill
                             sizes="400px"
-                            className="object-cover"
+                            className="object-contain bg-slate-50"
                         />
                         <button
                             onClick={onRemove}
@@ -120,13 +120,13 @@ export function ImageUpload({ value, onChange, onRemove, validateWidth = true }:
                         </button>
                     </div>
                 ) : (
-                    <div className="w-40 h-40 rounded-lg border-2 border-dashed border-slate-300 flex flex-col items-center justify-center bg-slate-50 text-slate-400">
+                    <div className="w-36 h-36 shrink-0 rounded-lg border-2 border-dashed border-slate-300 flex flex-col items-center justify-center bg-slate-50 text-slate-400">
                         <ImageIcon className="w-10 h-10 mb-2 opacity-50" />
                         <span className="text-xs font-semibold">이미지 없음</span>
                     </div>
                 )}
 
-                <div className="flex-1 space-y-2">
+                <div className="min-w-[180px] flex-1 space-y-2">
                     <input
                         type="file"
                         id="thumbnail-upload"
@@ -143,7 +143,7 @@ export function ImageUpload({ value, onChange, onRemove, validateWidth = true }:
                                 className="pointer-events-none"
                                 disabled={isUploading}
                             >
-                                <span>
+                                <span className="inline-flex items-center whitespace-nowrap">
                                     {isUploading ? (
                                         <>
                                             <Loader2 className="w-4 h-4 mr-2 animate-spin" />

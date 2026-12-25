@@ -49,7 +49,7 @@ export function toAbsoluteUrl(pathOrUrl: string | null | undefined): string {
     return `${SITE_BASE_URL}${cleanPath}`;
 }
 
-/** 진사이트 소식(공지성) 분류 slug: 매거진 홈 목록·메인 슬라이드에서 빼고 /magazine/news에만 노출 */
+/** 진사이트 소식(공지성) 분류 slug: 매거진 홈 목록·메인 지면에서 빼고 /magazine/news에만 노출 */
 export const ZINSIGHT_NEWS_CATEGORY = 'zinsight-news';
 
 /**

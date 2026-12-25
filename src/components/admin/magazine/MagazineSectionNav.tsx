@@ -225,7 +225,7 @@ export function MagazineRoutingGuide({
                         <div className="space-y-3 pl-3 border-l border-slate-100">
                             <div className="space-y-1">
                                 <span className="font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded text-[10px]">진사이트 소식 (ZINSIGHT_NEWS)</span>
-                                <p className="text-slate-500">진사이트 공지·소식. 목록은 /magazine/news(푸터 링크), 매거진 홈·메인 슬라이드에는 안 나옴. 기사 주소는 /magazine/tech-marketing/* 그대로</p>
+                                <p className="text-slate-500">진사이트 공지·소식. 목록은 /magazine/news(푸터 링크), 매거진 홈·메인 지면에는 안 나옴. 기사 주소는 /magazine/tech-marketing/* 그대로</p>
                             </div>
                         </div>
                     </div>

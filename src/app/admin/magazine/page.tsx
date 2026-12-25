@@ -24,7 +24,7 @@ export default async function MagazinePage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">매거진 포스트 관리</h1>
-                    <p className="text-muted-foreground">고도화된 마케팅 기사 데이터를 관리하고 발행합니다.</p>
+                    <p className="text-muted-foreground">기사를 작성·수정하고 발행 상태를 관리합니다.</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Link href="/admin/seo-monitoring?tab=traffic">
@@ -48,27 +48,27 @@ export default async function MagazinePage() {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{posts.length.toLocaleString()}건</div>
-                        <p className="text-xs text-muted-foreground">등록된 전체 매거진 기사</p>
+                        <p className="text-xs text-muted-foreground">초안·숨김 {posts.filter((p) => p.status !== 'PUBLISHED').length}건 포함</p>
                     </CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                        <CardTitle className="text-sm font-medium">발행 완료 (Published)</CardTitle>
+                        <CardTitle className="text-sm font-medium">공개 중</CardTitle>
                         <TrendingUp className="w-4 h-4 text-emerald-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-emerald-700">{posts.filter((p: any) => p.status === 'PUBLISHED').length.toLocaleString()}건</div>
-                        <p className="text-xs text-muted-foreground">실서비스 공개 중인 기사</p>
+                        <p className="text-xs text-muted-foreground">사이트에 보이는 기사</p>
                     </CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                        <CardTitle className="text-sm font-medium">최근 7일 방문자 (DAU)</CardTitle>
+                        <CardTitle className="text-sm font-medium">최근 7일 방문자</CardTitle>
                         <Users className="w-4 h-4 text-blue-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-blue-700">{summary.totalDau.toLocaleString()}명</div>
-                        <p className="text-xs text-muted-foreground">Google Analytics 4 실데이터</p>
+                        <p className="text-xs text-muted-foreground">일별 방문자 합계 (GA4)</p>
                     </CardContent>
                 </Card>
                 <Card>
@@ -78,7 +78,7 @@ export default async function MagazinePage() {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-indigo-700">{summary.totalViews.toLocaleString()}회</div>
-                        <p className="text-xs text-muted-foreground">Google Analytics 4 실데이터</p>
+                        <p className="text-xs text-muted-foreground">기사 외 전체 페이지 포함 (GA4)</p>
                     </CardContent>
                 </Card>
             </div>
@@ -87,7 +87,7 @@ export default async function MagazinePage() {
                 <CardHeader>
                     <CardTitle>포스트 목록</CardTitle>
                     <CardDescription>
-                        현재 데이터베이스에 총 {posts.length}개의 포스트가 등록되어 있습니다.
+                        발행일 최신순입니다. 행을 누르면 내용을 바로 볼 수 있습니다.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -106,24 +106,24 @@ export default async function MagazinePage() {
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>최근 발행 50건 기사 성과 순위표 (최근 30일 기준)</CardTitle>
+                    <CardTitle>최근 30일 기사 조회 순위</CardTitle>
                     <CardDescription>
-                        GA4 실시간 조회 결과로, 조회수(Pageviews) 순으로 정렬됩니다. (F-12)
+                        최근 발행한 기사 50건을 조회수 순으로 보여줍니다. (GA4)
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     {leaderboard.length === 0 ? (
                         <div className="text-center py-10 text-muted-foreground">성과 데이터가 없습니다.</div>
                     ) : (
-                        <div className="border rounded-md">
-                            <table className="w-full text-sm text-left">
+                        <div className="border rounded-md overflow-x-auto">
+                            <table className="w-full min-w-[600px] text-sm text-left">
                                 <thead className="bg-muted">
                                     <tr>
-                                        <th className="px-4 py-3 font-medium">순위</th>
-                                        <th className="px-4 py-3 font-medium">기사 제목</th>
-                                        <th className="px-4 py-3 font-medium text-right">조회수 (GA4)</th>
-                                        <th className="px-4 py-3 font-medium text-right">프로필 전환수</th>
-                                        <th className="px-4 py-3 font-medium text-right">전환율</th>
+                                        <th className="whitespace-nowrap px-4 py-3 font-medium">순위</th>
+                                        <th className="whitespace-nowrap px-4 py-3 font-medium">기사 제목</th>
+                                        <th className="whitespace-nowrap px-4 py-3 font-medium text-right">조회수 (GA4)</th>
+                                        <th className="whitespace-nowrap px-4 py-3 font-medium text-right">프로필 전환수</th>
+                                        <th className="whitespace-nowrap px-4 py-3 font-medium text-right">전환율</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y">

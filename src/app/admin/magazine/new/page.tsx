@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { MagazineForm } from "@/components/admin/magazine/MagazineForm";
 
 export const dynamic = 'force-dynamic';
@@ -37,13 +37,7 @@ export default async function NewMagazinePage() {
 
             {/* lg 이상: 뷰포트 고정 카드 (내부 중앙 컬럼만 스크롤) / 모바일: 자연 높이 + 페이지 스크롤 */}
             <Card className="overflow-visible lg:overflow-hidden lg:flex-1 lg:min-h-0 lg:h-full lg:flex lg:flex-col">
-                <CardHeader className="lg:shrink-0 lg:pb-4">
-                    <CardTitle>Article Details</CardTitle>
-                    <CardDescription>
-                        Fill in the basic information. You can add more details later.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="lg:flex-1 lg:min-h-0 lg:h-full lg:flex lg:flex-col">
+                <CardContent className="pt-6 lg:flex-1 lg:min-h-0 lg:h-full lg:flex lg:flex-col">
                     <MagazineForm 
                         authors={authors} 
                         regions={regions} 

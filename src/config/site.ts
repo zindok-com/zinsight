@@ -52,7 +52,7 @@ export interface PricingItem {
 export interface AiCitationCase {
     /** 고정 id (예: 'daelim') */
     id: string;
-    /** 공개 동의 여부. true인 사례만 메인에 노출 */
+    /** 공개 동의 여부. true인 사례만 소개 페이지에 노출 */
     consented: boolean;
     /** AI 서비스 이름 (예: 'ChatGPT', 'Gemini', '구글 AI 개요') */
     aiService: string;
@@ -102,7 +102,7 @@ export const siteConfig = {
         /** 서비스 지역 표기 (한 순서로 통일) */
         serviceAreas: SERVICE_AREAS,
         slogan: 'AI가 가장 먼저 찾는 기업으로 만듭니다',
-        /** 보조 문구 (히어로 슬로건 위·푸터) */
+        /** 보조 문구 (소개 페이지 슬로건 위) */
         tagline: 'SEO·AEO·GEO 통합 기업 미디어 플랫폼',
         heroDescription:
             '기업 이야기를 기사와 프로필로 정리해, 검색과 AI가 회사를 정확히 소개하도록 돕습니다.',
@@ -123,15 +123,6 @@ export const siteConfig = {
         href: '/services', // 기업 등록·제휴 안내. 상단 메뉴에는 두지 않고 푸터·프로필·카드 하단 글자 링크로만 들어옴
         /** 카드·프로필 하단 작은 글자 링크 */
         registerLabel: '우리 회사도 진사이트에 소개되고 싶다면',
-    },
-
-    home: {
-        /** 'AI 노출 진단' 버튼 슬롯 (상품 확정 후 켬) */
-        aiDiagnosis: {
-            enabled: false,
-            label: 'AI 노출 진단 받기',
-            href: '',
-        },
     },
 
     /** 링크 페이지(진사이트 카드) */
@@ -168,6 +159,12 @@ export const siteConfig = {
      * 운영사 정보는 company, 정정 요청 주소는 company.correctionEmail에서 읽음
      */
     about: {
+        /** 'AI 노출 진단' 버튼 슬롯 (상품 확정 후 켬) */
+        aiDiagnosis: {
+            enabled: false,
+            label: 'AI 노출 진단 받기',
+            href: '',
+        },
         identity: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.',
         metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필이 하는 일, 걸어온 길, 운영사 진독(ZINDOK)을 소개합니다.',
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
@@ -282,7 +279,7 @@ export const siteConfig = {
     },
 
     /**
-     * 메인 'AI가 진사이트를 인용한 사례'. consented가 true인 사례만 노출,
+     * 소개 페이지(/about) 'AI가 진사이트를 인용한 사례'. consented가 true인 사례만 노출,
      * 노출할 사례가 없으면 '이렇게 작동합니다' 3단계로 대체
      */
     aiCitations: [

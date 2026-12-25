@@ -237,7 +237,7 @@ export function ArticleAnalyticsClient({ data, postId, currentPeriod }: Props) {
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition-colors shadow-2xs"
                     >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
-                        📄 리포트 생성
+                        리포트 생성
                     </button>
                 </div>
             </div>
@@ -444,7 +444,7 @@ export function ArticleAnalyticsClient({ data, postId, currentPeriod }: Props) {
                                 <ResponsiveContainer width="100%" height={240}>
                                     <LineChart data={pvChartData}>
                                         <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                                        <XAxis dataKey="date" tick={{ fontSize: 11 }} />
+                                        <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(d: string) => d.slice(5).replace('-', '.')} minTickGap={16} />
                                         <YAxis tick={{ fontSize: 11 }} />
                                         <Tooltip />
                                         <Line type="monotone" dataKey="조회수" stroke="#4f46e5" strokeWidth={2} dot={false} />
