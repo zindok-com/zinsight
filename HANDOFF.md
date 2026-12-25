@@ -1,10 +1,15 @@
 # HANDOFF — zinsight
-갱신: 2026-12-24 12:52 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-25 10:25 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 다른 브랜치: feat/home-newsroom(로컬, 미push), wip/color(다른 PC 로컬)
 
 ## 목표
 진사이트 카드 테마를 기업별로 적용할 수 있게 다듬고, 조직 관리 화면을 쓰기 쉽게 정리한다. (이어서) 통합 리포트 대외 제출 수준 정리, AEO 측정 폴더(workspace/aeo-check)와 데이터 연결.
 
 ## 현재 상태
+- 완료: 진사이트 카드 등록 방식 (e9a0b07, 6c3d94c, dee5dfb) — 'QR 연결 관리'를 '진사이트 카드 관리'(/admin/cards)로 개편. 등록한 회사만 목록에 나오고 비공개로 시작, 공개해야 /companies/{slug}/links가 열림
+  - 미등록·비공개면 카드 주소와 카드용 QR(/go)이 기업 프로필로 임시 이동. 관리자는 /links/preview에서 미리보기 (theme 값 없이 열면 저장된 설정)
+  - companies에 card_registered_at·card_enabled 추가. 배포 때 ittech·zindok 2곳만 등록·공개로 시작(마이그레이션 20261225130000)
+- 완료: 카드 보완 (809875b, 43ea323) — 고객 링크를 프로필 버튼보다 위로, 컬러 블록 소개문 19px, 소개문 4줄까지, 연락처 버튼 문구 회사별 설정(card_lead_label)
+- 진행 중: feat/home-newsroom — 메인 뉴스룸 개편과 CMS 점검·수정 커밋 6개. 병합·배포는 사용자 결정 대기
 - 완료·push: 테마 카드 개선 (8fc578c) — 관제 화면·컬러 블록의 머리·사진을 낮춰 375×660에서 기사 2건이 하단 버튼에 안 가림, 진입·누름 애니메이션(CSS만, 동작 줄이기 설정이면 꺼짐)
   - 공개 기사가 3건 이상이면 모든 테마에 '기사 N건 모두 보기' → 프로필 #activity (통계 키 articles)
 - 완료·push: 조직 관리 화면 구조 정리 (dd599f3) — 탭 5개(프로필 편집·카드 편집·프로필 통계·카드 통계·받은 연락처), 공통 머리글 OrgAdminHeader
@@ -36,7 +41,7 @@
 
 ## 다음 할 일 (우선순위 순)
 0. (사용자) 운영에서 확인: 조직 관리 > 프로필 편집·카드 편집 탭(로그인 필요해 에이전트가 못 봄), 실제 휴대폰에서 카드 애니메이션
-   운영 관리자 카드 편집 > 디자인에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
+   운영 관리자 카드 편집 > 디자인에서 이피브=컬러 블록(#00A74A·#118142), 나리보=타임라인(#FF835F·#D57DE8) 적용한 뒤 카드 관리에서 등록·공개해야 카드가 열림. 기업 확인과 투명 배경 로고 원본을 먼저 받는 것을 권장
 1. 운영에서 통합 리포트 실제 인쇄(PDF)가 2쪽에 맞는지 확인 (기사·카드 링크 많은 조직은 3쪽 가능)
 2. SEO·AEO 영향 배포 시 같은 날 ../aeo-check/COLLAB.md 3번 표에 기록, 작업 시작 때 4번 요청 게시판 확인 (AGENTS.md 5절)
 3. 후속 후보: 기사 개별 애널리틱스 GSC는 아직 slug 포함 조건(analytics-actions getPagePerformance(post.slug)), slug를 바꾼 조직의 옛 slug 경로(예: daelim-uc)는 프로필 수치에서 빠짐
@@ -46,6 +51,8 @@
 7. (사용자) 서치콘솔 sitemap 재제출, 1단계 예시 질문 문구(AiCitationCases.tsx SearchVisual), 네이버 개발자센터 앱 삭제, 문의 메일 환경변수, DB 문구(H14·L17·C12), 대표 결정 C1~C12
 
 ## 결정 사항
+- 카드는 유료 상품이라 등록한 회사만 공개 (사용자 12-25) — 해제·비공개여도 인쇄된 QR은 프로필로 이어지게 둔다
+- 연락처 버튼 문구를 바꿔도 접수 창 제목·동의문·통계 이름은 '연락처 남기기' 유지 — 이유: 개인정보 안내와 맞춤
 - 카드 기사는 최신 2건 유지, 3건 이상이면 '모두 보기' 링크 (사용자 12-24)
 - 기본 카드(진독)는 디자인 그대로, 애니메이션은 테마 카드에만 — 이유: 기본 테마는 진독 것으로 유지(사용자 12-24)
 - 슬로건은 "AI가 가장 먼저 찾는 기업으로 만듭니다"로 통일 (사용자, 12월)
@@ -74,6 +81,7 @@
 - aeo-check 폴더는 고객 자료라 이 저장소에 복사하지 않음(위치만 안내)
 
 ## 핵심 파일
+- src/app/admin/cards/ · src/actions/admin/org-card-actions.ts — 카드 등록·공개, QR 연결 화면
 - src/lib/card-theme.ts · src/components/public/company-profile/links/ThemedLinkPage.tsx · card-themes.module.css — 카드 테마(색·명암비 자동 보정, 배치, 스타일)
 - src/lib/analytics/page-scope.ts — GA4·GSC 조회 범위(프로필 정확 경로, 기사 정규식)
 - src/lib/analytics/gsc-client.ts — getPagePerformance(searchType, rowLimit 1000), getSearchQueries
@@ -91,5 +99,5 @@
 ## 확인 방법
 - pnpm db:tunnel(백그라운드) → 개발 DB 접속
 - pnpm exec tsc --noEmit / dev 서버 멈춘 뒤 pnpm build
-- pnpm dev → /companies/{slug}/links/preview?theme=night|block|timeline (개발은 로그인 없이 열림. 기사 3건 예: yesnet, 2건: zindok), /admin/companies/233/analytics/report?period=all (진독 통합 리포트), /admin/companies/aeo-export?format=json&id=235
+- pnpm dev → /companies/{slug}/links/preview?theme=night|block|timeline (개발은 로그인 없이 열림, 비공개 카드도 보임. 기사 3건 예: yesnet, 2건: zindok), /admin/companies/233/analytics/report?period=all (진독 통합 리포트), /admin/companies/aeo-export?format=json&id=235
 - 커밋 배포 시각: git reflog show refs/remotes/origin/main (이 PC에서 push한 것만)
