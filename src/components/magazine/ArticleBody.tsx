@@ -16,6 +16,13 @@ export interface ArticleStructuredContent {
     thumbnailCaption?: string;
 }
 
+/** 클로징 첫 줄 전체가 굵은 글씨(60자 이하)면 소제목으로 분리 */
+function splitClosingHeading(closing: string): { heading: string | null; rest: string } {
+    const match = closing.trimStart().match(/^\*\*\{?([^*{}\n]{1,60})\}?\*\*[ \t]*\r?\n([\s\S]+)$/);
+    if (!match || !match[2].trim()) return { heading: null, rest: closing };
+    return { heading: match[1].trim(), rest: match[2].replace(/^\s+/, '') };
+}
+
 /** 저장된 content 문자열 → 구조화 본문. JSON이 아니면(구형 기사) null */
 export function parseArticleContent(content: string | null | undefined): ArticleStructuredContent | null {
     if (!content || !content.trim().startsWith('{')) return null;
@@ -277,6 +284,7 @@ export interface ArticleBodyProps {
 
 export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = false, forceNewTab = false }: ArticleBodyProps) {
     const opts: LinkOptions = { sponsoredLinks, forceNewTab };
+    const closing = structured?.closing ? splitClosingHeading(structured.closing) : null;
     return (
         <article className="prose prose-zi max-w-none text-zi-on-surface">
             {structured ? (
@@ -305,11 +313,14 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                     {/* 클로징 섹션 */}
                     {/* 강조 켬: 연한 파란 배경 + 옅은 브랜드색 테두리 + 위쪽 3px 브랜드색 선 + 안쪽 여백, 글자는 보통 굵기.
                         기사 화면 바탕이 #F6F8FB라 흰색·tint 배경만으로는 구분이 약해 chip 계열 배경을 쓴다(글자 대비 약 15:1) */}
-                    {structured.closing && (
+                    {closing && (
                         <div className={structured.closingHighlight
                             ? 'p-6 sm:p-8 bg-zi-chip/60 border border-zi-brand/20 border-t-[3px] border-t-zi-brand rounded-zi-card text-[16px] leading-relaxed font-normal text-zi-text'
                             : 'pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed'}>
-                            <HighlightedText text={structured.closing} opts={opts} />
+                            {closing.heading && (
+                                <h3 className="mt-0 mb-4 font-h2 text-[18px] sm:text-[20px] leading-snug text-zi-primary break-keep">{closing.heading}</h3>
+                            )}
+                            <HighlightedText text={closing.rest} opts={opts} />
                         </div>
                     )}
                 </div>
