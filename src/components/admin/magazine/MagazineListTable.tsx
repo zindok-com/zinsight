@@ -290,7 +290,7 @@ export function MagazineListTable({
                 <div className="relative flex-1 max-w-sm">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                     <Input
-                        placeholder="제목, 슬러그, 발행자, 지역 검색..."
+                        placeholder="제목, 슬러그, 에디터, 지역 검색..."
                         value={searchQuery}
                         onChange={(e) => {
                             setSearchQuery(e.target.value);
@@ -338,7 +338,7 @@ export function MagazineListTable({
                                 <TableHead>카테고리</TableHead>
                                 <TableHead>제목</TableHead>
                                 <TableHead>상태</TableHead>
-                                <TableHead className="hidden 2xl:table-cell">발행자</TableHead>
+                                <TableHead className="hidden 2xl:table-cell">에디터</TableHead>
                                 <TableHead className="hidden 2xl:table-cell whitespace-nowrap">등록일</TableHead>
                                 <TableHead className="whitespace-nowrap">발행일</TableHead>
                                 <TableHead className="text-right">관리</TableHead>
@@ -579,7 +579,7 @@ export function MagazineListTable({
                                             )}
                                         </div>
                                         <div className="space-y-2 md:col-span-2">
-                                            <Label className="text-xs font-bold text-slate-400 uppercase tracking-wider">작성자(발행자)</Label>
+                                            <Label className="text-xs font-bold text-slate-400 uppercase tracking-wider">에디터</Label>
                                             {isEditing ? (
                                                 <Select
                                                     value={editForm.authorId ? String(editForm.authorId) : 'default'}

@@ -78,7 +78,7 @@ export const MEDIA_USAGE_TYPE_LABEL: Record<MediaUsageType, string> = {
     trash: '휴지통 기사',
     organization: '조직',
     submission: '등록 신청',
-    author: '발행자',
+    author: '에디터',
 };
 
 /**

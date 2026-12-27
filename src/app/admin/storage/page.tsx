@@ -222,7 +222,7 @@ export default function StoragePage() {
         const totalSize = cleanupTargets.reduce((sum, r) => sum + r.size, 0);
         const ok = await confirm({
             title: '미사용 파일 일괄 삭제',
-            description: `기사·조직·등록 신청·발행자 어디에서도 쓰지 않는 파일 ${cleanupTargets.length}개(${formatBytes(totalSize)})를 영구 삭제합니다.\n최근 24시간 안에 올린 파일은 제외되며, 삭제된 파일은 복구할 수 없습니다.`,
+            description: `기사·조직·등록 신청·에디터 어디에서도 쓰지 않는 파일 ${cleanupTargets.length}개(${formatBytes(totalSize)})를 영구 삭제합니다.\n최근 24시간 안에 올린 파일은 제외되며, 삭제된 파일은 복구할 수 없습니다.`,
             confirmText: `${cleanupTargets.length}개 삭제`,
             variant: 'destructive',
         });

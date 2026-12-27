@@ -34,7 +34,7 @@ export function CompanyArticlesPanel({ articles: posts }: { articles: LinkedArti
                         </Badge>
                     </div>
                     <CardDescription className="text-xs">
-                        매거진 에디터에서 이 조직을 연결한 기사입니다. 발행된 기사가 공개 프로필에 나타납니다.
+                        기사 편집 화면에서 이 조직을 연결한 기사입니다. 발행된 기사가 공개 프로필에 나타납니다.
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="p-4 pt-2 grid gap-2 md:grid-cols-2">
@@ -68,7 +68,7 @@ export function CompanyArticlesPanel({ articles: posts }: { articles: LinkedArti
                                         variant="outline"
                                         size="sm"
                                         className="h-7 px-2 text-[11px] gap-1 text-slate-700 shrink-0"
-                                        title="매거진 에디터에서 편집"
+                                        title="기사 편집"
                                     >
                                         <Edit3 className="h-3 w-3" />
                                         편집
@@ -83,7 +83,7 @@ export function CompanyArticlesPanel({ articles: posts }: { articles: LinkedArti
                 <Card>
                     <CardContent className="p-4 text-xs text-muted-foreground space-y-2">
                         <p>이 조직을 연결한 매거진 기사가 없습니다.</p>
-                        <p>매거진 에디터의 &lsquo;조직·슬러그&rsquo; 항목에서 이 조직을 연결하면 여기와 공개 프로필에 나타납니다.</p>
+                        <p>기사 편집 화면의 &lsquo;조직·슬러그&rsquo; 항목에서 이 조직을 연결하면 여기와 공개 프로필에 나타납니다.</p>
                         <Link href="/admin/magazine/new" className="inline-block font-semibold text-blue-600 hover:underline">새 기사 쓰기</Link>
                     </CardContent>
                 </Card>

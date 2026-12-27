@@ -32,7 +32,7 @@ export async function createAuthor(data: {
 
         // Check duplicates
         const existingName = await prisma.author.findUnique({ where: { name } });
-        if (existingName) return { success: false, error: '이미 존재하는 발행자 이름입니다.' };
+        if (existingName) return { success: false, error: '이미 존재하는 에디터 이름입니다.' };
 
         const existingSlug = await prisma.author.findUnique({ where: { slug } });
         if (existingSlug) return { success: false, error: '이미 존재하는 슬러그입니다.' };
@@ -77,7 +77,7 @@ export async function updateAuthor(
         const existingName = await prisma.author.findFirst({
             where: { name, id: { not: id } }
         });
-        if (existingName) return { success: false, error: '이미 존재하는 발행자 이름입니다.' };
+        if (existingName) return { success: false, error: '이미 존재하는 에디터 이름입니다.' };
 
         const existingSlug = await prisma.author.findFirst({
             where: { slug, id: { not: id } }
@@ -124,7 +124,7 @@ export async function deleteAuthor(id: number) {
             select: { slug: true }
         });
         
-        if (!author) return { success: false, error: '발행자를 찾을 수 없습니다.' };
+        if (!author) return { success: false, error: '에디터를 찾을 수 없습니다.' };
 
         // Delete from database (relation onDelete: SetNull handles post references)
         await prisma.author.delete({

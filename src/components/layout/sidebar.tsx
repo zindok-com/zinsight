@@ -52,7 +52,7 @@ const CONTROL_ITEMS: NavItem[] = [
 const CONTENT_ITEMS: NavItem[] = [
     { name: '매거진 기사', href: '/admin/magazine', icon: Newspaper },
     { name: '헤드라인 설정', href: '/admin/magazine/headlines', icon: Sparkles },
-    { name: '발행자 관리', href: '/admin/magazine/authors', icon: Users },
+    { name: '에디터 관리', href: '/admin/magazine/authors', icon: Users },
     { name: '리포트 신청 목록', href: '/admin/magazine/requests', icon: ClipboardList },
 ];
 

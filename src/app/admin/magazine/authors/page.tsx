@@ -71,7 +71,7 @@ export default function AuthorsPage() {
             const data = await getAuthors();
             setAuthors(data as any);
         } catch (e) {
-            toast.error('발행자 목록을 불러오지 못했습니다.');
+            toast.error('에디터 목록을 불러오지 못했습니다.');
         } finally {
             setLoading(false);
         }
@@ -124,7 +124,7 @@ export default function AuthorsPage() {
             }
 
             if (res.success) {
-                toast.success(editTarget ? '발행자 프로필이 수정되었습니다.' : '발행자가 등록되었습니다.');
+                toast.success(editTarget ? '에디터 프로필이 수정되었습니다.' : '에디터가 등록되었습니다.');
                 setDialogOpen(false);
                 reload();
             } else {
@@ -134,14 +134,14 @@ export default function AuthorsPage() {
     };
 
     const handleDelete = async (id: number) => {
-        if (!(await confirm('이 발행자를 삭제할까요?\n해당 발행자가 작성한 기사의 작성자 명은 유지되지만, 클릭 가능한 프로필 페이지 연결은 해제됩니다.'))) {
+        if (!(await confirm('이 에디터를 삭제할까요?\n해당 에디터가 작성한 기사의 작성자 명은 유지되지만, 클릭 가능한 프로필 페이지 연결은 해제됩니다.'))) {
             return;
         }
 
         try {
             const res = await deleteAuthor(id);
             if (res.success) {
-                toast.success('발행자 프로필이 삭제되었습니다.');
+                toast.success('에디터 프로필이 삭제되었습니다.');
                 reload();
             } else {
                 toast.error(res.error || '삭제 실패');
@@ -156,34 +156,34 @@ export default function AuthorsPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-                        <Users className="h-8 w-8 text-indigo-600" /> 발행자(작성자) 관리
+                        <Users className="h-8 w-8 text-indigo-600" /> 에디터 관리
                     </h1>
-                    <p className="text-muted-foreground mt-1">매거진 기사의 발행자 프로필을 관리합니다.</p>
+                    <p className="text-muted-foreground mt-1">매거진 기사의 에디터 프로필을 관리합니다.</p>
                 </div>
                 <Button onClick={openCreateDialog} className="bg-indigo-600 hover:bg-indigo-700 shadow-md">
-                    <Plus className="w-4 h-4 mr-2" /> 새 발행자 등록
+                    <Plus className="w-4 h-4 mr-2" /> 새 에디터 등록
                 </Button>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>발행자 목록</CardTitle>
+                    <CardTitle>에디터 목록</CardTitle>
                     <CardDescription>
-                        현재 총 {authors.length}명의 발행자가 등록되어 있습니다.
+                        현재 총 {authors.length}명의 에디터가 등록되어 있습니다.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-20 text-slate-400">
                             <Loader2 className="w-8 h-8 animate-spin text-indigo-500 mb-4" />
-                            <span>발행자 목록을 불러오는 중...</span>
+                            <span>에디터 목록을 불러오는 중...</span>
                         </div>
                     ) : authors.length === 0 ? (
                         <div className="text-center py-16 text-slate-400 border border-dashed rounded-lg bg-slate-50/50">
                             <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                            <h3 className="font-semibold text-slate-700 mb-1">등록된 발행자가 없습니다.</h3>
+                            <h3 className="font-semibold text-slate-700 mb-1">등록된 에디터가 없습니다.</h3>
                             <p className="text-sm text-slate-400 max-w-sm mx-auto">
-                                새 발행자를 등록하여 매거진 글 작성 시 프로필 및 소개 카드를 제공하세요.
+                                새 에디터를 등록하여 매거진 글 작성 시 프로필 및 소개 카드를 제공하세요.
                             </p>
                         </div>
                     ) : (
@@ -247,7 +247,7 @@ export default function AuthorsPage() {
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogContent className="sm:max-w-[480px]">
                     <DialogHeader>
-                        <DialogTitle>{editTarget ? '발행자 프로필 수정' : '새 발행자 등록'}</DialogTitle>
+                        <DialogTitle>{editTarget ? '에디터 프로필 수정' : '새 에디터 등록'}</DialogTitle>
                     </DialogHeader>
                     <form onSubmit={handleSubmit} className="space-y-5 pt-4">
                         <div className="space-y-1.5">
@@ -290,12 +290,12 @@ export default function AuthorsPage() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="bio">발행자 소개글</Label>
+                            <Label htmlFor="bio">에디터 소개글</Label>
                             <Textarea
                                 id="bio"
                                 value={bio}
                                 onChange={(e) => setBio(e.target.value)}
-                                placeholder="발행자의 약력이나 전공 분야 등을 간단하게 요약해 주세요."
+                                placeholder="에디터의 약력이나 전공 분야 등을 간단하게 요약해 주세요."
                                 className="min-h-[100px] text-sm leading-relaxed"
                             />
                         </div>
