@@ -1,12 +1,13 @@
 import { ChevronRight } from 'lucide-react';
 import type { LinkPageData } from '@/lib/org-link-page';
+import { CHANNEL_TYPES } from '@/lib/org-channels';
 import { formatRadarDate, getOrgInitial } from '@/lib/radar';
 import { siteConfig } from '@/config/site';
 import { BrandIcon } from './BrandIcon';
 import { LinkPageLeadForm } from './LinkPageLeadForm';
 import { LinkPageTracker } from './LinkPageTracker';
 import { LinkPageVideo } from './LinkPageVideo';
-import { iconLabel, InquiryIcon, inquiryLabel, isExternal, linkTrackAttrs, moreArticlesLink, trackAttrs } from './link-page-parts';
+import { iconLabel, InquiryIcon, inquiryLabel, isExternal, linkTrackAttrs, moreArticlesLink, moreNewsAttrs, newsAttrs, trackAttrs } from './link-page-parts';
 
 const cardClass =
     'flex min-h-[76px] items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-zi-line transition-colors hover:bg-zi-tint active:bg-zi-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue';
@@ -126,6 +127,33 @@ export function DefaultLinkPage({ data, preview = false }: { data: LinkPageData;
                                     className="flex min-h-11 items-center justify-center gap-1 rounded-lg text-sm font-semibold text-zi-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
                                 >
                                     {more.label}
+                                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </a>
+                            </li>
+                        )}
+                        {data.news.length > 0 && (
+                            <li className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-zi-line">
+                                <h2 className="text-[13px] font-bold text-zi-text">공식 채널 소식</h2>
+                                <ul className="mt-1 divide-y divide-zi-line">
+                                    {data.news.map((item) => (
+                                        <li key={item.channelId}>
+                                            <a {...newsAttrs(item)} className="flex min-h-11 items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue">
+                                                <BrandIcon type={item.type} className="h-5 w-5 shrink-0" />
+                                                <span className="min-w-0 flex-1">
+                                                    <span className="block text-[11px] font-semibold text-zi-text-meta">
+                                                        {CHANNEL_TYPES[item.type].label} · {formatRadarDate(item.date)}
+                                                    </span>
+                                                    <span className="block text-sm font-semibold leading-snug text-zi-text line-clamp-2 break-keep [overflow-wrap:anywhere]">{item.title}</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <a
+                                    {...moreNewsAttrs(data)}
+                                    className="flex min-h-11 items-center gap-1 text-sm font-semibold text-zi-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zi-blue"
+                                >
+                                    채널 소식 모두 보기
                                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                                 </a>
                             </li>

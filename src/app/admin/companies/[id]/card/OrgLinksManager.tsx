@@ -27,6 +27,7 @@ function autoKeyLabel(item: AdminLinkClickSummary): string {
     if (item.key === 'lead') return '연락처 남기기 (자동)';
     if (item.key === 'home') return '하단 진사이트 표기';
     if (item.key === 'articles') return '기사 모두 보기 (자동)';
+    if (item.key === 'news') return '채널 소식 모두 보기 (자동)';
     if (item.key.startsWith('article:')) return `기사: ${item.label}`;
     return item.label;
 }

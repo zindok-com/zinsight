@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Download, ExternalLink, MessageSquare } from 'lu
 import { getRadarCompanyDetail, getRadarRegionPeers } from '@/actions/company-profile-actions';
 import { OrganizationTracker } from '@/components/public/analytics/ArticleTracker';
 import { CollapsibleTagGroup } from '@/components/public/company-profile/CollapsibleTagGroup';
+import { ProfileChannelNews } from '@/components/public/company-profile/profile/ProfileChannelNews';
 import { ProfileOverview } from '@/components/public/company-profile/profile/ProfileOverview';
 import { ProfileSectionNav } from '@/components/public/company-profile/profile/ProfileSectionNav';
 import { ProfileTimelineList } from '@/components/public/company-profile/profile/ProfileTimelineList';
@@ -13,6 +14,7 @@ import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
 import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { siteConfig } from '@/config/site';
 import { channelSameAs, primaryHomepage, profileHeaderChannels, type ChannelType } from '@/lib/org-channels';
+import { getChannelNews } from '@/lib/channel-news-store';
 import { sanitizeHref, safeHttpUrl } from '@/lib/utils';
 import {
     buildRadarTimeline,
@@ -133,7 +135,10 @@ export default async function CompanyProfilePage({ params }: PageProps) {
     }
 
     // 같은 지역의 다른 조직 (최근 활동순 3곳)
-    const regionPeers = company.region ? await getRadarRegionPeers(company.id, company.region.id, 3) : [];
+    const [regionPeers, channelNews] = await Promise.all([
+        company.region ? getRadarRegionPeers(company.id, company.region.id, 3) : [],
+        getChannelNews(company.id),
+    ]);
     const aliases = parseAliases(company.aliases);
     const coreKw = parseKeywords(company.core_keywords);
     const pageSlug = company.slug || String(company.id);
@@ -302,6 +307,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
         { id: 'overview', label: '개요' },
         ...(hasProducts ? [{ id: 'products', label: '제품·서비스' }] : []),
         { id: 'activity', label: '주요 활동' },
+        ...(channelNews.length > 0 ? [{ id: 'channel-news', label: '채널 소식' }] : []),
     ];
 
     const inquiryButton = (placement: string, className: string) =>
@@ -569,6 +575,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                                 </div>
                             )}
                         </section>
+
+                        {/* 4) 공식 채널 소식: 회사가 쓴 글이라 진사이트 기사와 구역을 나눈다 */}
+                        {channelNews.length > 0 && (
+                            <ProfileChannelNews orgName={company.company_name} groups={channelNews} headingClassName={sectionHeading} className="lg:order-6" />
+                        )}
                     </div>
 
                     {/* ─── 우측 레일 (데스크톱 sticky). 모바일에서는 본문 뒤에 같은 지역 조직만 표시 ─── */}

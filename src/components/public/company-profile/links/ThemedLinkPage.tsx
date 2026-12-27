@@ -9,7 +9,7 @@ import { BrandIcon } from './BrandIcon';
 import { LinkPageLeadForm } from './LinkPageLeadForm';
 import { LinkPageTracker } from './LinkPageTracker';
 import { LinkPageVideo } from './LinkPageVideo';
-import { externalAttrs, iconLabel, InquiryIcon, inquiryLabel, linkTrackAttrs, moreArticlesLink, trackAttrs } from './link-page-parts';
+import { externalAttrs, iconLabel, InquiryIcon, inquiryLabel, linkTrackAttrs, moreArticlesLink, moreNewsAttrs, newsAttrs, trackAttrs } from './link-page-parts';
 import s from './card-themes.module.css';
 
 const PROFILE_LABEL = '진사이트 프로필 전체 보기';
@@ -143,6 +143,32 @@ function MoreArticles({ data }: { data: LinkPageData }) {
     ) : null;
 }
 
+/** 공식 채널 소식: 회사가 쓴 글이라 진사이트 기사와 제목으로 구분한다 */
+function ChannelNews({ data }: { data: LinkPageData }) {
+    if (data.news.length === 0) return null;
+    return (
+        <section className={s.news}>
+            <h2>공식 채널 소식</h2>
+            <ul>
+                {data.news.map((item) => (
+                    <li key={item.channelId}>
+                        <a {...newsAttrs(item)}>
+                            <span className={s.meta}>
+                                {CHANNEL_TYPES[item.type].label} · {formatRadarDate(item.date)}
+                            </span>
+                            <span className={s.title}>{item.title}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <a {...moreNewsAttrs(data)} className={s.more}>
+                채널 소식 모두 보기
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+        </section>
+    );
+}
+
 function CardLinkRow({ link }: { link: LinkPageLink }) {
     return (
         <a href={link.url} {...externalAttrs(link.url)} {...linkTrackAttrs(link)} className={s.row}>
@@ -189,6 +215,7 @@ function NightCard({ data, video }: BodyProps) {
                     <ArticleRow key={a.id} article={a} />
                 ))}
                 <MoreArticles data={data} />
+                <ChannelNews data={data} />
                 {cards.map((l) => (
                     <CardLinkRow key={l.key} link={l} />
                 ))}
@@ -247,6 +274,7 @@ function BlockCard({ data, video }: BodyProps) {
                     <ArticleRow key={a.id} article={a} />
                 ))}
                 <MoreArticles data={data} />
+                <ChannelNews data={data} />
                 {cards.map((l) => (
                     <CardLinkRow key={l.key} link={l} />
                 ))}
@@ -288,6 +316,7 @@ function TimelineCard({ data, vars, video }: BodyProps) {
             ),
         })),
         ...(moreArticlesLink(data) ? [{ key: 'articles', node: <MoreArticles data={data} /> }] : []),
+        ...(data.news.length > 0 ? [{ key: 'news', node: <ChannelNews data={data} /> }] : []),
         ...[...cards, ...buttons].map((l) => ({
             key: l.key,
             node: (

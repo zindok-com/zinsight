@@ -2,6 +2,7 @@ import { ExternalLink, Mail, Phone } from 'lucide-react';
 import type { LinkPageData, LinkPageInquiry, LinkPageLink } from '@/lib/org-link-page';
 import { linkPageKindOf, type LinkPageLinkKind } from '@/lib/org-links';
 import { CHANNEL_TYPES } from '@/lib/org-channels';
+import type { CardNewsItem } from '@/lib/channel-news';
 
 // 기본 카드와 테마 카드가 함께 쓰는 조각 (통계 속성·문의 라벨·아이콘)
 
@@ -34,6 +35,23 @@ export function moreArticlesLink(data: Pick<LinkPageData, 'slug' | 'articles' | 
     return {
         label,
         attrs: { href: `/companies/${encodeURIComponent(data.slug)}#activity`, ...trackAttrs({ key: 'articles', label: '기사 모두 보기', kind: 'internal' }) },
+    };
+}
+
+/** 채널 소식 글: 통계는 채널별로 센다 (news:{공식 채널 id}) */
+export function newsAttrs(item: CardNewsItem) {
+    return {
+        href: item.url,
+        ...externalAttrs(item.url),
+        ...trackAttrs({ key: `news:${item.channelId}`, label: `${CHANNEL_TYPES[item.type].label} 소식`, kind: 'social' }),
+    };
+}
+
+/** 프로필의 공식 채널 소식으로 이동 */
+export function moreNewsAttrs(data: Pick<LinkPageData, 'slug'>) {
+    return {
+        href: `/companies/${encodeURIComponent(data.slug)}#channel-news`,
+        ...trackAttrs({ key: 'news', label: '채널 소식 모두 보기', kind: 'internal' }),
     };
 }
 

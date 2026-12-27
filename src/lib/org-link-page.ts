@@ -5,6 +5,8 @@ import { sanitizeHref, safeHttpUrl } from '@/lib/utils';
 import { buildListTagline } from '@/lib/radar';
 import { deriveDefaultOrgLinks, type OrgLinkDisplay } from '@/lib/org-links';
 import { CHANNEL_TYPES, channelTypeOf, detectChannelType, resolveOrgChannels, type ChannelType } from '@/lib/org-channels';
+import { cardNewsFrom, type CardNewsItem } from '@/lib/channel-news';
+import { getChannelNews } from '@/lib/channel-news-store';
 import { ACTIVE_CHANNELS } from '@/lib/org-channel-store';
 import { toCardTheme, type CardThemeSettings } from '@/lib/card-theme';
 
@@ -47,6 +49,8 @@ export interface LinkPageData {
     articles: LinkPageArticle[];
     /** 공개 기사 전체 수 (카드에 못 보인 기사가 있으면 '모두 보기'를 붙임) */
     articleCount: number;
+    /** 공식 채널 소식: 채널마다 최신 글 하나씩, 최대 2개 */
+    news: CardNewsItem[];
     links: LinkPageLink[];
     cardTheme: CardThemeSettings;
     /** 카드 공개 여부. false면 공개 주소는 프로필로 이동 (관리자 미리보기만 가능) */
@@ -109,6 +113,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
     });
     if (!org) return null;
 
+    const news = cardNewsFrom(await getChannelNews(org.id));
     const links: LinkPageLink[] =
         org.channels.length > 0 ? cardLinksFromChannels(org.channels, org.cardItems) : await legacyCardLinks(org);
 
@@ -142,6 +147,7 @@ export const getOrgLinkPage = cache(async (slugOrId: string): Promise<LinkPageDa
             date: p.publishedAt ?? p.createdAt,
         })),
         articleCount: org._count.magazinePosts,
+        news,
         links,
         cardEnabled: org.card_enabled,
         cardTheme: {

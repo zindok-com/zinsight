@@ -91,6 +91,12 @@ const kstYmdOf = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia
 // 원본 이벤트·연락처는 created_at 시각으로 저장 → KST 날짜 경계로 자름
 const kstStart = (ymd: string) => new Date(`${ymd}T00:00:00.000+09:00`);
 
+/** 공식 채널 링크(ch:{id})와 채널 소식 글(news:{id})의 채널 id */
+function channelIdOfKey(key: string): number | null {
+    const match = key.match(/^(?:ch|news):(\d+)$/);
+    return match ? Number(match[1]) : null;
+}
+
 function addDailyRow(t: LinkPageTotals, r: { event: string; link_key: string; count: number; unique_count: number }) {
     if (r.event === 'view') {
         t.views += r.count;
@@ -270,7 +276,7 @@ export async function loadLinkPageHourlyViews(
 // ── 공식 채널 집계 그룹별 클릭 (리포트·공유 통계용) ──
 
 export interface ChannelGroupClicks {
-    /** 공식 채널 링크(ch:{id}) 클릭 합계 */
+    /** 공식 채널 링크(ch:{id})와 채널 소식 글(news:{id}) 클릭 합계 */
     total: number;
     groups: Record<ChannelGroup, number>;
     /** 종류별 클릭 (클릭이 있는 종류만) */
@@ -290,12 +296,12 @@ export async function getChannelGroupClicks(organizationId: number, range: LinkP
             organization_id: organizationId,
             event: 'click',
             date: { gte: dayStart(range.from), lte: dayStart(range.to) },
-            OR: [{ link_key: { startsWith: 'ch:' } }, { link_key: { startsWith: 'auto:' } }, { link_key: { startsWith: 'link:' } }, { link_key: { startsWith: 'sns:' } }],
+            OR: [{ link_key: { startsWith: 'ch:' } }, { link_key: { startsWith: 'news:' } }, { link_key: { startsWith: 'auto:' } }, { link_key: { startsWith: 'link:' } }, { link_key: { startsWith: 'sns:' } }],
         },
         _sum: { count: true },
     });
 
-    const channelIds = rows.flatMap((r) => (r.link_key.startsWith('ch:') ? [Number(r.link_key.slice(3))] : []));
+    const channelIds = rows.flatMap((r) => (channelIdOfKey(r.link_key) ?? []));
     const channels = channelIds.length
         ? await prisma.organizationChannel.findMany({
               where: { organization_id: organizationId, id: { in: channelIds } },
@@ -313,11 +319,12 @@ export async function getChannelGroupClicks(organizationId: number, range: LinkP
     const byType = new Map<ChannelType, number>();
     for (const r of rows) {
         const count = r._sum.count ?? 0;
-        if (!r.link_key.startsWith('ch:')) {
+        const channelId = channelIdOfKey(r.link_key);
+        if (channelId === null) {
             result.unmapped += count;
             continue;
         }
-        const type = typeOf.get(Number(r.link_key.slice(3))) ?? 'other';
+        const type = typeOf.get(channelId) ?? 'other';
         result.total += count;
         result.groups[CHANNEL_TYPES[type].group] += count;
         byType.set(type, (byType.get(type) ?? 0) + count);
