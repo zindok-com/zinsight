@@ -13,7 +13,6 @@ import {
 } from '@/actions/company-profile-actions';
 import { RadarSearchBar } from '@/components/public/company-profile/RadarSearchBar';
 import { RadarCompanyList } from '@/components/public/company-profile/RadarCompanyList';
-// import { AeoLeadMagnetBanner } from '@/components/public/aeo/AeoLeadMagnetBanner';
 import { buildSocialMetadata } from '@/lib/site';
 import { getServiceAreaLabel } from '@/lib/public-organization';
 import { siteConfig } from '@/config/site';
@@ -122,9 +121,6 @@ export default async function CompaniesPage({
             {/* 페이지 헤더 */}
             {/* ─────────────────────────────── */}
             <div className="mx-auto max-w-zi-container px-4 sm:px-6 py-6 sm:py-8">
-
-                {/* ── 무료 AEO 'Answer Index' AI 인용 지수 진단 리드 마그넷 배너 ── */}
-                {/* <AeoLeadMagnetBanner /> (실사이트 임시 숨김 처리) */}
 
                 {/* ── 통합 검색 및 필터 섹션 ── */}
                 <RadarSearchBar
