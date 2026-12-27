@@ -398,14 +398,38 @@ model OrganizationChannel {
   is_primary      Boolean   @default(false) // 대표 홈페이지 (조직당 1개, 앱에서 보장)
   sort_order      Int       @default(0)
   deleted_at      DateTime? // 소프트 삭제: 지난 클릭(ch:{id})의 종류 집계를 유지
+  news_enabled    Boolean   @default(false) // 공식 채널 소식 표시 (고객사가 확인한 채널만 켬)
+  news_source_id  String?   @db.VarChar(64) // 피드 식별자 (유튜브 채널 ID). 주소가 바뀌면 비움
+  news_checked_at DateTime? // 마지막 갱신 시도
+  news_error      String?   @db.VarChar(200) // 마지막 갱신 실패 이유 (성공하면 비움)
   created_at      DateTime  @default(now())
   updated_at      DateTime  @updatedAt
 
   organization Organization          @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   cardItem     OrganizationCardItem?
+  posts        OrganizationChannelPost[]
 
   @@index([organization_id, sort_order])
   @@map("organization_channels")
+}
+
+// 공식 채널의 최신 글 (제목·날짜·원문 주소만, 본문은 저장하지 않음)
+model OrganizationChannelPost {
+  id           Int      @id @default(autoincrement())
+  channel_id   Int
+  external_id  String   @db.VarChar(100) // 채널 안의 글 번호 (블로그 글 번호, 유튜브 영상 ID, 인스타그램 게시물 코드)
+  title        String   @db.VarChar(300)
+  url          String   @db.VarChar(512)
+  published_at DateTime
+  is_hidden    Boolean  @default(false)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  channel OrganizationChannel @relation(fields: [channel_id], references: [id], onDelete: Cascade)
+
+  @@unique([channel_id, external_id])
+  @@index([channel_id, published_at])
+  @@map("organization_channel_posts")
 }
 
 // 진사이트 카드(/companies/[slug]/links)의 채널별 표시 설정(형태·노출·순서). 설정이 없는 채널은 기본 형태로 맨 뒤에 노출
