@@ -59,9 +59,9 @@ const processors = [
     {
         name: 'NAVER Cloud Corp.',
         country: '대한민국',
-        task: '이미지·첨부 파일 저장소 운영',
-        items: '기관 등록 시 제출한 로고·첨부 파일',
-        retention: '위탁 계약 종료 시까지',
+        task: '데이터베이스 서버와 이미지·첨부 파일 저장소 운영',
+        items: '기업 등록·제휴 문의와 이전 상담 신청 내용, 진사이트 카드 연락처, 기업·기관 등록 정보와 로고·첨부 파일, 방문 기록(IP 해시값 포함)',
+        retention: '제3조의 보유 기간까지 (위탁 계약이 먼저 끝나면 계약 종료 시까지)',
     },
 ];
 
@@ -326,7 +326,7 @@ export default function PrivacyPage() {
                                     <Mail className="w-5 h-5 text-zi-primary shrink-0 mt-0.5" />
                                     <div className="text-[13.5px] leading-relaxed">
                                         <p>• <strong>담당 부서</strong>: {company.name} 개인정보보호 담당</p>
-                                        <p>• <strong>보호책임자 직책</strong>: 최고보안책임자 (CISO)</p>
+                                        <p>• <strong>개인정보 보호책임자</strong>: {company.ceo} (대표)</p>
                                         <p>• <strong>문의 이메일</strong>: <a href={`mailto:${company.email}`} className="text-zi-primary font-semibold hover:underline">{company.email}</a></p>
                                     </div>
                                 </div>
