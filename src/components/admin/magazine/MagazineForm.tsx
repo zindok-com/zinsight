@@ -12,6 +12,7 @@ import { createMagazinePost, updateMagazinePost } from '@/actions/admin/magazine
 import { Loader2, Info, Plus, Trash2, Edit3, Eye, Image as ImageIcon, Link as LinkIcon, Video, ChevronDown, ChevronUp, FileText, List, MoveVertical, Save } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ImageUpload } from '@/components/ui/image-upload';
+import { toDisclosure } from '@/config/site';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
 import { LinkInsertModal } from '@/components/admin/magazine/LinkInsertModal';
 import { VideoInsertModal } from '@/components/admin/magazine/VideoInsertModal';
@@ -366,7 +367,7 @@ export function MagazineForm({
         authorName: post?.authorName || '진사이트 편집부',
         regionId: post?.regionId || null,
         targetKeywords: post?.targetKeywords || '',
-        isPaid: post?.isPaid || false
+        disclosure: toDisclosure(post?.disclosure)
     });
 
 
@@ -783,7 +784,7 @@ export function MagazineForm({
                         onClick={() => setActiveTab('edit')}
                     >
                         <Edit3 className="w-4 h-4" />
-                        에디터
+                        편집
                     </button>
                     <button
                         type="button"
@@ -967,7 +968,7 @@ export function MagazineForm({
                                 </div>
                                 <div className="space-y-2">
                                     <div className="flex h-5 items-center">
-                                        <Label htmlFor="authorSelect" className="text-xs font-semibold text-slate-600">작성자(발행자)</Label>
+                                        <Label htmlFor="authorSelect" className="text-xs font-semibold text-slate-600">에디터</Label>
                                     </div>
                                     <Select
                                         value={formData.authorId ? String(formData.authorId) : 'default'}
@@ -1132,45 +1133,23 @@ export function MagazineForm({
                                     </p>
                                 </div>
 
-                                {/* 파트너 콘텐츠 토글 */}
-                                <div className="space-y-2 p-4 rounded-xl border-2 transition-colors duration-200"
-                                    style={{
-                                        borderColor: formData.isPaid ? '#fbbf24' : '#e2e8f0',
-                                        backgroundColor: formData.isPaid ? '#fffbeb' : '#f8fafc'
-                                    }}
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <div>
-                                            <Label className="font-bold text-sm flex items-center gap-2">
-                                                <span style={{ color: formData.isPaid ? '#b45309' : '#64748b' }}>✦</span>
-                                                파트너 콘텐츠 (유료 기사)
-                                            </Label>
-                                            <p className="text-[11px] text-slate-500 mt-0.5">
-                                                활성화 시 기사 상단·카드에 배지 표시.
-                                                ‘산학협력·교육’ 카테고리는 ‘협력 기관’, 나머지 카테고리는 ‘협찬’ 배지로 자동 적용됩니다.
-                                            </p>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            role="switch"
-                                            aria-checked={formData.isPaid}
-                                            onClick={() => setFormData({ ...formData, isPaid: !formData.isPaid })}
-                                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                                                formData.isPaid ? 'bg-amber-400' : 'bg-slate-200'
-                                            }`}
-                                        >
-                                            <span
-                                                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
-                                                    formData.isPaid ? 'translate-x-6' : 'translate-x-1'
-                                                }`}
-                                            />
-                                        </button>
-                                    </div>
-                                    {formData.isPaid && (
-                                        <p className="text-[11px] text-amber-700 font-medium pt-1 border-t border-amber-200">
-                                            ✓ {activeCategorySlug === 'edu-collab' ? '협력 기관' : '협찬'} 배지 활성화 — 기사 헤더 및 카드 목록에 표시됩니다.
-                                        </p>
-                                    )}
+                                {/* 기사 표시 (제목 위 광고·협찬 등) */}
+                                <div className="space-y-2">
+                                    <Label htmlFor="disclosure" className="font-bold text-sm">기사 표시</Label>
+                                    <Select value={formData.disclosure} onValueChange={(v) => setFormData({ ...formData, disclosure: toDisclosure(v) })}>
+                                        <SelectTrigger id="disclosure" className="bg-white">
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="none">표시 없음 (대가 없음)</SelectItem>
+                                            <SelectItem value="ad">광고 (비용을 받음, 할인가 포함)</SelectItem>
+                                            <SelectItem value="sponsored">협찬 (제품·서비스를 받음)</SelectItem>
+                                            <SelectItem value="partner">협력 기관 (교육·공공 기관 협력)</SelectItem>
+                                            <SelectItem value="operator">운영사 진독이 당사자 (진사이트 소식에도 표시)</SelectItem>
+                                            <SelectItem value="client">진독의 마케팅 고객사 (기사 대가 없음)</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <p className="text-[11px] text-slate-500">목록과 기사 본문의 제목 위에 나옵니다. 광고·협찬·협력 기관은 외부 링크에 rel=&quot;sponsored&quot;가 자동으로 붙습니다.</p>
                                 </div>
                             </div>
                         </div>
@@ -1178,7 +1157,7 @@ export function MagazineForm({
                         <div className="space-y-6 pt-6 border-t border-slate-200">
                             <div className="flex items-center justify-between">
                                 <Label className="text-lg font-bold text-slate-800">본문 내용</Label>
-                                <span className="text-xs text-slate-500 font-medium bg-slate-100 px-3 py-1 rounded-full">구조화된 텍스트 에디터</span>
+                                <span className="text-xs text-slate-500 font-medium bg-slate-100 px-3 py-1 rounded-full">구조화된 본문 편집</span>
                             </div>
 
                             {/* 리드 (Lead) */}
@@ -1643,7 +1622,7 @@ export function MagazineForm({
                             ) : (
                                 <>
                                     <Edit3 className="w-4 h-4 text-slate-500" />
-                                    에디터로 전환
+                                    편집으로 전환
                                 </>
                             )}
                         </Button>

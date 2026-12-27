@@ -1,6 +1,6 @@
 'use client';
 
-import { sponsoredBadgeLabel } from '@/config/site';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { useState } from 'react';
 import Image from 'next/image';
 import { cardImageSrc } from '@/lib/image-variants';
@@ -86,6 +86,7 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                             </span>
                         </div>
                         <Link href={`/magazine/local/${regionSlug}/${localHeadline.slug}`} className="group block cursor-pointer">
+                            <DisclosureBadge value={localHeadline.disclosure} className="mb-3" />
                             <h2 className="font-h1 text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-zi-on-surface mb-4 sm:mb-6 group-hover:text-zi-secondary transition-colors leading-tight">
                                 {localHeadline.title}
                             </h2>
@@ -179,16 +180,12 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                                     ) : (
                                         <div className="h-full w-full transition-all duration-500 group-hover:scale-105 bg-zi-surface-container" />
                                     )}
-                                    {article.isPaid && (
-                                        <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor/90 backdrop-blur-sm border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full">
-                                            {sponsoredBadgeLabel(article.category?.slug)}
-                                        </div>
-                                    )}
                                 </div>
                                 <div className="flex-1 flex flex-col justify-start">
                                     <span className="mb-2 block text-ui-label font-ui-label font-semibold uppercase tracking-wider text-zi-secondary">
                                         {categoryName}
                                     </span>
+                                    <DisclosureBadge value={article.disclosure} className="mb-2 self-start" />
                                     <h4 className="mb-2 font-h3 text-[18px] sm:text-h3 text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
                                         {article.title}
                                     </h4>

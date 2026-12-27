@@ -2,7 +2,6 @@
 
 import { prisma } from '@/lib/db';
 import { getMagazinePostPath, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
-import { sponsoredBadgeLabel } from '@/config/site';
 
 /** 메인 톱기사 1편 + 주요 기사 4편 */
 const HOME_TOP_COUNT = 5;
@@ -47,7 +46,7 @@ export async function getPublicMagazinePosts(keyword?: string, options: { exclud
 
 /**
  * 메인 지면 기사. 진사이트 소식 분류는 제외
- * - top: 톱기사·주요 기사. 관리자 '홈 노출'(isInHomeSection) 체크 기사 먼저, 그다음 최신순
+ * - top: 톱기사·주요 기사. 관리자 '홈 노출'(isInHomeSection) 체크 기사 먼저, 그 안에서 매거진 대표 기사(isPortalFeatured)가 톱기사, 나머지는 최신순
  * - latest: top에 없는 기사를 최신순으로
  */
 export async function getHomeFrontPosts() {
@@ -62,7 +61,7 @@ export async function getHomeFrontPosts() {
         summary: true,
         slug: true,
         thumbnailUrl: true,
-        isPaid: true,
+        disclosure: true,
         authorName: true,
         publishedAt: true,
         createdAt: true,
@@ -74,7 +73,7 @@ export async function getHomeFrontPosts() {
     const topRows = await prisma.magazinePost.findMany({
         where,
         select,
-        orderBy: [{ isInHomeSection: 'desc' }, { publishedAt: 'desc' }, { createdAt: 'desc' }],
+        orderBy: [{ isInHomeSection: 'desc' }, { isPortalFeatured: 'desc' }, { publishedAt: 'desc' }, { createdAt: 'desc' }],
         take: HOME_TOP_COUNT,
     });
     const latestRows = await prisma.magazinePost.findMany({
@@ -93,8 +92,7 @@ export async function getHomeFrontPosts() {
         thumbnailUrl: post.thumbnailUrl,
         categoryName: post.category.name,
         regionName: post.region?.name ?? null,
-        /** 후원 기사 배지 ('협찬'·'협력 기관'), 아니면 null */
-        sponsoredBadge: post.isPaid ? sponsoredBadgeLabel(post.category.slug) : null,
+        disclosure: post.disclosure,
         authorName: post.author?.name || post.authorName || '진사이트 편집부',
         date: post.publishedAt ?? post.createdAt,
     });
@@ -116,13 +114,13 @@ export async function getPublishedPostPaths(slugs: string[]): Promise<Record<str
     }
 }
 
-/** 진사이트 소식 목록 (/magazine/news). 기사 주소는 /magazine/tech-marketing/{slug} 그대로 */
+/** 진사이트 소식 목록 (/magazine/news). 진사이트 소식 분류와 운영사 진독이 당사자인 기사(disclosure 'operator') */
 export async function getZinsightNewsPosts() {
     return await prisma.magazinePost.findMany({
         where: { 
             status: 'PUBLISHED',
             deletedAt: null,
-            category: { slug: ZINSIGHT_NEWS_CATEGORY }
+            OR: [{ category: { slug: ZINSIGHT_NEWS_CATEGORY } }, { disclosure: 'operator' }]
         },
         include: {
             category: true,

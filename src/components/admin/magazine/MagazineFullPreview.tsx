@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { ArticleBody } from '@/components/magazine/ArticleBody';
-import { sponsoredBadgeLabel } from '@/config/site';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
+import { isPaidDisclosure } from '@/config/site';
 
 export interface MagazineFullPreviewProps {
     scrollAreaRef: React.RefObject<HTMLDivElement | null>;
@@ -18,7 +19,7 @@ export interface MagazineFullPreviewProps {
         thumbnailAlt?: string;
         thumbnailCaption?: string;
         targetKeywords?: string;
-        isPaid?: boolean;
+        disclosure?: string;
         lead: string;
         bodies: Array<{ title: string; content: string }>;
         closing: string;
@@ -61,14 +62,9 @@ export function MagazineFullPreview({
                                     {regionName}
                                 </span>
                             )}
-                            {formData.isPaid && (
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2.5 py-1 rounded-full flex items-center gap-1">
-                                    <span aria-hidden="true">✦</span>
-                                    {sponsoredBadgeLabel(categorySlug)}
-                                </span>
-                            )}
                         </div>
 
+                        <DisclosureBadge value={formData.disclosure} className="mb-3" />
                         <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                             {formData.title || <span className="text-slate-300">제목이 여기에 표시됩니다</span>}
                         </h1>
@@ -108,7 +104,7 @@ export function MagazineFullPreview({
                     {/* 본문 — 공개 페이지와 같은 렌더러. 링크는 편집 화면을 벗어나지 않게 모두 새 탭 */}
                     <ArticleBody
                         structured={{ lead: formData.lead, bodies: formData.bodies, closing: formData.closing, closingHighlight: !!formData.closingHighlight }}
-                        sponsoredLinks={!!formData.isPaid}
+                        sponsoredLinks={isPaidDisclosure(formData.disclosure)}
                         forceNewTab
                     />
                 </div>

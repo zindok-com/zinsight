@@ -10,6 +10,7 @@ import { ProfileSectionNav } from '@/components/public/company-profile/profile/P
 import { ProfileTimelineList } from '@/components/public/company-profile/profile/ProfileTimelineList';
 import { ProfileVideo } from '@/components/public/company-profile/profile/ProfileVideo';
 import { BrandIcon } from '@/components/public/company-profile/links/BrandIcon';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { siteConfig } from '@/config/site';
 import { channelSameAs, primaryHomepage, profileHeaderChannels, type ChannelType } from '@/lib/org-channels';
 import { sanitizeHref, safeHttpUrl } from '@/lib/utils';
@@ -290,6 +291,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
             url: article.url ?? undefined,
             isMagazine: !!article.isMagazine,
             category: '진사이트 매거진',
+            disclosure: article.disclosure,
             thumbnailUrl: article.thumbnailUrl ?? null,
             pubDate: article.pub_date,
         })
@@ -715,6 +717,7 @@ function ArticleTimelineRow({ dateLabel, article }: { dateLabel: string | null; 
             <TimelineDate label={dateLabel} />
             <div className="min-w-0 flex-1">
                 <p className={`mb-0.5 text-xs font-semibold ${article.isMagazine ? 'text-zi-brand' : 'text-zi-text-meta'}`}>{article.category}</p>
+                <DisclosureBadge value={article.disclosure} className="mb-1" />
                 <h3>
                     {article.url ? (
                         article.isMagazine ? (

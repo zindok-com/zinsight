@@ -1,4 +1,5 @@
-import { siteConfig, sponsoredBadgeLabel } from '@/config/site';
+import { siteConfig } from '@/config/site';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { cardImageSrc } from '@/lib/image-variants';
@@ -132,6 +133,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                 </span>
                             </div>
                             <Link href={getPostUrl(featuredPost)} className="group block cursor-pointer">
+                                <DisclosureBadge value={featuredPost.disclosure} className="mb-3" />
                                 <h2 className="font-h1 text-[22px] sm:text-[28px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 group-hover:text-zi-secondary transition-colors">
                                     {featuredPost.title}
                                 </h2>
@@ -234,16 +236,12 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                             ) : (
                                                 <div className="h-full w-full transition-all duration-500 group-hover:scale-105 bg-zi-surface-container" />
                                             )}
-                                            {(article as any).isPaid && (
-                                                <div className="absolute top-2 right-2 z-10 text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor/90 backdrop-blur-sm border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full">
-                                                    {sponsoredBadgeLabel((article as any).category?.slug)}
-                                                </div>
-                                            )}
                                         </div>
                                         <div className="flex-1 flex flex-col justify-start">
                                             <span className="mb-2 block text-ui-label font-ui-label font-semibold uppercase tracking-wider text-zi-secondary">
                                                 {article.region?.name ? `${article.region.name} • ${categoryLabel}` : categoryLabel}
                                             </span>
+                                            <DisclosureBadge value={article.disclosure} className="mb-2 self-start" />
                                             <h4 className="mb-2 font-h3 text-[18px] sm:text-h3 text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
                                                 {article.title}
                                             </h4>
@@ -283,6 +281,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                                 </h3>
                                 {sideArticles.map((article) => (
                                     <Link key={article.id} href={getPostUrl(article)} className="group cursor-pointer block">
+                                        <DisclosureBadge value={article.disclosure} className="mb-1.5" />
                                         <h4 className="font-h3 text-[18px] leading-snug text-zi-primary mb-2 group-hover:text-zi-secondary transition-colors">
                                             {article.title}
                                         </h4>

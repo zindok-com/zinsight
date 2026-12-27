@@ -133,8 +133,9 @@ model MagazinePost {
   isLocalFeatured    Boolean @default(false) // 로컬 지면 피처드 (대표) 여부
 
   // 비즈니스 모델(BM) 관련 필드
-  isPaid Boolean @default(false) // 유료 기사 여부 (8만원 모델)
-  price  Int     @default(0) // 실제 결제 금액 (할인 적용 등 기록용)
+  isPaid     Boolean @default(false) // 대가를 받은 기사 여부. disclosure 저장 때 함께 맞춘다
+  disclosure String  @default("none") @db.VarChar(20) // 제목 위 표시: none | ad | sponsored | partner | operator | client
+  price      Int     @default(0) // 실제 결제 금액 (할인 적용 등 기록용)
 
   // 외부 배포 추적 (업셀링 고정수입 관리용)
   isCrossPosted Boolean @default(false) // 고객사 워드프레스/블로그 배포 여부

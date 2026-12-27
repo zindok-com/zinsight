@@ -327,6 +327,7 @@ export async function getRadarCompanyDetail(companyIdOrSlug: number | string) {
             summary: post.summary || parsedLead,
             keywords: [],
             isMagazine: true,
+            disclosure: post.disclosure as string,
             thumbnailUrl: post.thumbnailUrl ?? null,
         };
     });

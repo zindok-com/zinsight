@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getZinsightNewsPosts } from '@/actions/public/magazine-actions';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { cardImageSrc } from '@/lib/image-variants';
 import { buildSocialMetadata, getMagazinePostPath, pageTitle, SITE_BASE_URL } from '@/lib/site';
 import { formatMagazineDate } from '@/lib/magazine-date';
@@ -60,6 +61,7 @@ export default async function ZinsightNewsPage() {
                                                 <div className="h-full w-full bg-zi-surface-container" />
                                             )}
                                         </div>
+                                        <DisclosureBadge value={post.disclosure} className="mb-2 self-start" />
                                         <h2 className="mb-2 line-clamp-2 font-h3 text-[18px] sm:text-h3 leading-snug text-zi-primary transition-colors group-hover:text-zi-secondary">
                                             {post.title}
                                         </h2>

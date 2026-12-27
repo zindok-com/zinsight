@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { cardImageSrc } from '@/lib/image-variants';
 import { ArrowLeft, BookOpen, Calendar, ChevronRight } from 'lucide-react';
 import { getPublicAuthorBySlug } from '@/actions/admin/author-actions';
@@ -132,6 +133,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                     <span className="mb-3.5 block text-ui-label font-ui-label font-bold uppercase tracking-wider text-zi-brand">
                                         {categoryLabel}
                                     </span>
+                                    <DisclosureBadge value={post.disclosure} className="mb-3 self-start" />
                                     <h3 className="mb-3 font-h3 text-h3 text-zi-primary group-hover:text-zi-brand transition-colors leading-snug">
                                         {post.title}
                                     </h3>

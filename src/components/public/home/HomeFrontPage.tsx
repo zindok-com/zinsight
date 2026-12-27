@@ -5,6 +5,7 @@ import { ArrowRight, Building2, ChevronRight } from 'lucide-react';
 import type { getHomeFrontPosts } from '@/actions/public/magazine-actions';
 import { siteConfig } from '@/config/site';
 import { getAboutLink } from '@/config/navigation';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
 import { cardImageSrc } from '@/lib/image-variants';
 import { formatMagazineDate } from '@/lib/magazine-date';
 import { cn } from '@/lib/utils';
@@ -185,14 +186,12 @@ function SectionTitle({ id, more, children }: { id: string; more?: { href: strin
     );
 }
 
-/** 지역·분류와 후원 표기. 후원 배지는 사진이 없어도 보이도록 제목 위에 둔다 */
+/** 지역·분류와 광고·협찬 등 표시. 표시는 사진이 없어도 보이도록 제목 위에 둔다 */
 function PostLabel({ post }: { post: FrontPost }) {
     return (
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-zi-brand">
             <span>{[post.regionName, post.categoryName].filter(Boolean).join(' · ')}</span>
-            {post.sponsoredBadge && (
-                <span className="rounded bg-zi-sponsor px-1.5 py-0.5 text-[11px] font-bold text-zi-sponsor-foreground">{post.sponsoredBadge}</span>
-            )}
+            <DisclosureBadge value={post.disclosure} />
         </p>
     );
 }

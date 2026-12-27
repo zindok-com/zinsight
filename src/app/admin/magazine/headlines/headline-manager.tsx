@@ -174,7 +174,7 @@ export function HeadlineManager({ initialPosts }: { initialPosts: any[] }) {
                             <Home className="w-5 h-5 text-indigo-600" />
                             <div>
                                 <h4 className="text-sm font-bold text-slate-800">홈 화면 톱·주요 기사 현황</h4>
-                                <p className="text-xs text-slate-500">지정한 기사 중 최신 5편이 톱기사 1편·주요 기사 4편으로 나오고, 나머지는 최신 기사에 나옵니다.</p>
+                                <p className="text-xs text-slate-500">지정한 기사 중 매거진 대표 기사(메인 Hero)가 톱기사로, 최신 4편이 주요 기사로 나옵니다. 대표 기사를 지정하지 않으면 가장 최신 기사가 톱기사입니다.</p>
                             </div>
                         </div>
                         <Badge className="bg-indigo-600 text-white text-sm py-1 px-3">

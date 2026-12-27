@@ -164,6 +164,7 @@ export default async function AboutPage() {
                             </li>
                         ))}
                     </ul>
+                    <p className="mt-5 text-[14px] leading-relaxed text-zi-on-surface-variant break-keep">{about.disclosureNote}</p>
                 </div>
             </section>
 

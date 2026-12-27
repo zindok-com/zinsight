@@ -145,6 +145,8 @@ export interface RadarTimelineArticle {
     url?: string;
     isMagazine: boolean;
     category: string;
+    /** 제목 위 광고·협찬 등 표시 (매거진 기사만) */
+    disclosure?: string;
     thumbnailUrl: string | null;
     pubDate: Date | string | null;
 }

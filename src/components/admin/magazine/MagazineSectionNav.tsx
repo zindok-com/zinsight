@@ -247,7 +247,7 @@ export function MagazineRoutingGuide({
                             </div>
                             <div className="space-y-1">
                                 <span className="font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded text-[10px]">산학협력 · 교육 (EDU_COLLAB)</span>
-                                <p className="text-slate-500">지역 대학과 산학협력단의 협력 사업, 인재양성 프로그램 소식. isPaid 시 &apos;협력 기관&apos; 배지 표시.</p>
+                                <p className="text-slate-500">지역 대학과 산학협력단의 협력 사업, 인재양성 프로그램 소식.</p>
                             </div>
                             <p className="text-[10px] text-emerald-600 font-semibold mt-1">※ 로컬 기사는 반드시 &apos;연계 지역&apos;을 지정해야 합니다.</p>
                         </div>

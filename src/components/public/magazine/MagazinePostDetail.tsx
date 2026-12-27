@@ -4,8 +4,16 @@ import { Building2, ArrowRight } from 'lucide-react';
 import { PreferredSourceButton } from '@/components/public/magazine/PreferredSourceButton';
 import { ArticleTracker } from '@/components/public/analytics/ArticleTracker';
 import { serializeJsonLd } from '@/lib/site';
-import { magazineCategoryLabel, siteConfig, sponsoredBadgeLabel } from '@/config/site';
+import { isPaidDisclosure, magazineCategoryLabel, toDisclosure } from '@/config/site';
 import { ArticleBody, parseArticleContent } from '@/components/magazine/ArticleBody';
+import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
+
+/** 대가를 받은 기사의 끝 고지문 */
+const PAID_NOTICES: Partial<Record<ReturnType<typeof toDisclosure>, string>> = {
+    ad: '이 기사는 비용을 받고 제작한 광고입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.',
+    sponsored: '이 기사는 기업의 의뢰로 제작한 파트너 콘텐츠(협찬)입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.',
+    partner: '본 콘텐츠는 진사이트와 협력 관계에 있는 기관의 의뢰로 제작된 콘텐츠입니다. 콘텐츠의 편집 방향과 서술 방식은 진사이트 편집부가 독립적으로 결정합니다.',
+};
 
 interface MagazinePostDetailProps {
     post: any;
@@ -66,23 +74,10 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                                         {post.region.name}
                                     </span>
                                 )}
-                                {post.isPaid && (
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2.5 py-1 rounded-full flex items-center gap-1">
-                                        <span aria-hidden="true">✦</span>
-                                        {sponsoredBadgeLabel(post.category?.slug)}
-                                    </span>
-                                )}
                             </div>
 
-                            {/* 모바일 파트너 표시 (스폰서드 콘텐츠 법적 고지용) */}
-                            {post.isPaid && (
-                                <div className="sm:hidden mb-2.5">
-                                    <span className="inline-flex text-[11px] font-bold uppercase tracking-wider text-zi-sponsor-foreground bg-zi-sponsor border border-zi-sponsor-foreground/20 px-2 py-0.5 rounded-full items-center gap-1">
-                                        <span aria-hidden="true">✦</span>
-                                        {sponsoredBadgeLabel(post.category?.slug)}
-                                    </span>
-                                </div>
-                            )}
+                            {/* 광고·협찬 등 표시 (모든 화면 폭에서 제목 바로 위) */}
+                            <DisclosureBadge value={post.disclosure} className="mb-3" />
 
                             <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                                 {post.title}
@@ -130,7 +125,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                         <ArticleBody
                             structured={parsedContent}
                             legacyContent={post.content}
-                            sponsoredLinks={!!post.isPaid}
+                            sponsoredLinks={isPaidDisclosure(post.disclosure)}
                         />
 
                         {/* 관련 태그 */}
@@ -211,14 +206,9 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                             );
                         })()}
 
-                        {/* isPaid 기사 하단 편집 독립성 고지 */}
-
-                        {post.isPaid && (
+                        {PAID_NOTICES[toDisclosure(post.disclosure)] && (
                             <p className="mt-8 text-[11px] text-zi-outline leading-relaxed border-t border-zi-divider pt-5 italic">
-                                {post.category?.slug === 'edu-collab'
-                                    ? '본 콘텐츠는 진사이트와 협력 관계에 있는 기관의 의뢰로 제작된 콘텐츠입니다. 콘텐츠의 편집 방향과 서술 방식은 진사이트 편집부가 독립적으로 결정합니다.'
-                                    : `이 기사는 기업의 의뢰로 제작한 ${siteConfig.sponsorship.name}입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.`
-                                }
+                                {PAID_NOTICES[toDisclosure(post.disclosure)]}
                             </p>
                         )}
                     </div>

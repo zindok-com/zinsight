@@ -1,4 +1,4 @@
-import { magazineCategoryLabel, sponsoredBadgeLabel } from '@/config/site';
+import { disclosureLabel, isPaidDisclosure, magazineCategoryLabel } from '@/config/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const tags = [
         categoryLabel,
         post.region?.name || '로컬',
-        ...(post.isPaid ? [sponsoredBadgeLabel(post.category?.slug)] : []),
+        ...(isPaidDisclosure(post.disclosure) ? [disclosureLabel(post.disclosure)!] : []),
         ...post.organizations.map((po: any) => po.organization.company_name),
         ...(post.targetKeywords
             ? post.targetKeywords.split(',').map((t: string) => t.trim()).filter(Boolean)
@@ -198,7 +198,7 @@ export default async function LocalDetailPage({ params }: PageProps) {
     const ldKeywords = [
         ldCategoryLabel,
         post.region?.name || '로컬',
-        ...(post.isPaid ? [sponsoredBadgeLabel(post.category?.slug), 'Sponsored Content'] : []),
+        ...(isPaidDisclosure(post.disclosure) ? [disclosureLabel(post.disclosure)!, 'Sponsored Content'] : []),
         ...post.organizations.map((po: any) => po.organization.company_name),
         ...(post.targetKeywords
             ? post.targetKeywords.split(',').map((t: string) => t.trim()).filter(Boolean)
@@ -284,7 +284,7 @@ export default async function LocalDetailPage({ params }: PageProps) {
                         'sameAs': `${baseUrl}/companies/${po.organization.slug || po.organization.id}`
                     })),
                 ],
-                ...(post.isPaid && post.organizations.length > 0 ? {
+                ...(isPaidDisclosure(post.disclosure) && post.organizations.length > 0 ? {
                     'isAccessibleForFree': true,
                     'sponsor': {
                         '@type': post.category?.slug === 'edu-collab'

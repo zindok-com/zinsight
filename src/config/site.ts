@@ -101,7 +101,7 @@ export const siteConfig = {
     identity: {
         /** 서비스 지역 표기 (한 순서로 통일) */
         serviceAreas: SERVICE_AREAS,
-        slogan: 'AI가 가장 먼저 찾는 기업으로 만듭니다',
+        slogan: 'AI가 찾을 수 있는 기업 정보를 만듭니다',
         /** 보조 문구 (소개 페이지 슬로건 위) */
         tagline: 'SEO·AEO·GEO 통합 기업 미디어 플랫폼',
         heroDescription:
@@ -167,6 +167,9 @@ export const siteConfig = {
         },
         identity: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다.',
         metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필이 하는 일, 걸어온 길, 운영사 진독(ZINDOK)을 소개합니다.',
+        /** 기사 표시(광고·협찬 등) 뜻 한 줄. 표시 문구는 disclosureLabels */
+        disclosureNote:
+            "기사 제목 위의 '광고'는 비용을 받은 기사, '협찬'은 제품이나 서비스를 받은 기사, '협력 기관'은 교육·공공 기관과 협력한 기사입니다. 운영사 진독이 당사자이거나 진독의 마케팅 고객사인 기사에는 그 관계를 적습니다.",
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
         showEditorial: false,
         /** 편집 원칙 (초안). {correctionEmail}은 company.correctionEmail로 바뀜 */
@@ -179,11 +182,11 @@ export const siteConfig = {
         ],
         /** 후원 콘텐츠 표기 정책 (초안) */
         sponsorshipPolicy: [
-            "기업·기관이 비용을 내거나 제휴 계약으로 의뢰한 기사는 '파트너 콘텐츠(협찬)'로 분류하고 '협찬' 배지를 붙입니다. 교육·공공 기관과의 협력 기사는 '협력 기관'으로 표시합니다.",
-            '표시 위치: 기사 제목 위 배지, 매거진 목록과 메인 카드의 배지, 기사 끝 고지문.',
-            "후원 기사 안의 외부 링크에는 rel=\"sponsored\"를 붙입니다.",
-            "운영사 진독이 당사자인 기사(협약·공동 사업 등)는 기사 끝에 '운영사 진독이 참여한 협약입니다'처럼 이해관계를 밝힙니다.",
-            '후원 여부와 관계없이 편집 원칙을 똑같이 적용합니다.',
+            "비용을 받은 기사에는 '광고', 제품이나 서비스를 받은 기사에는 '협찬'을 붙입니다. 교육·공공 기관과의 협력 기사는 '협력 기관'으로 표시합니다.",
+            '표시 위치: 메인·매거진·기업 프로필의 기사 목록과 기사 본문에서 모두 제목 위.',
+            "광고·협찬·협력 기관 기사 안의 외부 링크에는 rel=\"sponsored\"를 붙입니다.",
+            "운영사 진독이 당사자인 기사에는 '운영사 진독이 참여한 소식입니다', 대가 없이 쓴 마케팅 고객사 기사에는 '운영사 진독의 마케팅 고객사입니다'를 붙입니다.",
+            '표시 여부와 관계없이 편집 원칙을 똑같이 적용합니다.',
             "운영사 진독의 자체 소식은 '진사이트 소식'으로 따로 분류합니다.",
         ],
         /**
@@ -199,12 +202,13 @@ export const siteConfig = {
         ] as AboutTimelineItem[],
     },
 
-    /** 후원(유료) 기사 표기. 기사 isPaid 기준 */
-    sponsorship: {
-        name: '파트너 콘텐츠(협찬)',
-        badge: '협찬',
-        /** 교육·공공 협력(분류 edu-collab) 배지 */
-        eduBadge: '협력 기관',
+    /** 기사 제목 위 표시. 값은 magazine_posts.disclosure ('none'이면 표시 없음) */
+    disclosureLabels: {
+        ad: '광고',
+        sponsored: '협찬',
+        partner: '협력 기관',
+        operator: '운영사 진독이 참여한 소식입니다',
+        client: '운영사 진독의 마케팅 고객사입니다',
     },
 
     /**
@@ -304,14 +308,27 @@ export const siteConfig = {
     ] as AiCitationCase[],
 };
 
-/** 후원 기사 배지 문구: 교육·공공 협력 분류는 '협력 기관', 그 외 '협찬' */
 /** 기사 분류 표시 이름: DB 분류 이름 그대로, 없으면 '매거진' (배지·article:tag·JSON-LD keywords 공통) */
 export function magazineCategoryLabel(category?: { name?: string | null } | null): string {
     return category?.name?.trim() || '매거진';
 }
 
-export function sponsoredBadgeLabel(categorySlug?: string | null): string {
-    return categorySlug === 'edu-collab' ? siteConfig.sponsorship.eduBadge : siteConfig.sponsorship.badge;
+export type Disclosure = 'none' | keyof typeof siteConfig.disclosureLabels;
+
+/** DB 값 → 표시 종류. 모르는 값은 'none' */
+export function toDisclosure(value?: string | null): Disclosure {
+    return value && Object.hasOwn(siteConfig.disclosureLabels, value) ? (value as Disclosure) : 'none';
+}
+
+/** 기사 제목 위 표시 문구. 표시가 없으면 null */
+export function disclosureLabel(value?: string | null): string | null {
+    const kind = toDisclosure(value);
+    return kind === 'none' ? null : siteConfig.disclosureLabels[kind];
+}
+
+/** 대가를 받은 기사(광고·협찬·협력 기관)인지. 외부 링크 rel="sponsored"와 기사 끝 고지 기준 */
+export function isPaidDisclosure(value?: string | null): boolean {
+    return ['ad', 'sponsored', 'partner'].includes(toDisclosure(value));
 }
 
 /** 헤더·푸터의 새 페이지 링크는 공개 후에만 노출 */

@@ -2,6 +2,7 @@
 
 import { requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/db';
+import { isPaidDisclosure, toDisclosure } from '@/config/site';
 import { revalidatePath } from 'next/cache';
 
 interface RevalidateOptions {
@@ -174,7 +175,7 @@ const ALLOWED_POST_KEYS = new Set([
     'structuredData', 'faqData', 'targetKeywords',
     'authorName', 'authorId', 'status', 'viewCount',
     'isInHomeSection', 'isPortalFeatured', 'portalSidePriority',
-    'isLocalFeatured', 'isPaid', 'price',
+    'isLocalFeatured', 'disclosure', 'price',
     'isCrossPosted', 'externalLinks', 'publishedAt', 'deletedAt'
 ]);
 
@@ -184,6 +185,10 @@ function sanitizeMagazinePostData(raw: Record<string, any>) {
         if (ALLOWED_POST_KEYS.has(key)) {
             clean[key] = value;
         }
+    }
+    if ('disclosure' in clean) {
+        clean.disclosure = toDisclosure(clean.disclosure);
+        clean.isPaid = isPaidDisclosure(clean.disclosure);
     }
     return clean;
 }
@@ -198,7 +203,7 @@ export async function createMagazinePost(data: {
     status?: string;
     regionId?: number | null;
     targetKeywords?: string | null;
-    isPaid?: boolean;
+    disclosure?: string;
 }) {
     await requireAdmin();
     try {
@@ -276,7 +281,7 @@ export async function updateMagazinePost(id: number, data: {
     status?: string;
     regionId?: number | null;
     targetKeywords?: string | null;
-    isPaid?: boolean;
+    disclosure?: string;
 }) {
     await requireAdmin();
     try {
