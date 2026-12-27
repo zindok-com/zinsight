@@ -35,7 +35,7 @@ export function parseArticleContent(content: string | null | undefined): Article
 }
 
 interface LinkOptions {
-    /** 대가를 받은 기사(광고·협찬·협력 기관)면 사이트 밖 링크에 모두 rel="sponsored" */
+    /** 대가를 받은 기사(광고·협찬)면 사이트 밖 링크에 모두 rel="sponsored" */
     sponsoredLinks: boolean;
     /** 미리보기: 내부 링크도 새 탭으로 열어 편집 화면을 벗어나지 않게 */
     forceNewTab: boolean;

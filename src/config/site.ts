@@ -169,7 +169,7 @@ export const siteConfig = {
         metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필이 하는 일, 걸어온 길, 운영사 진독(ZINDOK)을 소개합니다.',
         /** 기사 표시(광고·협찬 등) 뜻 한 줄. 표시 문구는 disclosureLabels */
         disclosureNote:
-            "기사 제목 위의 '광고'는 비용을 받은 기사, '협찬'은 제품이나 서비스를 받은 기사, '협력 기관'은 교육·공공 기관과 협력한 기사입니다. 운영사 진독이 당사자이거나 진독의 마케팅 고객사인 기사에는 그 관계를 적습니다.",
+            "기사 제목 위의 '광고'는 비용을 받은 기사, '협찬'은 제품이나 서비스를 받은 기사, '협력 기관'은 진독과 지산학 협력 관계인 기관을 대가 없이 다룬 기사입니다. 운영사 진독이 당사자이거나 진독의 마케팅 고객사인 기사에는 그 관계를 적습니다.",
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
         showEditorial: false,
         /** 편집 원칙 (초안). {correctionEmail}은 company.correctionEmail로 바뀜 */
@@ -182,9 +182,9 @@ export const siteConfig = {
         ],
         /** 후원 콘텐츠 표기 정책 (초안) */
         sponsorshipPolicy: [
-            "비용을 받은 기사에는 '광고', 제품이나 서비스를 받은 기사에는 '협찬'을 붙입니다. 교육·공공 기관과의 협력 기사는 '협력 기관'으로 표시합니다.",
+            "비용을 받은 기사에는 '광고', 제품이나 서비스를 받은 기사에는 '협찬'을 붙입니다. 진독과 지산학 협력 관계인 기관을 대가 없이 다룬 기사는 '협력 기관'으로 표시합니다.",
             '표시 위치: 메인·매거진·기업 프로필의 기사 목록과 기사 본문에서 모두 제목 위.',
-            "광고·협찬·협력 기관 기사 안의 외부 링크에는 rel=\"sponsored\"를 붙입니다.",
+            "광고·협찬 기사 안의 외부 링크에는 rel=\"sponsored\"를 붙입니다.",
             "운영사 진독이 당사자인 기사에는 '운영사 진독이 참여한 소식입니다', 대가 없이 쓴 마케팅 고객사 기사에는 '운영사 진독의 마케팅 고객사입니다'를 붙입니다.",
             '표시 여부와 관계없이 편집 원칙을 똑같이 적용합니다.',
             "운영사 진독의 자체 소식은 '진사이트 소식'으로 따로 분류합니다.",
@@ -326,9 +326,9 @@ export function disclosureLabel(value?: string | null): string | null {
     return kind === 'none' ? null : siteConfig.disclosureLabels[kind];
 }
 
-/** 대가를 받은 기사(광고·협찬·협력 기관)인지. 외부 링크 rel="sponsored"와 기사 끝 고지 기준 */
+/** 대가를 받은 기사(광고·협찬)인지. 외부 링크 rel="sponsored"와 기사 끝 고지 기준 */
 export function isPaidDisclosure(value?: string | null): boolean {
-    return ['ad', 'sponsored', 'partner'].includes(toDisclosure(value));
+    return ['ad', 'sponsored'].includes(toDisclosure(value));
 }
 
 /** 헤더·푸터의 새 페이지 링크는 공개 후에만 노출 */

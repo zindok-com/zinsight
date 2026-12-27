@@ -1144,12 +1144,12 @@ export function MagazineForm({
                                             <SelectItem value="none">표시 없음 (대가 없음)</SelectItem>
                                             <SelectItem value="ad">광고 (비용을 받음, 할인가 포함)</SelectItem>
                                             <SelectItem value="sponsored">협찬 (제품·서비스를 받음)</SelectItem>
-                                            <SelectItem value="partner">협력 기관 (교육·공공 기관 협력)</SelectItem>
+                                            <SelectItem value="partner">협력 기관 (지산학 협력, 대가 없음)</SelectItem>
                                             <SelectItem value="operator">운영사 진독이 당사자 (진사이트 소식에도 표시)</SelectItem>
                                             <SelectItem value="client">진독의 마케팅 고객사 (기사 대가 없음)</SelectItem>
                                         </SelectContent>
                                     </Select>
-                                    <p className="text-[11px] text-slate-500">목록과 기사 본문의 제목 위에 나옵니다. 광고·협찬·협력 기관은 외부 링크에 rel=&quot;sponsored&quot;가 자동으로 붙습니다.</p>
+                                    <p className="text-[11px] text-slate-500">목록과 기사 본문의 제목 위에 나옵니다. 광고·협찬은 외부 링크에 rel=&quot;sponsored&quot;가 자동으로 붙습니다.</p>
                                 </div>
                             </div>
                         </div>
