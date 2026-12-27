@@ -9,6 +9,7 @@ import { updateCompany } from '@/actions/company-actions';
 import { useUnsavedGuard } from '@/hooks/use-unsaved-guard';
 import { prepareChannels } from '@/lib/org-channels';
 import { channelInputsOf } from './OfficialChannelsEditor';
+import { ChannelNewsManager } from './ChannelNewsManager';
 import { CompanyArticlesPanel, type LinkedArticle } from './CompanyArticlesPanel';
 import { OrgAdminHeader } from './OrgAdminHeader';
 import { SectionTabs, useSection, type SectionItem } from './SectionTabs';
@@ -106,8 +107,9 @@ export function CompanyEditClient({ company, regions, initialSection }: Props) {
                 <div hidden={section !== 'intro'}>
                     <IntroSection form={form} patch={patch} />
                 </div>
-                <div hidden={section !== 'contact'}>
+                <div hidden={section !== 'contact'} className="space-y-6">
                     <ContactSection form={form} patch={patch} />
+                    <ChannelNewsManager organizationId={company.id} reloadKey={savedSnapshot} />
                 </div>
                 <div hidden={section !== 'articles'}>
                     <CompanyArticlesPanel articles={articles} />
