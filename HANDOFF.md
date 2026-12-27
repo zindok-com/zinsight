@@ -1,5 +1,5 @@
 # HANDOFF — zinsight
-갱신: 2026-12-28 02:02 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-28 02:55 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: feat/channel-news(로컬, push·배포 안 함) · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 사이트 점검(../biz/TASK_사이트점검_1226_zinsight.md) 확정 항목은 배포 완료. 남은 결정이 오면 이어서 반영하고, 진사이트 카드·조직 관리 운영 확인을 마무리한다.
@@ -55,13 +55,16 @@
 
 - 완료: aeo-check 요청 게시판의 파트너 9곳 첫 기사일 회신(COLLAB.md 4번, 12-28)
 - 완료(조사만): 뉴데이 색인 — 프로필 1·기사 3 모두 200, sitemap 포함, noindex 없음, canonical 정상, 서로 링크됨. 사이트 쪽 막힘은 없음. 실제 색인은 서치콘솔에서 사용자 확인
-- 진행 중: 공식 채널 모아보기(../biz/TASK_채널모아보기_zinsight.md) — 현재 구조 조사와 시안까지. 코드·DB 변경 없음, 사용자 승인 대기
-  - 채널은 organization_channels 하나를 프로필·카드가 같이 씀. 글 저장 표는 없어 새로 필요(운영 마이그레이션). 카드 통계는 link_key 방식 재사용 가능
-  - 등록 채널(운영 12-28): 네이버 블로그 3곳(zindok·juwonsolutions·newday), 유튜브 4곳(aba·juwonsolutions·theums·urang), 인스타그램 7곳. 블로그 RSS·유튜브 피드 모두 응답 확인
-  - 진독 블로그는 마지막 글이 2026-06-18이고 제목에 마케팅·견적 문구가 있어 첫 적용은 주원솔루션즈가 적합(제안)
+- 구현 완료·배포 전: 공식 채널 소식 (브랜치 feat/channel-news) — 원본은 ../biz/TASK_채널모아보기_zinsight.md
+  - 블로그 RSS·유튜브 피드는 매일 04시(KST) Vercel Cron이 갱신(/api/cron/channel-news), 실패하면 저장된 글 유지. 인스타그램은 관리자가 게시물 주소를 넣음
+  - 관리자: 프로필 편집 > 채널·문의 > 공식 채널 소식에서 채널별 켜기·지금 갱신·글 숨기기(즉시 반영). 기본은 전부 꺼짐이라 배포만으로 화면이 바뀌지 않음
+  - 프로필은 채널당 3개(#channel-news), 카드는 채널당 최신 1개씩 최대 2개. 카드 통계 키는 news:{채널 id}, news(모두 보기)
+  - 채널 주소를 다른 채널로 바꾸면 저장된 글을 지우고 소식을 끔
+  - 마이그레이션 20261228200000: 개발 DB 적용됨, 운영은 배포 때 자동 적용. 개발 DB는 주원솔루션즈 2개 채널만 켜 둠
 
 ## 다음 할 일 (우선순위 순)
-- (사용자) 채널 모아보기 시안 승인, 첫 적용 회사 결정 → 승인되면 구현
+- (사용자) 채널 소식 배포 승인(main 병합·push). 배포 뒤 주원솔루션즈에 공식 채널 확인을 받고 운영 관리자에서 켜기 → 켠 날 ../aeo-check/COLLAB.md 3번 표에 기록
+- 네이버 RSS·유튜브 피드 이용 약관은 공식 문서로 확인하지 못함. 운영에서 켜기 전에 확인
 - (사용자) 약관·방침 전문가 검토 맡길 곳. 약관은 7일 전 게시라 12-29부터 내용을 고치면 시행일(2027-01-04)도 미뤄야 함
 - (사용자) Vercel Cron Jobs에서 문의 자동 삭제가 도는지, 운영 관리자 기사 편집의 '기사 표시'가 보이는지 확인
 - (사용자) A4 대림대 사업단 시작 연도, 영문 표기(Zindok/ZINDOK) 사업자등록증 확인 → 답이 오면 반영
@@ -102,6 +105,7 @@
 - 운영 DB 조회(12-17~): ssh -N ncp-db 터널(로컬 23306) + .env.local의 PROD_READONLY_DATABASE_URL(조회 전용 계정). 이 값의 호스트는 터널이 아니라서 접속할 때 호스트만 127.0.0.1:23306으로 바꿔 씀. env 파일 내용 읽기는 권한 규칙으로 막힘
 - 개발 DB(zinsight-db 터널, MariaDB 10.6)는 예전 운영 사본으로 보임(추정): 조직 번호가 운영과 같음. 단 daelim-college처럼 사본 이후 생긴 조직은 없음
 - 조직 235번은 8월에 '대림대학교'(daelim-uc)였다가 부트캠프 사업단(daelim-university-bootcamp)으로 바뀐 조직. 측정 대상 daelim-college와 다름
+- feat/channel-news를 push하면 Vercel 미리보기 빌드도 migrate deploy를 돌릴 수 있음(어느 DB인지 미확인). 배포 승인 전에는 push하지 않음
 - dev 서버 실행 중 next typegen·pnpm build 금지 (멈춘 뒤 build, 끝나면 preview_start zinsight-dev)
 - 이 PC: python은 스토어 스텁, 파일 일괄 수정은 node. 소스는 CRLF. tsx 미설치(.ts 임시 실행은 node --experimental-strip-types, 패키지는 createRequire로 불러옴). gh CLI 없음
 - GA4 조회는 운영 호스트만 센다(withProductionHost) → 개발 서버 화면 수치 = 운영 방문 수치
@@ -111,6 +115,7 @@
 - aeo-check 폴더는 고객 자료라 이 저장소에 복사하지 않음(위치만 안내)
 
 ## 핵심 파일
+- src/lib/channel-news.ts(피드 해석·표시 개수) · channel-news-store.ts(갱신·조회) · src/app/admin/companies/[id]/ChannelNewsManager.tsx — 공식 채널 소식
 - src/app/admin/cards/ · src/actions/admin/org-card-actions.ts — 카드 등록·공개, QR 연결 화면
 - src/lib/card-theme.ts · src/components/public/company-profile/links/ThemedLinkPage.tsx · card-themes.module.css — 카드 테마(색·명암비 자동 보정, 배치, 스타일)
 - src/lib/analytics/page-scope.ts — GA4·GSC 조회 범위(프로필 정확 경로, 기사 정규식)
