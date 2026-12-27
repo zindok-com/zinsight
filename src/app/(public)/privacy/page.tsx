@@ -57,6 +57,13 @@ const processors = [
         retention: '조회 시점에만 전송 (회사는 원문 IP를 저장하지 않음)',
     },
     {
+        name: 'Resend, Inc.',
+        country: '미국',
+        task: '기업 등록·제휴 문의 접수 알림 메일 발송',
+        items: '회사명, 담당자명, 전화번호 또는 이메일, 관심 항목, 메시지, 문의 전 방문 페이지, 유입 경로(UTM)',
+        retention: '위탁 계약 종료 시까지 (발송 기록은 Resend 정책에 따른 기간 보관)',
+    },
+    {
         name: 'NAVER Cloud Corp.',
         country: '대한민국',
         task: '데이터베이스 서버와 이미지·첨부 파일 저장소 운영',
@@ -225,7 +232,7 @@ export default function PrivacyPage() {
                                         </div>
                                     ))}
                                 </div>
-                                <p className="text-[13.5px]">국외 이전은 서비스 접속 시점에 암호화된 네트워크(HTTPS)로 이루어집니다. Google Analytics로의 이전은 제5조의 방법으로 쿠키를 거부하여 막을 수 있으며, 호스팅(Vercel)과 기관 식별 조회(IPinfo)로의 전송을 원하지 않으시면 제8조의 연락처로 요청해 주십시오.</p>
+                                <p className="text-[13.5px]">국외 이전은 서비스 접속 시점(Resend는 문의 접수 시점)에 암호화된 네트워크(HTTPS)로 이루어집니다. Google Analytics로의 이전은 제5조의 방법으로 쿠키를 거부하여 막을 수 있으며, 호스팅(Vercel)과 기관 식별 조회(IPinfo), 문의 알림 메일 발송(Resend)으로의 전송을 원하지 않으시면 제8조의 연락처로 요청해 주십시오.</p>
                             </div>
                         </section>
 
