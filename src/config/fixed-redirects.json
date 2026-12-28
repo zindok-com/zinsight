@@ -4,7 +4,8 @@
     { "source": "/magazine/local", "destination": "/magazine", "statusCode": 301, "note": "옛 로컬 비즈니스 허브 목록 → 매거진 홈 (기사 주소는 그대로)" },
     { "source": "/insight-radar", "destination": "/companies", "statusCode": 301, "note": "영구 유지: 옛 인사이트 레이더 목록 → 기업 프로필" },
     { "source": "/insight-radar/:slug([^/]*[^0-9/][^/]*)/links", "destination": "/companies/:slug/links", "statusCode": 301, "label": "/insight-radar/{영문 주소}/links", "note": "영구 유지: 옛 진사이트 카드 주소 (인쇄된 QR 포함)" },
-    { "source": "/insight-radar/:slug([^/]*[^0-9/][^/]*)", "destination": "/companies/:slug", "statusCode": 301, "label": "/insight-radar/{영문 주소}", "note": "영구 유지: 옛 프로필 주소" }
+    { "source": "/insight-radar/:slug([^/]*[^0-9/][^/]*)", "destination": "/companies/:slug", "statusCode": 301, "label": "/insight-radar/{영문 주소}", "note": "영구 유지: 옛 프로필 주소" },
+    { "source": "/magazine/tech-marketing/korea-japan-forum-ittech", "destination": "/magazine/local/anyang/korea-japan-forum-ittech", "statusCode": 301, "note": "영구 유지: 안양 지면으로 옮긴 기사 (2026-12-28). 기사 지역을 다시 바꾸면 이 줄도 함께 수정" }
   ],
   "conditional": [
     { "source": "/insight-radar/{숫자}", "destination": "/companies/{영문 주소}", "statusCode": 301, "note": "영구 유지: 옛 숫자 주소. 없는 번호는 404", "file": "src/lib/legacy-profile-redirect.ts" },
