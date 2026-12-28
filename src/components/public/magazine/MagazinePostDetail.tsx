@@ -6,7 +6,7 @@ import { ArticleTracker } from '@/components/public/analytics/ArticleTracker';
 import { serializeJsonLd } from '@/lib/site';
 import { isPaidDisclosure, magazineCategoryLabel, toDisclosure } from '@/config/site';
 import { ArticleBody, parseArticleContent } from '@/components/magazine/ArticleBody';
-import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
+import { DisclosureNotice } from '@/components/magazine/DisclosureBadge';
 
 /** 대가를 받은 기사의 끝 고지문 */
 const PAID_NOTICES: Partial<Record<ReturnType<typeof toDisclosure>, string>> = {
@@ -76,7 +76,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                             </div>
 
                             {/* 광고·협찬 등 표시 (모든 화면 폭에서 제목 바로 위) */}
-                            <DisclosureBadge value={post.disclosure} className="mb-3" />
+                            <DisclosureNotice value={post.disclosure} className="mb-3" />
 
                             <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                                 {post.title}

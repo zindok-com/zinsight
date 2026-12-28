@@ -169,7 +169,7 @@ export const siteConfig = {
         metaDescription: '진사이트는 지역 기업을 취재하고 소개하는 기업 미디어 플랫폼입니다. 진사이트 매거진과 기업 프로필이 하는 일, 걸어온 길, 운영사 진독(ZINDOK)을 소개합니다.',
         /** 기사 표시(광고·협찬 등) 뜻 한 줄. 표시 문구는 disclosureLabels */
         disclosureNote:
-            "기사 제목 위의 '광고'는 비용을 받은 기사, '협찬'은 제품이나 서비스를 받은 기사, '협력 기관'은 진독과 지산학 협력 관계인 기관을 대가 없이 다룬 기사입니다. 운영사 진독이 당사자이거나 진독의 마케팅 고객사인 기사에는 그 관계를 적습니다.",
+            "비용을 받은 기사에는 '광고', 제품이나 서비스를 받은 기사에는 '협찬'을 기사 목록과 본문의 제목 위에 표시합니다. 본문 제목 위의 '협력 기관'은 진독과 지산학 협력 관계인 기관을 대가 없이 다룬 기사입니다. 운영사 진독이 참여했거나 진독의 마케팅 고객사를 다룬 기사에도 본문 제목 위에 그 관계를 적습니다.",
         /** 편집 원칙·후원 콘텐츠 표기 정책 블록 노출 (대표 확정 전 false) */
         showEditorial: false,
         /** 편집 원칙 (초안). {correctionEmail}은 company.correctionEmail로 바뀜 */
@@ -202,13 +202,16 @@ export const siteConfig = {
         ] as AboutTimelineItem[],
     },
 
-    /** 기사 제목 위 표시. 값은 magazine_posts.disclosure ('none'이면 표시 없음) */
+    /**
+     * 기사 제목 위 표시. 값은 magazine_posts.disclosure ('none'이면 표시 없음)
+     * 목록에는 광고·협찬만, 기사 본문에는 모두 나온다. operator·client는 배지가 아니라 안내 문장
+     */
     disclosureLabels: {
         ad: '광고',
         sponsored: '협찬',
         partner: '협력 기관',
-        operator: '운영사 진독이 참여한 소식입니다',
-        client: '운영사 진독의 마케팅 고객사입니다',
+        operator: '운영사 진독이 참여한 소식입니다.',
+        client: '운영사 진독의 마케팅 고객사 소식입니다. 기사 대가는 받지 않았습니다.',
     },
 
     /**

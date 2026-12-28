@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArticleBody } from '@/components/magazine/ArticleBody';
-import { DisclosureBadge } from '@/components/magazine/DisclosureBadge';
+import { DisclosureNotice } from '@/components/magazine/DisclosureBadge';
 import { isPaidDisclosure } from '@/config/site';
 
 export interface MagazineFullPreviewProps {
@@ -64,7 +64,7 @@ export function MagazineFullPreview({
                             )}
                         </div>
 
-                        <DisclosureBadge value={formData.disclosure} className="mb-3" />
+                        <DisclosureNotice value={formData.disclosure} className="mb-3" />
                         <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                             {formData.title || <span className="text-slate-300">제목이 여기에 표시됩니다</span>}
                         </h1>
