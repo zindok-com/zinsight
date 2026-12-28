@@ -1151,7 +1151,7 @@ export function MagazineForm({
                                     </Select>
                                     {formData.disclosure === 'client' && (
                                         <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 break-keep">
-                                            대가 없는 기사에만 사용하세요. 본문에 &quot;기사 대가는 받지 않았습니다&quot;가 그대로 나옵니다. 비용을 받았으면 광고, 제품·서비스를 받았으면 협찬을 고르세요.
+                                            대가 없는 기사에만 사용하세요. 비용을 받았으면 광고, 제품·서비스를 받았으면 협찬을 고르세요.
                                         </p>
                                     )}
                                     <p className="text-[11px] text-slate-500">광고·협찬은 목록과 본문의 제목 위에, 나머지는 본문의 제목 위에만 나옵니다. 광고·협찬은 외부 링크에 rel=&quot;sponsored&quot;가 자동으로 붙습니다.</p>

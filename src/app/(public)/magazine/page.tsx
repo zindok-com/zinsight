@@ -85,7 +85,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
     // 1번: 피처드 스토리 (Hero) - 검색 모드가 아닐 때만 노출
     const featuredPost = !isSearchMode ? (allPosts.find(p => p.isPortalFeatured) || allPosts[0] || null) : null;
     
-    // 2~5번: 트렌딩 사이드바 (More Headlines) - 검색 모드가 아닐 때만 노출
+    // 2~5번: 트렌딩 사이드바 (더 많은 기사) - 검색 모드가 아닐 때만 노출
     const sideArticles = !isSearchMode ? allPosts
         .filter(p => p.portalSidePriority >= 1 && p.portalSidePriority <= 4)
         .sort((a, b) => a.portalSidePriority - b.portalSidePriority) : [];
@@ -145,7 +145,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                             </Link>
                             <div className="flex items-center gap-4 text-zi-outline font-ui-label text-ui-label border-t border-zi-divider pt-4">
                                 <span className="text-zi-on-surface font-semibold">
-                                    By{' '}
+                                    글{' '}
                                     {featuredPost.author ? (
                                         <Link 
                                             href={`/author/${featuredPost.author.slug}`} 
@@ -277,7 +277,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                         {sideArticles.length > 0 ? (
                             <div className="flex flex-col gap-6">
                                 <h3 className="font-ui-label text-ui-label font-bold uppercase tracking-widest text-zi-outline pb-2 border-b border-zi-divider">
-                                    More Headlines
+                                    더 많은 기사
                                 </h3>
                                 {sideArticles.map((article) => (
                                     <Link key={article.id} href={getPostUrl(article)} className="group cursor-pointer block">
@@ -299,7 +299,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
                         ) : (
                             <div className="flex flex-col gap-4 p-6 border border-dashed border-zi-divider rounded-zi-card bg-zi-surface-container-low/40">
                                 <h4 className="font-ui-label text-ui-label font-bold uppercase tracking-widest text-zi-outline pb-2 border-b border-zi-divider">
-                                    More Headlines
+                                    더 많은 기사
                                 </h4>
                                 <p className="text-[13px] text-zi-on-surface-variant italic">
                                     다른 기사를 준비하고 있습니다.

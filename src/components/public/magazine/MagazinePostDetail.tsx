@@ -11,7 +11,7 @@ import { DisclosureNotice } from '@/components/magazine/DisclosureBadge';
 /** 대가를 받은 기사의 끝 고지문 */
 const PAID_NOTICES: Partial<Record<ReturnType<typeof toDisclosure>, string>> = {
     ad: '이 기사는 비용을 받고 제작한 광고입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.',
-    sponsored: '이 기사는 기업의 의뢰로 제작한 파트너 콘텐츠(협찬)입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.',
+    sponsored: '이 기사는 제품이나 서비스를 제공받아 제작한 협찬 기사입니다. 기사의 구성과 표현은 진사이트 편집부가 정했습니다.',
 };
 
 interface MagazinePostDetailProps {
