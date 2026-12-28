@@ -1,12 +1,12 @@
 # HANDOFF — zinsight
-갱신: 2026-12-28 15:46 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: feat/disclosure-labels(로컬, 배포 전) · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-28 16:14 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: main · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 사이트 점검(../biz/TASK_사이트점검_1226_zinsight.md) 확정 항목은 배포 완료. 남은 결정이 오면 이어서 반영하고, 진사이트 카드·조직 관리 운영 확인을 마무리한다.
 
 ## 현재 상태
 - 완료·push: 사이트 점검 확정 항목 D1·C1·A5·A7·B2·D2 (a54d27b, 15919c7, a4e33ba, 1d2d2b7, 6e48b4a, 637319b) — 12-28 운영 DB와 공개 화면 30곳에서 반영 확인
-  - 기사 표시는 magazine_posts.disclosure (none·ad·sponsored·partner·operator·client). 문구는 site.ts disclosureLabels, 목록은 DisclosureBadge(광고·협찬만), 본문은 DisclosureNotice(전부, operator·client는 안내 문장). 이 노출 위치 변경은 feat/disclosure-labels에서 배포 승인 대기. 관리자 기사 편집 > 기사 표시에서 고름. isPaid는 저장할 때 따라 맞춤(광고·협찬만 true)
+  - 기사 표시는 magazine_posts.disclosure (none·ad·sponsored·partner·operator·client). 문구는 site.ts disclosureLabels, 목록은 DisclosureBadge(광고·협찬만), 본문은 DisclosureNotice(전부, operator·client는 안내 문장). 고객사 문구에서 "기사 대가는 받지 않았습니다"는 뺌(사용자 12-28). 관리자 기사 편집 > 기사 표시에서 고름. isPaid는 저장할 때 따라 맞춤(광고·협찬만 true)
   - operator 기사는 진사이트 소식(/magazine/news)에도 나옴. 메인 톱기사 = 홈 노출 기사 중 매거진 대표 기사(isPortalFeatured)
   - 1년 지난 문의(inquiries·consulting_requests)는 Vercel Cron이 매일 03시(KST) 삭제: vercel.json, /api/cron/cleanup. CRON_SECRET은 선택
   - AEO 진단 코드 삭제. aeo_audit_logs 표는 남겨 둠. 리포트 신청 2건(2026-05-14)이 지워지는 2027-05 뒤 개인정보처리방침의 AEO 항목(제2·3조) 삭제
