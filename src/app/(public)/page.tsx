@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getRadarCompanies } from '@/actions/company-profile-actions';
-import { getHomeFrontPosts, getRegions } from '@/actions/public/magazine-actions';
+import { getHomeFrontPosts } from '@/actions/public/magazine-actions';
 import { HomeFrontPage } from '@/components/public/home/HomeFrontPage';
 import { buildSiteOrganizationJsonLd, serializeJsonLd, SITE_BASE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_ORGANIZATION_ID, SITE_WEBSITE_ID } from '@/lib/site';
 import { buildListTagline } from '@/lib/radar';
@@ -29,10 +29,9 @@ export const metadata: Metadata = {
 
 export default async function PublicHomePage() {
     // 홈 페이지에 필요한 데이터를 병렬로 조회
-    const [{ companies }, { top, latest }, regions] = await Promise.all([
-        getRadarCompanies({}, 1, 8),
+    const [{ companies }, { top, latest }] = await Promise.all([
+        getRadarCompanies({}, 1, 6),
         getHomeFrontPosts(),
-        getRegions(),
     ]);
 
     // 한 줄 소개가 비어 있으면 기업 목록과 같이 개요 첫 문장을 쓴다
@@ -89,7 +88,7 @@ export default async function PublicHomePage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
             />
-            <HomeFrontPage top={top} latest={latest} regions={regions} companies={homeCompanies} />
+            <HomeFrontPage top={top} latest={latest} companies={homeCompanies} />
         </>
     );
 }

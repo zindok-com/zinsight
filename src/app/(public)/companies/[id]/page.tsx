@@ -353,7 +353,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
         'data-ga-label': item.label,
     });
 
-    const sectionHeading = 'mb-3 text-lg sm:text-xl font-bold text-zi-primary font-serif tracking-tight break-keep';
+    const sectionHeading = 'mb-3 text-lg sm:text-xl font-bold text-zi-primary tracking-tight break-keep';
 
     return (
         <div className="min-h-screen bg-zi-surface text-zi-on-surface">
@@ -393,7 +393,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                             )}
                         </div>
                         <div className="min-w-0">
-                            <h1 className="text-2xl sm:text-4xl font-bold text-zi-navy font-serif tracking-tight break-keep">
+                            <h1 className="text-2xl sm:text-4xl font-bold text-zi-navy tracking-tight break-keep">
                                 {company.company_name}
                             </h1>
                             <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zi-text-sub">

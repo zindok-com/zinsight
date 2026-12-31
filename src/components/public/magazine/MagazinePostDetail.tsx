@@ -78,7 +78,7 @@ export default function MagazinePostDetail({ post, breadcrumb, backLink, jsonLd 
                             {/* 광고·협찬 등 표시 (모든 화면 폭에서 제목 바로 위) */}
                             <DisclosureNotice value={post.disclosure} className="mb-3" />
 
-                            <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
+                            <h1 className="font-h1 font-bold text-[24px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                                 {post.title}
                             </h1>
 

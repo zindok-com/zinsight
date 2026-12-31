@@ -18,7 +18,7 @@ export default async function MagazineAeoCTA() {
                     <span className="inline-block px-3 py-1 rounded-full bg-zi-on-navy-label/[0.12] text-zi-on-navy-label text-[11px] font-bold uppercase tracking-widest mb-3 border border-zi-on-navy-label/35">
                         진사이트 기업 프로필
                     </span>
-                    <h3 className="font-h2 text-[22px] sm:text-[24px] text-white mb-3 leading-tight tracking-tight">
+                    <h3 className="font-h2 font-bold text-[22px] sm:text-[24px] text-white mb-3 leading-tight tracking-tight">
                         최근 등록된 기업 프로필
                     </h3>
                     <p className="text-[14px] sm:text-[15px] text-zi-on-navy leading-relaxed font-light break-keep">

@@ -66,7 +66,7 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                     {/* 로고 */}
                     <Link
                         href="/"
-                        className="text-xl sm:text-2xl font-bold tracking-tighter text-zi-primary font-h2"
+                        className="text-xl sm:text-2xl font-bold tracking-tighter text-zi-primary font-brand"
                     >
                         {siteConfig.brand.name}
                     </Link>

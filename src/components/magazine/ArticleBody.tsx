@@ -293,7 +293,7 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                     {/* 리드 섹션 — 제목 아래 요약 블록: 굵게, 줄마다 분리, 왼쪽 3px 남색 막대.
                         아래 구분선은 다음 블록과의 간격(space-y-12) 한가운데에 after로 그린다 */}
                     {structured.lead && (
-                        <p className="relative font-sans m-0 py-1 pl-4 border-l-[3px] border-zi-navy text-[17px] sm:text-[18px] leading-[1.6] font-bold not-italic text-zi-text after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-6 after:h-px after:bg-zi-line">
+                        <p className="relative font-sans m-0 py-1 pl-4 border-l-[3px] border-zi-navy text-[18px] sm:text-[19px] leading-[1.6] font-bold not-italic text-zi-text after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-6 after:h-px after:bg-zi-line">
                             <HighlightedText text={structured.lead} opts={opts} lineHeight="leading-[1.6]" />
                         </p>
                     )}
@@ -301,10 +301,10 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                     {/* 본문 섹션들 (제목·내용이 모두 빈 섹션은 건너뜀) */}
                     {structured.bodies?.map((section, idx) => (section.title || section.content) ? (
                         <div key={idx} className="space-y-4">
-                            <h3 className="font-h2 text-[20px] sm:text-h2 text-zi-primary border-b border-zi-divider pb-2.5">
+                            <h3 className="font-h2 font-bold text-[21px] sm:text-h2 text-zi-primary break-keep border-b border-zi-divider pb-2.5">
                                 {section.title}
                             </h3>
-                            <div className="text-[16px] leading-relaxed whitespace-pre-line text-zi-on-surface">
+                            <div className="text-[17px] sm:text-[18px] print:text-[16px] leading-relaxed whitespace-pre-line text-zi-on-surface">
                                 <HighlightedText text={section.content} opts={opts} />
                             </div>
                         </div>
@@ -315,10 +315,10 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                         기사 화면 바탕이 #F6F8FB라 흰색·tint 배경만으로는 구분이 약해 chip 계열 배경을 쓴다(글자 대비 약 15:1) */}
                     {closing && (
                         <div className={structured.closingHighlight
-                            ? 'p-6 sm:p-8 bg-zi-chip/60 border border-zi-brand/20 border-t-[3px] border-t-zi-brand rounded-zi-card text-[16px] leading-relaxed font-normal text-zi-text'
-                            : 'pt-8 border-t border-dashed border-zi-divider text-[16px] leading-relaxed'}>
+                            ? 'p-6 sm:p-8 bg-zi-chip/60 border border-zi-brand/20 border-t-[3px] border-t-zi-brand rounded-zi-card text-[17px] sm:text-[18px] print:text-[16px] leading-relaxed font-normal text-zi-text'
+                            : 'pt-8 border-t border-dashed border-zi-divider text-[17px] sm:text-[18px] print:text-[16px] leading-relaxed'}>
                             {closing.heading && (
-                                <h3 className="mt-0 mb-4 font-h2 text-[18px] sm:text-[20px] leading-snug text-zi-primary break-keep">{closing.heading}</h3>
+                                <h3 className="mt-0 mb-4 font-h2 font-bold text-[19px] sm:text-[21px] leading-snug text-zi-primary break-keep">{closing.heading}</h3>
                             )}
                             <HighlightedText text={closing.rest} opts={opts} />
                         </div>
@@ -326,7 +326,7 @@ export function ArticleBody({ structured, legacyContent = '', sponsoredLinks = f
                 </div>
             ) : (
                 /* 구형 데이터 포맷 */
-                <div className="text-[16px]">
+                <div className="text-[17px] sm:text-[18px] print:text-[16px]">
                     <HighlightedText text={legacyContent} opts={opts} />
                 </div>
             )}

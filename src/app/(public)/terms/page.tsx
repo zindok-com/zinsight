@@ -39,7 +39,7 @@ export default function TermsPage() {
                 {/* 헤더 섹션 */}
                 {/* ─────────────────────────────── */}
                 <div className="text-center mb-16">
-                    <h1 className="font-h1 text-[36px] md:text-[44px] leading-tight text-zi-primary mb-4 tracking-tight uppercase">
+                    <h1 className="font-h1 font-bold text-[36px] md:text-[44px] leading-tight text-zi-primary mb-4 tracking-tight uppercase">
                         Terms of Service
                     </h1>
                     <p className="text-body-md text-zi-on-surface-variant max-w-lg mx-auto">
@@ -102,7 +102,7 @@ export default function TermsPage() {
 
                         {/* 제1조 */}
                         <section id="sec-1" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">01</span>
                                 제1조 (목적)
                             </h2>
@@ -113,7 +113,7 @@ export default function TermsPage() {
 
                         {/* 제2조 */}
                         <section id="sec-2" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">02</span>
                                 제2조 (용어의 정의)
                             </h2>
@@ -126,7 +126,7 @@ export default function TermsPage() {
 
                         {/* 제3조 */}
                         <section id="sec-3" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">03</span>
                                 제3조 (약관의 개정 및 효력)
                             </h2>
@@ -139,7 +139,7 @@ export default function TermsPage() {
 
                         {/* 제4조 */}
                         <section id="sec-4" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">04</span>
                                 제4조 (서비스의 제공 및 변경)
                             </h2>
@@ -151,7 +151,7 @@ export default function TermsPage() {
 
                         {/* 제5조 (저작권 & 크롤링 금지 - 강조 카드) */}
                         <section id="sec-5" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-6 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-6 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">05</span>
                                 제5조 (지식재산권 및 데이터 대량 복제 금지)
                             </h2>
@@ -177,7 +177,7 @@ export default function TermsPage() {
 
                         {/* 제6조 (책임 제한 - 강조 카드) */}
                         <section id="sec-6" className="scroll-mt-24 border-b border-zi-divider pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-6 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-6 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">06</span>
                                 제6조 (회사의 책임 제한 및 면책)
                             </h2>
@@ -203,7 +203,7 @@ export default function TermsPage() {
 
                         {/* 제7조 */}
                         <section id="sec-7" className="scroll-mt-24 pb-8">
-                            <h2 className="font-h3 text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
+                            <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">07</span>
                                 제7조 (손해배상 및 관할법원)
                             </h2>

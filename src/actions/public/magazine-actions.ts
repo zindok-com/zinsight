@@ -6,7 +6,7 @@ import { getMagazinePostPath, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
 /** 메인 톱기사 1편 + 주요 기사 4편 */
 const HOME_TOP_COUNT = 5;
 /** 메인 최신 기사 수 */
-const HOME_LATEST_COUNT = 8;
+const HOME_LATEST_COUNT = 7;
 
 export async function getPublicMagazinePosts(keyword?: string, options: { excludeNews?: boolean } = {}) {
     const where: any = { 

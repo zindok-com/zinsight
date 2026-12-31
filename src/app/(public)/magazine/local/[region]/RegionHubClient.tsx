@@ -186,7 +186,7 @@ export default function RegionHubClient({ regionName, regionSlug, posts, localHe
                                         {categoryName}
                                     </span>
                                     <DisclosureBadge value={article.disclosure} className="mb-2 self-start" />
-                                    <h4 className="mb-2 font-h3 text-[18px] sm:text-h3 text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
+                                    <h4 className="mb-2 font-h3 font-bold text-[18px] sm:text-[20px] text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
                                         {article.title}
                                     </h4>
                                     <p className="mb-4 line-clamp-3 overflow-hidden text-body-md font-body-md text-zi-on-surface-variant leading-relaxed">

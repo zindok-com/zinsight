@@ -37,7 +37,7 @@ export default async function ZinsightNewsPage() {
                     <span className="text-zi-on-surface-variant">{TITLE}</span>
                 </nav>
                 <div className="mb-8 sm:mb-12 border-b border-zi-divider pb-5 sm:pb-8">
-                    <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary tracking-tighter">{TITLE}</h1>
+                    <h1 className="font-h1 font-bold text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary tracking-tighter">{TITLE}</h1>
                     <p className="mt-2 text-body-md text-zi-on-surface-variant break-keep">{DESCRIPTION}</p>
                 </div>
 
@@ -62,7 +62,7 @@ export default async function ZinsightNewsPage() {
                                             )}
                                         </div>
                                         <DisclosureBadge value={post.disclosure} className="mb-2 self-start" />
-                                        <h2 className="mb-2 line-clamp-2 font-h3 text-[18px] sm:text-h3 leading-snug text-zi-primary transition-colors group-hover:text-zi-secondary">
+                                        <h2 className="mb-2 line-clamp-2 font-h3 font-bold text-[18px] sm:text-[20px] leading-snug text-zi-primary transition-colors group-hover:text-zi-secondary">
                                             {post.title}
                                         </h2>
                                         {post.summary && (

@@ -81,7 +81,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                 <span className="inline-flex items-center rounded-full bg-zi-chip px-3 py-1 text-[11px] font-bold text-zi-brand tracking-wider border border-zi-chip uppercase mb-2">
                                     진사이트 매거진 에디터
                                 </span>
-                                <h1 className="text-3xl md:text-4xl font-serif font-bold text-zi-primary tracking-tight">
+                                <h1 className="text-3xl md:text-4xl font-bold text-zi-primary tracking-tight">
                                     {author.name}
                                 </h1>
                             </div>
@@ -94,7 +94,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
 
                 {/* Articles Header */}
                 <div className="mb-10 border-b border-zi-divider pb-4 flex items-center justify-between">
-                    <h2 className="font-serif text-2xl font-bold text-zi-primary flex items-center gap-2">
+                    <h2 className="text-2xl font-bold text-zi-primary flex items-center gap-2">
                         <BookOpen className="w-6 h-6 text-zi-brand" />
                         {author.name} 에디터의 기사 ({author.posts.length})
                     </h2>
@@ -134,7 +134,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                                         {categoryLabel}
                                     </span>
                                     <DisclosureBadge value={post.disclosure} className="mb-3 self-start" />
-                                    <h3 className="mb-3 font-h3 text-h3 text-zi-primary group-hover:text-zi-brand transition-colors leading-snug">
+                                    <h3 className="mb-3 font-h3 font-bold text-h3 text-zi-primary group-hover:text-zi-brand transition-colors leading-snug">
                                         {post.title}
                                     </h3>
                                     <p className="mb-6 line-clamp-3 overflow-hidden text-body-md font-body-md text-zi-on-surface-variant leading-relaxed">

@@ -45,7 +45,7 @@ export default async function RadarSocialProof({ limit = 8 }: { limit?: number }
             <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-zi-secondary/10 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10">
-                <h3 className="font-h2 text-[20px] sm:text-[22px] text-white mb-1 leading-tight tracking-tight">
+                <h3 className="font-h2 font-bold text-[20px] sm:text-[22px] text-white mb-1 leading-tight tracking-tight">
                     최근 등록된 기업 프로필
                 </h3>
                 <p className="text-[13px] text-zi-on-navy mb-6">

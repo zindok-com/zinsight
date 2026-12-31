@@ -109,7 +109,7 @@ export default async function LocalRegionPage({ params }: PageProps) {
                         <span className="mb-2 block text-ui-label font-ui-label font-semibold text-zi-secondary uppercase tracking-widest flex items-center gap-1.5">
                             <Building2 className="w-4 h-4" /> {region.name} 기업·기관 소식과 지원 정보
                         </span>
-                        <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary uppercase tracking-tighter">
+                        <h1 className="font-h1 font-bold text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary tracking-tight">
                             {shortRegionName(region.name)} 지면
                         </h1>
                         <p className="mt-2 max-w-2xl text-body-md text-zi-on-surface-variant break-keep">

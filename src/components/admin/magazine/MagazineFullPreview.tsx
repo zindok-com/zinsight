@@ -97,7 +97,7 @@ export function MagazineFullPreview({
                         </div>
 
                         <DisclosureNotice value={formData.disclosure} className="mb-3" />
-                        <h1 className="font-h1 text-[22px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
+                        <h1 className="font-h1 font-bold text-[24px] sm:text-[30px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 leading-snug sm:leading-tight">
                             {formData.title || <span className="text-slate-300">제목이 여기에 표시됩니다</span>}
                         </h1>
 

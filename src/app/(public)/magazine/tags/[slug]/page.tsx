@@ -111,7 +111,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                         <span className="mb-2 block text-ui-label font-ui-label font-semibold text-zi-secondary uppercase tracking-widest">
                             {isSearchMode ? `키워드 검색 결과 (${allPosts.length}건)` : '최신 기사'}
                         </span>
-                        <h1 className="font-h1 text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary uppercase tracking-tighter">
+                        <h1 className="font-h1 font-bold text-[26px] sm:text-[34px] lg:text-h1 text-zi-primary tracking-tight">
                             {isSearchMode ? `"${keyword}" 검색` : '진사이트 매거진'}
                         </h1>
                     </div>
@@ -143,7 +143,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                             </div>
                             <Link href={getPostUrl(featuredPost)} className="group block cursor-pointer">
                                 <DisclosureBadge value={featuredPost.disclosure} className="mb-3" />
-                                <h2 className="font-h1 text-[22px] sm:text-[28px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 group-hover:text-zi-secondary transition-colors">
+                                <h2 className="font-h1 font-bold text-[22px] sm:text-[28px] lg:text-h1 text-zi-on-surface mb-4 sm:mb-6 group-hover:text-zi-secondary transition-colors">
                                     {featuredPost.title}
                                 </h2>
                                 <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-zi-on-surface-variant mb-6 sm:mb-8">
@@ -223,7 +223,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                                                 {article.region?.name ? `${article.region.name} • ${categoryLabel}` : categoryLabel}
                                             </span>
                                             <DisclosureBadge value={article.disclosure} className="mb-2 self-start" />
-                                            <h4 className="mb-2 font-h3 text-[18px] sm:text-h3 text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
+                                            <h4 className="mb-2 font-h3 font-bold text-[18px] sm:text-[20px] text-zi-primary group-hover:text-zi-secondary transition-colors line-clamp-2 leading-snug">
                                                 {article.title}
                                             </h4>
                                             <p className="mb-4 line-clamp-3 overflow-hidden text-body-md font-body-md text-zi-on-surface-variant leading-relaxed">
@@ -239,7 +239,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                             })
                         ) : (
                             <div className="col-span-full py-16 px-8 border border-dashed border-zi-divider rounded-zi-card bg-zi-surface-container-low flex flex-col items-center justify-center text-center">
-                                <h3 className="font-h3 text-h3 text-zi-primary mb-3">
+                                <h3 className="font-h3 font-bold text-h3 text-zi-primary mb-3">
                                     등록된 기사가 없습니다.
                                 </h3>
                                 <p className="text-body-md text-zi-on-surface-variant max-w-sm">
@@ -261,7 +261,7 @@ export default async function TagArchivePage({ params }: PageProps) {
                                 {sideArticles.map((article) => (
                                     <Link key={article.id} href={getPostUrl(article)} className="group cursor-pointer block">
                                         <DisclosureBadge value={article.disclosure} className="mb-1.5" />
-                                        <h4 className="font-h3 text-[18px] leading-snug text-zi-primary mb-2 group-hover:text-zi-secondary transition-colors">
+                                        <h4 className="font-h3 font-bold text-[18px] leading-snug text-zi-primary mb-2 group-hover:text-zi-secondary transition-colors">
                                             {article.title}
                                         </h4>
                                         <p className="mb-3 line-clamp-2 text-[13px] text-zi-on-surface-variant leading-relaxed">
