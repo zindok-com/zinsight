@@ -1599,6 +1599,7 @@ export function MagazineForm({
                         categorySlug={activeCategorySlug}
                         regionName={regions.find((r: any) => r.id === formData.regionId)?.name ?? null}
                         hasOrganizations={selectedOrganizations.length > 0}
+                        publishedAt={post?.publishedAt || (post?.status === 'PUBLISHED' ? post.createdAt : null)}
                         scrollAreaRef={scrollAreaRef}
                     />
                 )}
