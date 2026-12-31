@@ -149,7 +149,7 @@ export default function ServicesPage() {
             </section>
 
             {/* 문의 폼 */}
-            <section id="inquiry" aria-labelledby="inquiry-title" className="scroll-mt-24 mx-auto max-w-zi-container px-4 sm:px-6 pb-12 sm:pb-20">
+            <section id="inquiry" aria-labelledby="inquiry-title" className="scroll-mt-32 mx-auto max-w-zi-container px-4 sm:px-6 pb-12 sm:pb-20">
                 <h2 id="inquiry-title" className="mb-2 text-[20px] sm:text-[24px] font-bold text-zi-primary">
                     기업 등록·제휴 문의
                 </h2>

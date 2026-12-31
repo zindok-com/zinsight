@@ -474,7 +474,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         {/* 섹션 아웃라인 + 스크롤 스파이 (데스크톱 전용) */}
                         <ProfileSectionNav
                             sections={navSections}
-                            className="hidden lg:block lg:order-first sticky top-[51px] z-20 -mb-4 border-b border-zi-line bg-zi-surface/95 backdrop-blur"
+                            className="hidden lg:block lg:order-first sticky top-[115px] z-20 -mb-4 border-b border-zi-line bg-zi-surface/95 backdrop-blur"
                         />
 
                         {/* 소개 영상 (모바일 1순위, 데스크톱 3순위) */}
@@ -505,7 +505,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         )}
 
                         {/* 1) 개요 */}
-                        <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-36 lg:order-1">
+                        <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-[176px] lg:order-1">
                             <h2 id="overview-heading" className={sectionHeading}>
                                 {company.company_name} 개요
                             </h2>
@@ -520,7 +520,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
 
                         {/* 2) 제품·서비스 */}
                         {hasProducts && (
-                            <section id="products" aria-labelledby="products-heading" className="scroll-mt-36 lg:order-4">
+                            <section id="products" aria-labelledby="products-heading" className="scroll-mt-[176px] lg:order-4">
                                 <h2 id="products-heading" className={sectionHeading}>
                                     {company.company_name} 제품·서비스
                                 </h2>
@@ -545,7 +545,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         )}
 
                         {/* 3) 주요 활동: 레퍼런스 + 관련 기사 통합 타임라인 */}
-                        <section id="activity" aria-labelledby="activity-heading" className="scroll-mt-36 lg:order-5">
+                        <section id="activity" aria-labelledby="activity-heading" className="scroll-mt-[176px] lg:order-5">
                             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                                 <h2 id="activity-heading" className={sectionHeading.replace('mb-3 ', '')}>
                                     {company.company_name} 주요 활동
@@ -584,7 +584,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
 
                     {/* ─── 우측 레일 (데스크톱 sticky). 모바일에서는 본문 뒤에 같은 지역 조직만 표시 ─── */}
                     <aside aria-label={`${company.company_name} 요약`} className="min-w-0">
-                        <div className="flex flex-col gap-5 lg:sticky lg:top-24">
+                        <div className="flex flex-col gap-5 lg:sticky lg:top-[131px]">
                             <div className="hidden lg:block rounded-xl border border-zi-line bg-white p-5 shadow-sm">
                                 {(inquiryHref || hasMaterials) && (
                                     <div className="mb-5 flex flex-col gap-2">

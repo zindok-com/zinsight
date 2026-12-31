@@ -10,7 +10,7 @@ import { ChannelNewsEmbed } from './ChannelNewsEmbed';
  */
 export function ProfileChannelNews({ orgName, groups, headingClassName, className = '' }: { orgName: string; groups: ChannelNewsGroup[]; headingClassName: string; className?: string }) {
     return (
-        <section id="channel-news" aria-labelledby="channel-news-heading" className={`scroll-mt-36 ${className}`}>
+        <section id="channel-news" aria-labelledby="channel-news-heading" className={`scroll-mt-[176px] ${className}`}>
             <h2 id="channel-news-heading" className={headingClassName}>
                 {orgName} 공식 채널 소식
             </h2>

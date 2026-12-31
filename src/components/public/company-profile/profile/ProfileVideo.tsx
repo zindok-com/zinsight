@@ -107,7 +107,7 @@ export function ProfileVideo({ videoUrl, posterUrl, orgName, orgId, slug, classN
     const poster = posterUrl || youtubePoster || undefined;
 
     return (
-        <section ref={sectionRef} id="play" aria-label={`${orgName} 소개 영상`} className={`scroll-mt-24 ${className}`}>
+        <section ref={sectionRef} id="play" aria-label={`${orgName} 소개 영상`} className={`scroll-mt-[176px] ${className}`}>
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-900 shadow-sm">
                 {youtubeId ? (
                     youtubeActive ? (

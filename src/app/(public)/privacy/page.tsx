@@ -115,7 +115,7 @@ export default function PrivacyPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     
                     {/* 좌측 스티키 앵커 메뉴 (Desktop 전용) */}
-                    <aside className="hidden lg:block lg:col-span-4 sticky top-24 bg-zi-surface-container-low/40 p-6 rounded-zi-card border border-zi-divider">
+                    <aside className="hidden lg:block lg:col-span-4 sticky top-[131px] bg-zi-surface-container-low/40 p-6 rounded-zi-card border border-zi-divider">
                         <div className="flex items-center gap-2 mb-6 pb-4 border-b border-zi-divider">
                             <Shield className="w-5 h-5 text-zi-primary" />
                             <span className="font-ui-label text-ui-label font-bold text-zi-primary tracking-widest uppercase">
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
                         </div>
 
                         {/* 제1조 */}
-                        <section id="sec-1" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-1" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">01</span>
                                 제1조 (개인정보의 처리 목적)
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제2조 */}
-                        <section id="sec-2" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-2" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">02</span>
                                 제2조 (수집하는 개인정보의 항목)
@@ -181,7 +181,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제3조 */}
-                        <section id="sec-3" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-3" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">03</span>
                                 제3조 (개인정보의 보유 및 이용기간)
@@ -207,7 +207,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제4조 */}
-                        <section id="sec-4" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-4" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">04</span>
                                 제4조 (개인정보 처리의 위탁·제3자 제공 및 국외 이전)
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제5조 (GA4 쿠키 설명 및 거부 가이드 - 강조 카드) */}
-                        <section id="sec-5" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-5" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-6 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">05</span>
                                 제5조 (개인정보 자동 수집 장치의 설치·운영 및 거부)
@@ -274,7 +274,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제6조 */}
-                        <section id="sec-6" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-6" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">06</span>
                                 제6조 (정보주체의 권리·의무 및 행사 방법)
@@ -287,7 +287,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제7조 */}
-                        <section id="sec-7" className="scroll-mt-24 border-b border-zi-divider pb-8">
+                        <section id="sec-7" className="scroll-mt-32 border-b border-zi-divider pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">07</span>
                                 제7조 (개인정보의 안전성 확보 조치)
@@ -321,7 +321,7 @@ export default function PrivacyPage() {
                         </section>
 
                         {/* 제8조 */}
-                        <section id="sec-8" className="scroll-mt-24 pb-8">
+                        <section id="sec-8" className="scroll-mt-32 pb-8">
                             <h2 className="font-h3 font-bold text-h3 text-zi-primary mb-4 flex items-center gap-2.5">
                                 <span className="bg-zi-surface-container-highest px-3 py-1 rounded-full text-[12px] font-bold text-zi-blue font-ui-label">08</span>
                                 제8조 (개인정보 보호책임자 및 문의)

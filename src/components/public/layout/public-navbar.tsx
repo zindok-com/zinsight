@@ -20,14 +20,13 @@ function externalProps(link: NavLink) {
 
 /**
  * 공개 화면 머리글: 윗줄(로고·소개 문구·검색) + 메뉴줄.
- * 메뉴줄만 화면 위에 고정된다(높이 44px, sm 이상 51px). 아래에 붙는 고정 요소는 이 높이에 맞출 것.
+ * 메뉴는 언제나 로고 아래에 있고 두 줄이 함께 화면 위에 고정된다. 스크롤하면 로고 위 여백만 가려진다.
+ * 고정됐을 때 높이는 휴대폰 92px, sm 이상 115px. 아래에 붙는 고정 요소와 scroll-mt는 이 높이에 맞출 것.
  * 메뉴 문구와 순서는 src/config/navigation.ts getMainMenu
  */
 export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
-    const [isStuck, setIsStuck] = useState(false);
-    const headerRef = useRef<HTMLElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
     const activeLinkRef = useRef<HTMLAnchorElement>(null);
@@ -39,22 +38,13 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
         .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
         .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
-    // 윗줄이 화면 밖으로 나가면 메뉴줄에 작은 로고를 보인다
-    useEffect(() => {
-        const header = headerRef.current;
-        if (!header) return;
-        const observer = new IntersectionObserver(([entry]) => setIsStuck(!entry.isIntersecting));
-        observer.observe(header);
-        return () => observer.disconnect();
-    }, []);
-
     // 휴대폰에서 현재 메뉴가 가려져 있으면 메뉴줄 안에서만 옆으로 옮긴다
     useEffect(() => {
         const link = activeLinkRef.current;
         const row = link?.closest('nav');
         if (!link || !row || row.scrollWidth <= row.clientWidth) return;
         row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
-    }, [activeHref, isStuck]);
+    }, [activeHref]);
 
     // 메뉴 열릴 때 body 스크롤 잠금, 닫기 버튼으로 포커스 이동, Esc로 닫기
     useEffect(() => {
@@ -96,7 +86,7 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
     return (
         <>
             {/* data-nosnippet: 메뉴 글자가 검색 결과 설명(스니펫)에 섞이지 않게 */}
-            <header ref={headerRef} data-nosnippet className="w-full bg-white">
+            <header data-nosnippet className="sticky -top-2 z-40 w-full bg-white sm:-top-4">
                 <div className="mx-auto flex h-14 max-w-zi-container items-center px-4 sm:h-20 sm:px-6">
                     <Link href="/" className="font-brand text-[26px] font-bold tracking-[-0.05em] text-zi-primary sm:text-[36px]">
                         {siteConfig.brand.name}
@@ -124,25 +114,20 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                         </button>
                     </div>
                 </div>
-            </header>
 
-            <div data-nosnippet className="sticky top-0 z-40 w-full border-b-2 border-zi-navy bg-white sm:border-b-0">
-                <div className="mx-auto max-w-zi-container sm:px-6">
-                    <nav
-                        aria-label="주 메뉴"
-                        className="relative flex h-[42px] items-center gap-5 overflow-x-auto whitespace-nowrap border-t border-zi-line px-4 text-[16px] font-semibold [scrollbar-width:none] sm:h-[51px] sm:gap-8 sm:border-b-[3px] sm:border-b-zi-navy sm:px-0 sm:text-[17px] [&::-webkit-scrollbar]:hidden"
-                    >
-                        {isStuck && (
-                            <Link href="/" aria-label={`${siteConfig.brand.name} 홈`} className="flex h-full shrink-0 items-center font-brand text-[19px] font-bold tracking-[-0.05em] text-zi-primary sm:text-[22px]">
-                                {siteConfig.brand.name}
-                            </Link>
-                        )}
-                        {articles.map(menuLink)}
-                        <span aria-hidden="true" className="h-[15px] w-px shrink-0 bg-zi-text-meta/40" />
-                        {companies.map(menuLink)}
-                    </nav>
+                <div className="border-b-2 border-zi-navy sm:border-b-0">
+                    <div className="mx-auto max-w-zi-container sm:px-6">
+                        <nav
+                            aria-label="주 메뉴"
+                            className="relative flex h-[42px] items-center gap-5 overflow-x-auto whitespace-nowrap border-t border-zi-line px-4 text-[16px] font-semibold [scrollbar-width:none] sm:h-[51px] sm:gap-8 sm:border-b-[3px] sm:border-b-zi-navy sm:px-0 sm:text-[17px] [&::-webkit-scrollbar]:hidden"
+                        >
+                            {articles.map(menuLink)}
+                            <span aria-hidden="true" className="h-[15px] w-px shrink-0 bg-zi-text-meta/40" />
+                            {companies.map(menuLink)}
+                        </nav>
+                    </div>
                 </div>
-            </div>
+            </header>
 
             {/* 휴대폰 서랍 메뉴 */}
             {isOpen && (

@@ -170,7 +170,7 @@ export default async function AboutPage() {
 
             {/* 편집 원칙·후원 콘텐츠 표기 정책 (대표 확정 전 about.showEditorial=false로 숨김) */}
             {about.showEditorial && (
-                <section id="editorial" aria-labelledby="about-editorial" className="scroll-mt-24 border-t border-zi-divider py-12 sm:py-16">
+                <section id="editorial" aria-labelledby="about-editorial" className="scroll-mt-32 border-t border-zi-divider py-12 sm:py-16">
                     <div className="mx-auto max-w-zi-container px-4 sm:px-6">
                         <h2 id="about-editorial" className={sectionTitle}>
                             편집 원칙

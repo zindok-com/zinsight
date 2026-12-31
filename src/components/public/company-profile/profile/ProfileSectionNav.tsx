@@ -21,7 +21,7 @@ export function ProfileSectionNav({ sections, className = '' }: ProfileSectionNa
         if (elements.length === 0) return;
 
         const visible = new Map<string, number>();
-        // 상단 헤더·아웃라인 아래(약 160px)부터 화면 중간까지를 "현재 읽는 영역"으로 판정
+        // 상단 헤더·아웃라인 아래(약 192px)부터 화면 중간까지를 "현재 읽는 영역"으로 판정
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
@@ -31,7 +31,7 @@ export function ProfileSectionNav({ sections, className = '' }: ProfileSectionNa
                 const current = sections.find((s) => visible.has(s.id));
                 if (current) setActiveId(current.id);
             },
-            { rootMargin: '-160px 0px -50% 0px' }
+            { rootMargin: '-192px 0px -50% 0px' }
         );
         elements.forEach((el) => observer.observe(el));
         return () => observer.disconnect();
