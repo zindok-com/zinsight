@@ -33,6 +33,12 @@ export function getMediaKind(pathname: string): MediaKind {
     return 'image';
 }
 
+/** 화면에 보일 때만 쓰는 주소(올린 시각을 붙임). 복사·저장에는 원래 주소를 쓴다 */
+export function versionedMediaUrl(url: string, uploadedAt?: Date | string): string {
+    const time = uploadedAt ? new Date(uploadedAt).getTime() : NaN;
+    return Number.isFinite(time) ? `${url}?v=${time}` : url;
+}
+
 /** 업로드 폴더별 최대 용량(바이트) */
 export const UPLOAD_SIZE_LIMIT: Record<'thumbnails' | 'images' | 'logos' | 'attachments' | 'videos', number> = {
     thumbnails: 10 * 1024 * 1024,

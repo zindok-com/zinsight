@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Upload, X, ImageIcon, Loader2 } from 'lucide-react';
 import { getMediaUploadUrl, finalizeMediaUpload } from '@/actions/upload';
+import { refreshCachedImage } from '@/lib/image-variants';
 import { toast } from 'sonner';
 import Image from 'next/image';
 import { StorageImageSelectorModal } from '@/components/admin/storage/StorageImageSelectorModal';
@@ -88,6 +89,7 @@ export function ImageUpload({ value, onChange, onRemove, validateWidth = true }:
                 ? (await finalizeMediaUpload(processKey, file.name, 'thumbnails')).fileUrl
                 : fileUrl;
 
+            await refreshCachedImage(finalUrl);
             onChange(finalUrl);
             toast.success('이미지가 업로드되었습니다.');
         } catch (error: any) {

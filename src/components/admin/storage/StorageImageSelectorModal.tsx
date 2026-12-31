@@ -183,7 +183,7 @@ export function StorageImageSelectorModal({ isOpen, onClose, onSelect, accept = 
                                         title={fileName}
                                     >
                                         <div className="aspect-[4/3] bg-slate-50 rounded-lg overflow-hidden flex items-center justify-center w-full relative">
-                                            <MediaPreview url={blob.url} pathname={blob.pathname} />
+                                            <MediaPreview url={blob.url} pathname={blob.pathname} uploadedAt={blob.uploadedAt} />
                                             <div className="absolute inset-0 bg-indigo-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                                 <span className="bg-white text-indigo-600 text-xs font-bold px-2 py-1 rounded shadow-sm">
                                                     선택하기

@@ -64,3 +64,12 @@ export function cardImageSrc(url: string | null | undefined) {
         return url;
     }
 }
+
+/**
+ * 올린 직후 이 브라우저에 남은 같은 주소의 옛 이미지를 새 파일로 바꾼다(브라우저 전용).
+ * 캐시 규칙 없이 올라간 예전 파일을 지우고 같은 이름으로 올린 경우에 필요하다. 실패해도 업로드는 그대로 유효
+ */
+export async function refreshCachedImage(url: string): Promise<void> {
+    const urls = [...new Set([url, cardImageSrc(url)])];
+    await Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'no-cors' }).catch(() => undefined)));
+}

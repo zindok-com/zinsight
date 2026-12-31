@@ -13,6 +13,7 @@ import { prisma } from '@/lib/db';
 import {
     s3Client,
     NCP_STORAGE_BUCKET,
+    PUBLIC_IMAGE_CACHE_CONTROL,
     getPublicFileUrl,
     extractKeyFromUrl,
 } from '@/lib/storage';
@@ -127,6 +128,7 @@ export async function uploadThumbnail(formData: FormData) {
                 Key: pathname,
                 Body: buffer,
                 ContentType: file.type || 'application/octet-stream',
+                CacheControl: PUBLIC_IMAGE_CACHE_CONTROL,
                 ACL: 'public-read',
             })
         );
@@ -170,6 +172,7 @@ export async function uploadImageDirect(formData: FormData) {
                 Key: pathname,
                 Body: buffer,
                 ContentType: file.type || 'application/octet-stream',
+                CacheControl: PUBLIC_IMAGE_CACHE_CONTROL,
                 ACL: 'public-read',
             })
         );

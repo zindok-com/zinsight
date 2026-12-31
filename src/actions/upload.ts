@@ -3,7 +3,7 @@
 import crypto from 'crypto';
 import { PutObjectCommand, ListObjectsV2Command, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { s3Client, NCP_STORAGE_BUCKET, NCP_STORAGE_ENDPOINT, encodeStorageKey } from '@/lib/storage';
+import { s3Client, NCP_STORAGE_BUCKET, NCP_STORAGE_ENDPOINT, PUBLIC_IMAGE_CACHE_CONTROL, encodeStorageKey } from '@/lib/storage';
 import { isAdminRequest } from '@/lib/admin-auth';
 import { getInviteByToken } from '@/actions/company-actions';
 import { UPLOAD_SIZE_LIMIT, formatBytes, storageFileStem } from '@/lib/storage-media';
@@ -213,7 +213,14 @@ export async function finalizeMediaUpload(
         const key = await buildUniqueObjectKey(bucket, `${baseName}.webp`, folder);
 
         await s3Client.send(
-            new PutObjectCommand({ Bucket: bucket, Key: key, Body: output, ContentType: 'image/webp', ACL: 'public-read' })
+            new PutObjectCommand({
+                Bucket: bucket,
+                Key: key,
+                Body: output,
+                ContentType: 'image/webp',
+                CacheControl: PUBLIC_IMAGE_CACHE_CONTROL,
+                ACL: 'public-read',
+            })
         );
         if (hasImageVariant(key)) {
             const variant = await toWebp(input, IMAGE_VARIANT_WIDTH);
@@ -223,6 +230,7 @@ export async function finalizeMediaUpload(
                     Key: variantKeyOf(key),
                     Body: variant,
                     ContentType: 'image/webp',
+                    CacheControl: PUBLIC_IMAGE_CACHE_CONTROL,
                     ACL: 'public-read',
                 })
             );

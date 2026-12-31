@@ -1,6 +1,7 @@
 'use client';
 
 import { getMediaUploadUrl, finalizeMediaUpload, type UploadFolder } from '@/actions/upload';
+import { refreshCachedImage } from '@/lib/image-variants';
 import { UPLOAD_SIZE_LIMIT, formatBytes, getFileExtension } from '@/lib/storage-media';
 
 const EXT_CONTENT_TYPE: Record<string, string> = {
@@ -64,7 +65,9 @@ export async function uploadToStorage(
     // 래스터 이미지는 서버에서 WebP(가로 최대 1600px)로 변환한 주소를 사용
     if (processKey) {
         onProgress?.(100);
-        return (await finalizeMediaUpload(processKey, file.name, folder)).fileUrl;
+        const finalUrl = (await finalizeMediaUpload(processKey, file.name, folder)).fileUrl;
+        await refreshCachedImage(finalUrl);
+        return finalUrl;
     }
     return fileUrl;
 }
