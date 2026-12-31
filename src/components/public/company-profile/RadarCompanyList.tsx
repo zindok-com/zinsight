@@ -94,7 +94,7 @@ export function RadarCompanyList({ companies, isInitialState }: RadarCompanyList
             <div className="hidden lg:block rounded-xl border border-zi-line bg-white shadow-sm">
                 <table className="w-full table-fixed border-collapse text-left">
                     <caption className="sr-only">기업·기관 목록</caption>
-                    <thead className="sticky top-20 z-10 bg-zi-tint">
+                    <thead className="sticky top-[51px] z-10 bg-zi-tint">
                         <tr className="border-b border-zi-line text-[13px] font-semibold text-zi-text-sub">
                             <th scope="col" className="w-[22%] rounded-tl-xl px-4 py-3">조직</th>
                             <th scope="col" className="px-4 py-3">한 줄 소개</th>

@@ -1,8 +1,8 @@
 import { isExternalHref, isPagePublished, siteConfig } from '@/config/site';
+import { shortRegionName } from '@/lib/company-profile-meta';
 
 /**
  * 헤더·푸터 메뉴 정의. 노출 여부는 src/config/site.ts 값(nav·pages·contact)을 따릅니다.
- * 매거진의 지역 지면은 DB(활성 지역)에서 받아 헤더가 붙입니다.
  */
 
 export interface NavLink {
@@ -11,18 +11,22 @@ export interface NavLink {
     external: boolean;
 }
 
-/** 매거진 하위 메뉴 (지역 지면은 헤더가 DB 활성 지역으로 붙임). 진사이트 소식은 푸터에만 */
-export function getMagazineSubLinks(): NavLink[] {
-    return [{ label: '매거진 홈', href: '/magazine', external: false }];
+/**
+ * 머리글 메뉴. 문구와 순서는 여기서만 바꾼다. 기사 묶음과 기업 묶음 사이에 세로선이 들어간다.
+ * 지역은 DB 활성 지역을 짧은 이름(안양)으로 붙임. 진사이트 소식·기업 등록·제휴 문의는 푸터에만
+ */
+export function getMainMenu(regions: Array<{ name: string; slug: string }>): { articles: NavLink[]; companies: NavLink[] } {
+    return {
+        articles: [
+            { label: '전체 기사', href: '/magazine', external: false },
+            ...regions.map((r) => ({ label: shortRegionName(r.name), href: `/magazine/local/${r.slug}`, external: false })),
+        ],
+        companies: [{ label: '기업 프로필', href: '/companies', external: false }],
+    };
 }
 
 /** 푸터 '진사이트 소식' (공지성 분류, 상단 메뉴에는 넣지 않음) */
 export const ZINSIGHT_NEWS_LINK: NavLink = { label: '진사이트 소식', href: '/magazine/news', external: false };
-
-/** 헤더 매거진 다음의 일반 메뉴. 진사이트 소개(/about)·기업 등록·제휴(/services)는 상단 메뉴에 두지 않고 푸터에만 */
-export function getHeaderLinks(): NavLink[] {
-    return [{ label: '기업 프로필', href: '/companies', external: false }];
-}
 
 /** 푸터 '기업 등록·제휴 문의' (/services) */
 export function getContactLink(): NavLink {

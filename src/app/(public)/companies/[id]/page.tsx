@@ -474,7 +474,7 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                         {/* 섹션 아웃라인 + 스크롤 스파이 (데스크톱 전용) */}
                         <ProfileSectionNav
                             sections={navSections}
-                            className="hidden lg:block lg:order-first sticky top-20 z-20 -mb-4 border-b border-zi-line bg-zi-surface/95 backdrop-blur"
+                            className="hidden lg:block lg:order-first sticky top-[51px] z-20 -mb-4 border-b border-zi-line bg-zi-surface/95 backdrop-blur"
                         />
 
                         {/* 소개 영상 (모바일 1순위, 데스크톱 3순위) */}

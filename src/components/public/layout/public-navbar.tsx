@@ -3,35 +3,58 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, ChevronUp, MapPin, Newspaper } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
-import { getHeaderLinks, getMagazineSubLinks, type NavLink } from '@/config/navigation';
+import { getAboutLink, getMainMenu, type NavLink } from '@/config/navigation';
 
 interface PublicNavbarProps {
     regions?: Array<{ id: number | string; name: string; slug: string }>;
 }
 
-// 메뉴 정의는 src/config/navigation.ts (노출 여부는 src/config/site.ts)
-const magazineLinks = getMagazineSubLinks();
-const headerLinks = getHeaderLinks();
+const aboutLink = getAboutLink();
 
 function externalProps(link: NavLink) {
     return link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
+/**
+ * 공개 화면 머리글: 윗줄(로고·소개 문구·검색) + 메뉴줄.
+ * 메뉴줄만 화면 위에 고정된다(높이 44px, sm 이상 51px). 아래에 붙는 고정 요소는 이 높이에 맞출 것.
+ * 메뉴 문구와 순서는 src/config/navigation.ts getMainMenu
+ */
 export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
-    const [mobileMagazineOpen, setMobileMagazineOpen] = useState(false);
+    const [isStuck, setIsStuck] = useState(false);
+    const headerRef = useRef<HTMLElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const activeLinkRef = useRef<HTMLAnchorElement>(null);
 
-    const openMenu = () => {
-        // 매거진 하위 페이지에 있으면 아코디언을 펼친 상태로 열어 현재 위치를 바로 보여줌
-        setMobileMagazineOpen(pathname.startsWith('/magazine'));
-        setIsOpen(true);
-    };
+    const { articles, companies } = getMainMenu(regions);
+
+    // 가장 길게 맞는 주소 하나만 현재 메뉴로 표시 (안양 기사에서는 '전체 기사'가 아니라 '안양')
+    const activeHref = [...articles, ...companies]
+        .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+        .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+    // 윗줄이 화면 밖으로 나가면 메뉴줄에 작은 로고를 보인다
+    useEffect(() => {
+        const header = headerRef.current;
+        if (!header) return;
+        const observer = new IntersectionObserver(([entry]) => setIsStuck(!entry.isIntersecting));
+        observer.observe(header);
+        return () => observer.disconnect();
+    }, []);
+
+    // 휴대폰에서 현재 메뉴가 가려져 있으면 메뉴줄 안에서만 옆으로 옮긴다
+    useEffect(() => {
+        const link = activeLinkRef.current;
+        const row = link?.closest('nav');
+        if (!link || !row || row.scrollWidth <= row.clientWidth) return;
+        row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
+    }, [activeHref, isStuck]);
 
     // 메뉴 열릴 때 body 스크롤 잠금, 닫기 버튼으로 포커스 이동, Esc로 닫기
     useEffect(() => {
@@ -53,114 +76,78 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
     // 경로 변경 시 메뉴 닫기
     useEffect(() => {
         setIsOpen(false);
-        setMobileMagazineOpen(false);
     }, [pathname]);
 
-    const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+    const menuLink = (link: NavLink) => {
+        const active = link.href === activeHref;
+        return (
+            <Link
+                key={link.href}
+                ref={active ? activeLinkRef : undefined}
+                href={link.href}
+                aria-current={pathname === link.href ? 'page' : undefined}
+                className={cn('flex h-full shrink-0 items-center hover:text-zi-brand', active ? 'text-zi-brand' : 'text-zi-text')}
+            >
+                {link.label}
+            </Link>
+        );
+    };
 
     return (
         <>
             {/* data-nosnippet: 메뉴 글자가 검색 결과 설명(스니펫)에 섞이지 않게 */}
-            <header data-nosnippet className="sticky top-0 z-50 w-full border-b border-zi-divider bg-white">
-                <div className="mx-auto flex h-16 sm:h-20 max-w-zi-container items-center justify-between px-4 sm:px-6">
-                    {/* 로고 */}
-                    <Link
-                        href="/"
-                        className="text-xl sm:text-2xl font-bold tracking-tighter text-zi-primary font-brand"
-                    >
+            <header ref={headerRef} data-nosnippet className="w-full bg-white">
+                <div className="mx-auto flex h-14 max-w-zi-container items-center px-4 sm:h-20 sm:px-6">
+                    <Link href="/" className="font-brand text-[26px] font-bold tracking-[-0.05em] text-zi-primary sm:text-[36px]">
                         {siteConfig.brand.name}
                     </Link>
-
-                    {/* 데스크탑 네비게이션: 매거진 / 기업 프로필. 진사이트 소개·기업 등록·제휴 문의는 푸터(·프로필·카드 하단)에만 */}
-                    <nav className="hidden items-center gap-6 lg:gap-10 md:flex">
-                        {/* 매거진 드롭다운 메뉴 (Hover Trigger) */}
-                        <div className="relative group py-2">
-                            <button
-                                aria-haspopup="true"
-                                className={cn(
-                                    'flex items-center gap-1 text-ui-label font-ui-label tracking-[0.05em] pb-1 transition-all duration-150 group-hover:text-zi-brand',
-                                    pathname.startsWith('/magazine')
-                                        ? 'border-b-2 border-zi-brand text-zi-navy font-semibold'
-                                        : 'text-zi-nav hover:text-zi-brand'
-                                )}
-                            >
-                                매거진
-                                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
-                            </button>
-
-                            {/* 드롭다운 서브메뉴 판넬 */}
-                            <div className="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block group-focus-within:block w-[240px] bg-white border border-zi-divider rounded-zi-card shadow-xl p-4 mt-1 z-50 animate-fade-in before:content-[''] before:absolute before:h-4 before:-top-4 before:left-0 before:right-0">
-                                <div className="flex flex-col">
-                                    {magazineLinks.map((link) => (
-                                        <Link key={link.href} href={link.href} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-zi-text hover:bg-zi-tint hover:text-zi-brand transition-colors">
-                                            <Newspaper className="w-3.5 h-3.5 text-zi-brand" aria-hidden="true" />
-                                            {link.label}
-                                        </Link>
-                                    ))}
-                                </div>
-                                {/* 지역 지면: 매거진 바로 아래 단계 */}
-                                <p className="mt-2 border-t border-zi-divider px-2 pt-3 pb-1 text-[11px] font-bold tracking-widest text-zi-text-meta">지역 지면</p>
-                                <div className="flex flex-col">
-                                    {regions.length > 0 ? (
-                                        regions.map((reg) => (
-                                            <Link
-                                                key={reg.id}
-                                                href={`/magazine/local/${reg.slug}`}
-                                                className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-zi-text-sub hover:bg-zi-tint hover:text-zi-brand transition-colors"
-                                            >
-                                                <MapPin className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
-                                                {reg.name} 지면
-                                            </Link>
-                                        ))
-                                    ) : (
-                                        <span className="px-2 text-[11px] text-zi-text-meta italic">개설된 지면이 없습니다.</span>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-
-                        {headerLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                {...externalProps(link)}
-                                className={cn(
-                                    'text-ui-label font-ui-label tracking-[0.05em] pb-1 transition-all duration-150 active:scale-95',
-                                    isActive(link.href)
-                                        ? 'border-b-2 border-zi-brand text-zi-navy font-semibold'
-                                        : 'text-zi-nav hover:text-zi-brand'
-                                )}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-
-                    </nav>
-
-                    {/* 모바일 햄버거 버튼 */}
-                    <button
-                        ref={menuButtonRef}
-                        className="flex h-11 w-11 items-center justify-center rounded-md text-zi-primary transition-colors hover:bg-zi-surface-container md:hidden"
-                        onClick={openMenu}
-                        aria-label="메뉴 열기"
-                        aria-expanded={isOpen}
-                        aria-controls="mobile-nav-drawer"
-                    >
-                        <Menu className="h-6 w-6" />
-                    </button>
+                    <span className="ml-4 hidden border-l border-zi-line pl-4 text-[14px] text-zi-text-sub md:block">
+                        지역 기업을 취재하고 소개하는 기업 미디어
+                    </span>
+                    <div className="ml-auto flex items-center sm:gap-2">
+                        <Link href={aboutLink.href} {...externalProps(aboutLink)} className="hidden px-2 py-3 text-[14px] text-zi-text-sub hover:text-zi-brand sm:block">
+                            {aboutLink.label}
+                        </Link>
+                        <Link href="/companies" aria-label="기업 검색" title="기업 검색" className="flex h-11 w-11 items-center justify-center text-zi-primary hover:text-zi-brand sm:-mr-2.5">
+                            <Search className="h-[22px] w-[22px]" aria-hidden="true" />
+                        </Link>
+                        <button
+                            ref={menuButtonRef}
+                            type="button"
+                            className="-mr-2.5 flex h-11 w-11 items-center justify-center text-zi-primary sm:hidden"
+                            onClick={() => setIsOpen(true)}
+                            aria-label="메뉴 열기"
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-nav-drawer"
+                        >
+                            <Menu className="h-6 w-6" aria-hidden="true" />
+                        </button>
+                    </div>
                 </div>
             </header>
 
-            {/* 모바일 드로어 오버레이 */}
-            {isOpen && (
-                <div
-                    className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
-                    onClick={() => setIsOpen(false)}
-                    aria-hidden="true"
-                />
-            )}
+            <div data-nosnippet className="sticky top-0 z-40 w-full border-b-2 border-zi-navy bg-white sm:border-b-0">
+                <div className="mx-auto max-w-zi-container sm:px-6">
+                    <nav
+                        aria-label="주 메뉴"
+                        className="relative flex h-[42px] items-center gap-5 overflow-x-auto whitespace-nowrap border-t border-zi-line px-4 text-[16px] font-semibold [scrollbar-width:none] sm:h-[51px] sm:gap-8 sm:border-b-[3px] sm:border-b-zi-navy sm:px-0 sm:text-[17px] [&::-webkit-scrollbar]:hidden"
+                    >
+                        {isStuck && (
+                            <Link href="/" aria-label={`${siteConfig.brand.name} 홈`} className="flex h-full shrink-0 items-center font-brand text-[19px] font-bold tracking-[-0.05em] text-zi-primary sm:text-[22px]">
+                                {siteConfig.brand.name}
+                            </Link>
+                        )}
+                        {articles.map(menuLink)}
+                        <span aria-hidden="true" className="h-[15px] w-px shrink-0 bg-zi-text-meta/40" />
+                        {companies.map(menuLink)}
+                    </nav>
+                </div>
+            </div>
 
-            {/* 모바일 드로어 패널 */}
+            {/* 휴대폰 서랍 메뉴 */}
+            {isOpen && (
+                <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm sm:hidden" onClick={() => setIsOpen(false)} aria-hidden="true" />
+            )}
             {isOpen && (
                 <div
                     id="mobile-nav-drawer"
@@ -168,104 +155,33 @@ export function PublicNavbar({ regions = [] }: PublicNavbarProps) {
                     role="dialog"
                     aria-modal="true"
                     aria-label="사이트 메뉴"
-                    className="fixed right-0 top-0 z-50 h-full w-72 max-w-[85vw] bg-white shadow-2xl md:hidden flex flex-col drawer-slide-in"
+                    className="drawer-slide-in fixed right-0 top-0 z-50 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-2xl sm:hidden"
                 >
-                    {/* 드로어 헤더 */}
-                    <div className="flex items-center justify-between border-b border-zi-divider px-6 py-5">
-                        <span className="text-lg font-bold tracking-tighter text-zi-primary">
-                            {siteConfig.brand.name}
-                        </span>
+                    <div className="flex items-center justify-between border-b border-zi-line py-2 pl-6 pr-3">
+                        <span className="font-brand text-xl font-bold tracking-[-0.05em] text-zi-primary">{siteConfig.brand.name}</span>
                         <button
                             ref={closeButtonRef}
-                            className="flex h-10 w-10 items-center justify-center rounded-md text-zi-outline transition-colors hover:bg-zi-surface-container"
+                            type="button"
+                            className="flex h-11 w-11 items-center justify-center text-zi-outline"
                             onClick={() => setIsOpen(false)}
                             aria-label="메뉴 닫기"
                         >
-                            <X className="h-5 w-5" />
+                            <X className="h-5 w-5" aria-hidden="true" />
                         </button>
                     </div>
-
-                    {/* 드로어 네비게이션 */}
-                    <nav className="flex flex-col gap-1.5 px-4 py-6 overflow-y-auto">
-                        {/* 매거진 대메뉴 + 아코디언 토글 */}
-                        <div>
-                            <button
-                                onClick={() => setMobileMagazineOpen(!mobileMagazineOpen)}
-                                aria-expanded={mobileMagazineOpen}
-                                className={cn(
-                                    'flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-[15px] font-medium tracking-wide transition-all',
-                                    pathname.startsWith('/magazine')
-                                        ? 'bg-zi-chip text-zi-text font-semibold'
-                                        : 'text-zi-on-surface hover:bg-zi-surface-container'
-                                )}
-                            >
-                                <span>매거진</span>
-                                {mobileMagazineOpen ? (
-                                    <ChevronUp className="w-4 h-4 text-zi-text-meta" />
-                                ) : (
-                                    <ChevronDown className="w-4 h-4 text-zi-text-meta" />
-                                )}
-                            </button>
-
-                            {/* 모바일 매거진 서브 아코디언 링크 */}
-                            {mobileMagazineOpen && (
-                                <div className="mt-1 ml-4 pl-4 border-l-2 border-zi-chip flex flex-col gap-1">
-                                    {magazineLinks.map((link) => (
-                                        <Link
-                                            key={link.href}
-                                            href={link.href}
-                                            aria-current={pathname === link.href ? 'page' : undefined}
-                                            className={cn('block text-sm font-semibold py-2.5 hover:text-zi-brand', pathname === link.href ? 'text-zi-brand' : 'text-zi-text-sub')}
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    ))}
-
-                                    {/* 지역 지면: 매거진 바로 아래 단계 */}
-                                    {regions.length > 0 && (
-                                        <ul aria-label="지역 지면" className="flex flex-col">
-                                            {regions.map((reg) => {
-                                                const href = `/magazine/local/${reg.slug}`;
-                                                const current = pathname.startsWith(href);
-                                                return (
-                                                    <li key={reg.id}>
-                                                        <Link
-                                                            href={href}
-                                                            aria-current={current ? 'page' : undefined}
-                                                            className={cn(
-                                                                'flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-zi-brand',
-                                                                current ? 'text-zi-brand' : 'text-zi-text-sub'
-                                                            )}
-                                                        >
-                                                            <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-400" aria-hidden="true" />
-                                                            {reg.name} 지면
-                                                        </Link>
-                                                    </li>
-                                                );
-                                            })}
-                                        </ul>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-
-                        {headerLinks.map((link) => (
+                    <nav aria-label="전체 메뉴" className="flex flex-col divide-y divide-zi-line overflow-y-auto px-6">
+                        {[...articles, ...companies, aboutLink].map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 {...externalProps(link)}
-                                className={cn(
-                                    'flex items-center rounded-lg px-4 py-3.5 text-[15px] font-medium tracking-wide transition-all active:scale-95',
-                                    isActive(link.href)
-                                        ? 'bg-zi-primary text-white font-semibold'
-                                        : 'text-zi-on-surface hover:bg-zi-surface-container'
-                                )}
+                                aria-current={pathname === link.href ? 'page' : undefined}
+                                className={cn('flex min-h-[52px] items-center text-[17px] font-semibold', link.href === activeHref ? 'text-zi-brand' : 'text-zi-text')}
                             >
                                 {link.label}
                             </Link>
                         ))}
                     </nav>
-
                 </div>
             )}
         </>
