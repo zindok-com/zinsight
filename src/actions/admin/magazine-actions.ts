@@ -23,6 +23,9 @@ async function revalidateMagazinePostPaths(postId: number, options?: RevalidateO
 
         if (!post) return;
 
+        // 머리글 지역 메뉴는 공개 기사가 있는 지역만 나오므로 모든 화면을 함께 갱신
+        revalidatePath('/', 'layout');
+
         // 1. Revalidate listing index pages
         revalidatePath('/magazine');
         revalidatePath('/magazine/news');

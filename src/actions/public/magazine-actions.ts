@@ -1,7 +1,7 @@
 'use server';
 
 import { prisma } from '@/lib/db';
-import { getMagazinePostPath, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
+import { getMagazinePostPath, LOCAL_POST_WHERE, ZINSIGHT_NEWS_CATEGORY } from '@/lib/site';
 
 /** 메인 톱기사 1편 + 주요 기사 4편 */
 const HOME_TOP_COUNT = 5;
@@ -135,15 +135,7 @@ export async function getZinsightNewsPosts() {
 }
 
 export async function getLocalPosts(regionSlug?: string) {
-    const whereClause: any = {
-        status: 'PUBLISHED',
-        deletedAt: null,
-        category: {
-            slug: {
-                in: ['spotlight', 'briefing', 'edu-collab']
-            }
-        }
-    };
+    const whereClause: any = { ...LOCAL_POST_WHERE };
 
     if (regionSlug) {
         whereClause.region = {

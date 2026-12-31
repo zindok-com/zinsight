@@ -52,6 +52,13 @@ export function toAbsoluteUrl(pathOrUrl: string | null | undefined): string {
 /** 진사이트 소식(공지성) 분류 slug: 매거진 홈 목록·메인 지면에서 빼고 /magazine/news에만 노출 */
 export const ZINSIGHT_NEWS_CATEGORY = 'zinsight-news';
 
+/** 지역 지면에 나오는 공개 기사 조건. 지역 지면 목록과 머리글 지역 메뉴가 함께 쓴다 */
+export const LOCAL_POST_WHERE = {
+    status: 'PUBLISHED',
+    deletedAt: null,
+    category: { slug: { in: ['spotlight', 'briefing', 'edu-collab'] } },
+};
+
 /**
  * 매거진 기사의 정규 경로. /magazine/[slug]는 이 경로로 301 리다이렉트만 하므로 내부 링크는 항상 이 함수를 사용합니다.
  */

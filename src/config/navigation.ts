@@ -13,7 +13,7 @@ export interface NavLink {
 
 /**
  * 머리글 메뉴. 문구와 순서는 여기서만 바꾼다. 기사 묶음과 기업 묶음 사이에 세로선이 들어간다.
- * 지역은 DB 활성 지역을 짧은 이름(안양)으로 붙임. 진사이트 소식·기업 등록·제휴 문의는 푸터에만
+ * 지역은 공개 기사가 있는 활성 지역(공개 레이아웃에서 조회)을 짧은 이름(안양)으로 붙임. 진사이트 소식·기업 등록·제휴 문의는 푸터에만
  */
 export function getMainMenu(regions: Array<{ name: string; slug: string }>): { articles: NavLink[]; companies: NavLink[] } {
     return {
