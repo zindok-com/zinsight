@@ -5,8 +5,7 @@ import Image from 'next/image';
 import { cardImageSrc } from '@/lib/image-variants';
 import { ArrowRight, MapPin } from 'lucide-react';
 import Link from 'next/link';
-import { getPublicMagazinePosts } from '@/actions/public/magazine-actions';
-import { getRadarRegions } from '@/actions/company-profile-actions';
+import { getPublicMagazinePosts, getRegions } from '@/actions/public/magazine-actions';
 import RadarSocialProof from '@/components/public/RadarSocialProof';
 import { buildSocialMetadata, getMagazinePostPath } from '@/lib/site';
 import { formatMagazineDate } from '@/lib/magazine-date';
@@ -79,7 +78,7 @@ export default async function MagazinePage({ searchParams }: PageProps) {
 
     const [allPosts, regions] = await Promise.all([
         getPublicMagazinePosts(keyword, { excludeNews: !isSearchMode }),
-        getRadarRegions(),
+        getRegions(),
     ]);
 
     // 1번: 피처드 스토리 (Hero) - 검색 모드가 아닐 때만 노출

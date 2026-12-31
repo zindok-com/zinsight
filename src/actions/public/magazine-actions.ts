@@ -162,10 +162,11 @@ export async function getLocalPosts(regionSlug?: string) {
     });
 }
 
+/** 공개 기사가 있는 활성 지역 (머리글 메뉴·매거진 지역 카드). 첫 기사가 공개되면 나타난다 */
 export async function getRegions() {
     try {
         return await prisma.region.findMany({
-            where: { isActive: true },
+            where: { isActive: true, posts: { some: LOCAL_POST_WHERE } },
             orderBy: { name: 'asc' }
         });
     } catch (error) {
