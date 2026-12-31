@@ -35,6 +35,7 @@ import {
     MEDIA_USAGE_TYPE_LABEL,
     formatBytes,
     getMediaKind,
+    versionedMediaUrl,
     type MediaKind,
     type MediaUsage,
 } from '@/lib/storage-media';
@@ -310,7 +311,7 @@ export default function StoragePage() {
                 {compact ? <span className="sr-only">주소 복사</span> : copiedUrl === row.url ? '복사됨' : '주소 복사'}
             </Button>
             <a
-                href={row.url}
+                href={versionedMediaUrl(row.url, row.uploadedAt)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${row.fileName} 새 창으로 열기`}
@@ -584,7 +585,7 @@ export default function StoragePage() {
                                         className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-all duration-200 hover:border-indigo-200 hover:shadow-md"
                                     >
                                         <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-100 bg-slate-50">
-                                            <MediaPreview url={row.url} pathname={row.pathname} />
+                                            <MediaPreview url={row.url} pathname={row.pathname} uploadedAt={row.uploadedAt} />
                                             <div className="absolute left-2 top-2 z-10 flex gap-1">
                                                 <UsageBadge count={row.usages.length} />
                                                 {row.kind !== 'image' && (
@@ -632,7 +633,7 @@ export default function StoragePage() {
                                             <tr key={row.url} className="align-top hover:bg-slate-50/60">
                                                 <td className="py-2.5 pr-3">
                                                     <div className="h-12 w-16 overflow-hidden rounded-md border border-slate-100 bg-slate-50">
-                                                        <MediaPreview url={row.url} pathname={row.pathname} />
+                                                        <MediaPreview url={row.url} pathname={row.pathname} uploadedAt={row.uploadedAt} />
                                                     </div>
                                                 </td>
                                                 <th scope="row" className="py-2.5 pr-3 font-normal">

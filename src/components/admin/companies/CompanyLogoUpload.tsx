@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { Upload, Image as ImageIcon, FileCode2, X, Loader2, Download, CheckCircle2, Info } from 'lucide-react';
 import { getMediaUploadUrl, finalizeMediaUpload } from '@/actions/upload';
+import { refreshCachedImage } from '@/lib/image-variants';
 
 import { safeHttpUrl } from '@/lib/utils';
 
@@ -87,9 +88,9 @@ export function CompanyLogoUpload({
             }
 
             // PNG·JPG·WebP 로고는 서버에서 WebP로 변환한 주소 사용 (SVG는 원본 그대로)
-            onLogoUrlChange(
-                processKey ? (await finalizeMediaUpload(processKey, file.name, 'logos', inviteToken)).fileUrl : fileUrl
-            );
+            const finalUrl = processKey ? (await finalizeMediaUpload(processKey, file.name, 'logos', inviteToken)).fileUrl : fileUrl;
+            await refreshCachedImage(finalUrl);
+            onLogoUrlChange(finalUrl);
         } catch (err) {
             setErrorMsg(err instanceof Error ? err.message : '로고 업로드 중 오류가 발생했습니다.');
         } finally {

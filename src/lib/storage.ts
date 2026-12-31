@@ -79,6 +79,12 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 /**
+ * 공개 이미지의 캐시 규칙: 저장은 하되 쓸 때마다 바뀌었는지 확인(ETag, 안 바뀌면 304).
+ * 지운 뒤 같은 파일명으로 다시 올리면 주소가 같으므로, 이 값이 없으면 브라우저가 옛 이미지를 계속 보여 준다.
+ */
+export const PUBLIC_IMAGE_CACHE_CONTROL = 'no-cache';
+
+/**
  * S3 Object Key로부터 공개 접근 URL을 생성합니다.
  */
 export function getPublicFileUrl(key: string): string {
