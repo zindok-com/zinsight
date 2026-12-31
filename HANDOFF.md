@@ -1,11 +1,12 @@
 # HANDOFF — zinsight
-갱신: 2026-12-31 17:25 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: feat/front-ui · 보관 브랜치: wip/color(다른 PC 로컬)
+갱신: 2026-12-31 18:01 (KST) · PC: DESKTOP-Q7D07G3 · 브랜치: feat/front-ui · 보관 브랜치: wip/color(다른 PC 로컬)
 
 ## 목표
 사이트 점검(../biz/TASK_사이트점검_1226_zinsight.md) 확정 항목은 배포 완료. 남은 결정이 오면 이어서 반영하고, 진사이트 카드·조직 관리 운영 확인을 마무리한다.
 
 ## 현재 상태
-- 진행 중(feat/front-ui, push 안 함): 공개 화면 개편 — 메인 본문 3단(주요 기사·톱기사·기업 프로필)+최신 기사 9건, 제목 고딕(명조는 로고 font-brand와 기본 카드만), 기사 제목 38px·본문 18px. 헤더는 두 줄형 확정·구현(메뉴는 항상 로고 아래, 두 줄 함께 고정. 매거진 보조 메뉴 삭제). 메뉴 문구는 src/config/navigation.ts getMainMenu 한 곳, 사용자 결정 대기(지금은 전체 기사·지역 짧은 이름·기업 프로필)
+- 완료·배포 대기(fix/image-cache, feat/front-ui에도 합침): 같은 파일명으로 다시 올린 이미지가 옛것으로 보이던 문제 — 새 이미지에 Cache-Control no-cache, 보관함 미리보기 주소에 올린 시각, 올린 직후 브라우저 캐시 갱신(refreshCachedImage). 기존 파일에는 캐시 규칙이 없음
+- 진행 중(feat/front-ui, push 안 함): 공개 화면 개편 — 메인 본문 3단(주요 기사·톱기사·기업 프로필)+최신 기사 9건, 제목 고딕(명조는 로고 font-brand와 기본 카드만), 기사 제목 38px·본문 18px. 헤더는 두 줄형 확정·구현(메뉴는 항상 로고 아래, 두 줄 함께 고정. 매거진 보조 메뉴 삭제). 메뉴 문구는 src/config/navigation.ts getMainMenu 한 곳, 문구 확정(전체 기사·지역 짧은 이름·기업 프로필, 사용자 12-31)
 - 완료·push: 관리자 기사 편집 > 미리보기에 PDF로 저장 버튼 — 브라우저 인쇄 창 방식(src/lib/print-element.ts printElement), 동영상은 링크로 바뀜. 미리보기 날짜를 발행일 기준으로 변경
 - 완료·push: 사이트 점검 확정 항목 D1·C1·A5·A7·B2·D2 (a54d27b, 15919c7, a4e33ba, 1d2d2b7, 6e48b4a, 637319b) — 12-28 운영 DB와 공개 화면 30곳에서 반영 확인
   - 기사 표시는 magazine_posts.disclosure (none·ad·sponsored·partner·operator·client). 문구는 site.ts disclosureLabels, 목록은 DisclosureBadge(광고·협찬만), 본문은 DisclosureNotice(전부, operator·client는 안내 문장). 고객사 문구에서 "기사 대가는 받지 않았습니다"는 뺌(사용자 12-28). 관리자 기사 편집 > 기사 표시에서 고름. isPaid는 저장할 때 따라 맞춤(광고·협찬만 true)
